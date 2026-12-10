@@ -43,4 +43,4 @@ node server.js
 
 ## 发布
 
-Git 仓库地址：（提交前填写 GitHub/Gitee 公开仓库链接）
+Git 仓库地址：https://github.com/psxdfs/pzz （公开，可 clone）
