@@ -19,11 +19,9 @@ CREATE TABLE li_user (
       created_at TEXT NOT NULL
     );
 
--- ---------- li_user 测试数据（4 条） ----------
-INSERT INTO li_user (id, username, password, nickname, phone, avatar, role, created_at) VALUES (1, 'li_admin', 'ac0abedd240f890c122d23703bc143a0fd11b3b6bef8928440f69aff12f495f0', '咪咕管理员', '13800000000', '../images/li-avatar.svg', 'admin', '2026-12-10 05:34:50');
-INSERT INTO li_user (id, username, password, nickname, phone, avatar, role, created_at) VALUES (2, 'li_demo', 'ac0abedd240f890c122d23703bc143a0fd11b3b6bef8928440f69aff12f495f0', '乐享听友', '13800000001', '../images/li-avatar.svg', 'user', '2026-12-10 05:34:50');
-INSERT INTO li_user (id, username, password, nickname, phone, avatar, role, created_at) VALUES (3, 'li_test1', 'a27f32771ec5fc0bd08b5e7e23163ba941462225a335be02f0fa1ce63d174519', 'test', '', '../images/li-avatar.svg', 'user', '2026-12-10 05:35:13');
-INSERT INTO li_user (id, username, password, nickname, phone, avatar, role, created_at) VALUES (4, 'li_brow1', '8028b716ced34b0cf975c553fb23316a95cf8d15e1eba176e96ccf296a276385', '浏览器测试', '', '../images/li-avatar.svg', 'user', '2026-12-10 05:47:05');
+-- ---------- li_user 测试数据（2 条） ----------
+INSERT INTO li_user (id, username, password, nickname, phone, avatar, role, created_at) VALUES (1, 'li_admin', 'ac0abedd240f890c122d23703bc143a0fd11b3b6bef8928440f69aff12f495f0', '咪咕管理员', '13800000000', '../images/li-avatar.svg', 'admin', '2026-12-10 06:06:00');
+INSERT INTO li_user (id, username, password, nickname, phone, avatar, role, created_at) VALUES (2, 'li_demo', 'ac0abedd240f890c122d23703bc143a0fd11b3b6bef8928440f69aff12f495f0', '乐享听友', '13800000001', '../images/li-avatar.svg', 'user', '2026-12-10 06:06:00');
 
 -- ---------- li_playlist 建表 ----------
 CREATE TABLE li_playlist (
@@ -36,14 +34,14 @@ CREATE TABLE li_playlist (
     );
 
 -- ---------- li_playlist 测试数据（8 条） ----------
-INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (1, '华语新歌首发', '新歌', '../images/li-pl-01.svg', '每周五准时上新，抢先收听最新华语单曲。', '2026-12-10 05:34:50');
-INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (2, '热歌金榜', '热歌', '../images/li-pl-02.svg', '全网播放量最高的金曲合集，越听越上头。', '2026-12-10 05:34:50');
-INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (3, '经典怀旧', '怀旧', '../images/li-pl-03.svg', '时光倒流，重温那些年单曲循环的旋律。', '2026-12-10 05:34:50');
-INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (4, '电音节奏', '电音', '../images/li-pl-04.svg', '澎湃节拍与迷幻音色，运动派对必备。', '2026-12-10 05:34:50');
-INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (5, '民谣时光', '民谣', '../images/li-pl-05.svg', '木吉他与故事，把日子唱成诗。', '2026-12-10 05:34:50');
-INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (6, '影视原声', '影视OST', '../images/li-pl-06.svg', '大银幕与荧屏上的难忘配乐合集。', '2026-12-10 05:34:50');
-INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (7, '说唱嘻哈', '说唱', '../images/li-pl-07.svg', 'Flow 与律动的碰撞，感受街头态度。', '2026-12-10 05:34:50');
-INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (8, '轻音纯音乐', '纯音乐', '../images/li-pl-08.svg', '学习工作伴读曲，让心静下来的白噪音。', '2026-12-10 05:34:50');
+INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (1, '华语新歌榜', '新歌', '../images/li-pl-01.svg', '每周五准时上新，抢先收听最新华语单曲。', '2026-12-10 06:06:00');
+INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (2, '热歌速递榜', '热歌', '../images/li-pl-02.svg', '全网播放量最高的金曲合集，越听越上头。', '2026-12-10 06:06:00');
+INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (3, '经典怀旧榜', '怀旧', '../images/li-pl-03.svg', '时光倒流，重温那些年单曲循环的旋律。', '2026-12-10 06:06:00');
+INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (4, '电音舞曲榜', '电音', '../images/li-pl-04.svg', '澎湃节拍与迷幻音色，运动派对必备。', '2026-12-10 06:06:00');
+INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (5, '民谣时光榜', '民谣', '../images/li-pl-05.svg', '木吉他与故事，把日子唱成诗。', '2026-12-10 06:06:00');
+INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (6, '影视原声榜', '影视OST', '../images/li-pl-06.svg', '大银幕与荧屏上的难忘配乐合集。', '2026-12-10 06:06:00');
+INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (7, '说唱嘻哈榜', '说唱', '../images/li-pl-07.svg', 'Flow 与律动的碰撞，感受街头态度。', '2026-12-10 06:06:00');
+INSERT INTO li_playlist (id, name, category, cover, description, created_at) VALUES (8, '轻音纯音乐', '纯音乐', '../images/li-pl-08.svg', '学习工作伴读曲，让心静下来的白噪音。', '2026-12-10 06:06:00');
 
 -- ---------- li_song 建表 ----------
 CREATE TABLE li_song (
@@ -60,28 +58,28 @@ CREATE TABLE li_song (
     );
 
 -- ---------- li_song 测试数据（24 条） ----------
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (1, '晨光地铁站', '陆知远', '城市初醒', 1, '../images/li-cover-01.svg', 214, 98623, '轻快的钢琴开场，描绘清晨地铁里人来人往的温暖画面。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (2, '盛夏告白信', '沐小橙', '告白信', 1, '../images/li-cover-02.svg', 233, 156021, '毕业季的限定单曲，唱出青涩而勇敢的夏天。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (3, '晚风邮局', '林未眠', '晚风邮局', 1, '../images/li-cover-03.svg', 247, 87340, 'City Pop 风格新单，晚风与霓虹交织的浪漫。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (4, '热浪节拍', 'FLOW乐队', '热浪', 2, '../images/li-cover-04.svg', 198, 892413, '连续十周霸榜的热歌，副歌旋律极具记忆点。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (5, '心跳同步', '周奕辰', '同步', 2, '../images/li-cover-05.svg', 221, 764529, '动感鼓点搭配抓耳合成器，榜单常客。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (6, '路灯下的猫', '阿喃', '巷子里', 2, '../images/li-cover-06.svg', 256, 653872, '慵懒编曲与叙事歌词，播放量破百万的黑马。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (7, '旧磁带', '回声合唱团', '旧时光', 3, '../images/li-cover-07.svg', 262, 441205, '复古人声与磁带底噪，一秒回到千禧年。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (8, '黑白照片', '苏念慈', '记忆盒', 3, '../images/li-cover-08.svg', 275, 389614, '弦乐铺底深情演绎，写给逝去岁月的情书。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (9, '午夜电台', '老陈', '午夜场', 3, '../images/li-cover-09.svg', 289, 356102, '沙哑嗓音讲述老故事，怀旧金曲代表之作。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (10, '星轨坠落', '星尘计划', '宇宙电台', 4, '../images/li-cover-10.svg', 305, 512034, 'Progressive House 大作，节拍层层推进。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (11, '霓虹脉冲', 'DJ 沐白', '脉冲', 4, '../images/li-cover-11.svg', 292, 478906, '强劲 Bass Line，健身跑步首选 BGM。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (12, '极光舞池', 'ARIA', '舞池极光', 4, '../images/li-cover-12.svg', 311, 402157, '梦幻旋律与硬核节奏的完美平衡。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (13, '南方的信', '程野', '南来北往', 5, '../images/li-cover-13.svg', 268, 321845, '木吉他伴奏，唱给远方朋友的民谣。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (14, '麦田风筝', '小满', '节气歌', 5, '../images/li-cover-14.svg', 241, 298340, '质朴歌词描绘田园四季，温柔治愈。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (15, '夜车慢行', '陈屿', '慢行', 5, '../images/li-cover-15.svg', 279, 276519, '口琴与吉他交织，适合深夜独听。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (16, '光影之约', '声弦乐团', '电影原声带', 6, '../images/li-cover-16.svg', 236, 401238, '热门电影主题曲，弦乐与流行人声结合。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (17, '长街灯火', '歌剧方', '剧集原声', 6, '../images/li-cover-17.svg', 254, 356872, '热播剧片尾曲，歌词句句戳心。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (18, '云上之旅', '风铃工作室', '纪录片配乐', 6, '../images/li-cover-18.svg', 298, 210436, '纪录片配乐代表作，空灵大气。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (19, '街头宣言', 'MC 江流', '宣言', 7, '../images/li-cover-19.svg', 224, 388412, '硬核说唱代表作，Flow 变化丰富。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (20, '盒子里的梦', '说书人', '梦盒子', 7, '../images/li-cover-20.svg', 235, 302517, '叙事型说唱，采样老唱片营造复古氛围。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (21, '巷口篮球场', '半打少年', '半打', 7, '../images/li-cover-21.svg', 218, 267183, '青春题材嘻哈单曲，律动感十足。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (22, '雨落书页', '白露', '廿四节气', 8, '../images/li-cover-22.svg', 266, 198452, '钢琴与雨声采样，学习陪伴曲第一名。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (23, '森林晨雾', '聆听自然', '自然之息', 8, '../images/li-cover-23.svg', 342, 175029, '自然环境音与长笛结合，放松必备。', '2026-12-10 05:34:50');
-INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (24, '月光海边', '潮汐三人组', '海之诗', 8, '../images/li-cover-24.svg', 318, 160387, '温柔吉他分解和弦，睡前必听。', '2026-12-10 05:34:50');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (1, '乌梅子酱', '李荣浩', '纵横四海', 1, '../images/li-cover-01.svg', 236, 985012, '2023 年现象级爆款情歌，副歌旋律清新上头，全网播放量破亿。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (2, '向云端', '小霞 / 海洋Bo', '向云端', 1, '../images/li-cover-02.svg', 202, 764123, '治愈系热门单曲，跟随旋律一起奔向云端，感受夏日微风。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (3, '我记得', '赵雷', '我记得', 1, '../images/li-cover-03.svg', 288, 543210, '赵雷深情演绎的叙事民谣，讲述关于记忆与轮回的故事。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (4, '孤勇者', '陈奕迅', '孤勇者', 2, '../images/li-cover-04.svg', 268, 1892456, '英雄联盟动画主题曲，唱给平凡英雄的战歌，现象级国民热歌。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (5, '起风了', '买辣椒也用券', '起风了', 2, '../images/li-cover-05.svg', 325, 1723894, '翻唱自日本歌曲《ヤキモチ》，副歌「我曾难自拔于世界之大」传唱度极高。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (6, '大风吹', '王赫野 / 刘惜君', '大风吹', 2, '../images/li-cover-06.svg', 243, 1204455, '复古 Disco 风格热单，男女声对唱自带年代感氛围。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (7, '晴天', '周杰伦', '叶惠美', 3, '../images/li-cover-07.svg', 269, 2100450, '周杰伦经典代表作，前奏一响便回到校园时代，青春的代名词。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (8, '童话', '光良', '童话', 3, '../images/li-cover-08.svg', 283, 1587412, '传唱度极高的千禧年金曲，「童话里都是骗人的」深入人心。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (9, '后来', '刘若英', '我等你', 3, '../images/li-cover-09.svg', 271, 1420568, '致敬《真实的故事》的翻唱经典，唱尽遗憾与成长。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (10, 'Faded', 'Alan Walker', 'Different World', 4, '../images/li-cover-10.svg', 212, 1956320, '电音制作人 Alan Walker 的成名作，空灵女声与标志性电音席卷全球。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (11, 'Shape of You', 'Ed Sheeran', '÷ (Divide)', 4, '../images/li-cover-11.svg', 233, 1876540, 'Ed Sheeran 全球冠单，热带浩室节拍与洗脑旋律完美融合。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (12, 'Unity', 'TheFatRat', 'Unity', 4, '../images/li-cover-12.svg', 268, 987654, '史诗级电子音乐，常用于游戏视频 BGM，旋律热血澎湃。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (13, '成都', '赵雷', '无法长大', 5, '../images/li-cover-13.svg', 341, 1654320, '《歌手》舞台爆红的城市民谣，玉林路和小酒馆成为成都名片。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (14, '南山南', '马頔', '南山南', 5, '../images/li-cover-14.svg', 295, 1234567, '民谣圈现象级作品，海量的故事感藏在每一句歌词里。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (15, '平凡之路', '朴树', '猎户星座', 5, '../images/li-cover-15.svg', 296, 1543210, '韩寒电影《后会无期》主题曲，朴树复出代表作，唱尽平凡人的路。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (16, '光年之外', '邓紫棋', '光年之外', 6, '../images/li-cover-16.svg', 237, 1789546, '电影《太空旅客》中文主题曲，邓紫棋高音穿透力十足。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (17, '凉凉', '张碧晨 / 杨宗纬', '三生三世十里桃花 电视原声带', 6, '../images/li-cover-17.svg', 332, 1567890, '热播剧《三生三世十里桃花》片尾曲，古风对唱经典。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (18, '如愿', '王菲', '如愿', 6, '../images/li-cover-18.svg', 275, 876543, '电影《我和我的父辈》主题推广曲，王菲空灵嗓音深情演绎家国情怀。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (19, '野狼Disco', '宝石Gem', '野狼Disco', 7, '../images/li-cover-19.svg', 264, 1678901, '2019 全网爆红神曲，东北蒸汽波画风自带魔性律动。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (20, '华夏', 'GAI周延', '华夏', 7, '../images/li-cover-20.svg', 231, 765432, '中文说唱代表作品，将国风元素融入嘻哈，气势磅礴。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (21, '兰花草', 'GAI周延', '兰花草', 7, '../images/li-cover-21.svg', 202, 654321, '改编自胡适同名诗歌，说唱与传统意象碰撞出独特韵味。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (22, '夜的钢琴曲五', '石进', '夜的钢琴曲', 8, '../images/li-cover-22.svg', 245, 654321, '网络时代最具影响力的原创钢琴曲之一，安静而治愈。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (23, 'River Flows in You', '李闰珉', 'First Love', 8, '../images/li-cover-23.svg', 163, 543210, '韩国钢琴家 Yiruma 的代表作，温柔的旋律风靡全球。', '2026-12-10 06:06:00');
+INSERT INTO li_song (id, title, artist, album, playlist_id, cover, duration, plays, intro, created_at) VALUES (24, '克罗地亚狂想曲', 'Maksim', 'The Piano Player', 8, '../images/li-cover-24.svg', 216, 432109, '钢琴家马克西姆的标志性作品，战火废墟上奏响的激昂乐章。', '2026-12-10 06:06:00');
 

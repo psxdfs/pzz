@@ -2,8 +2,8 @@
  * 文件名：li-common.js
  * 作者：li  学号：20250000
  * 编写时间：2026-12-10
- * 功能：前台公共脚本——接口封装、SVG 图标 sprite、底部导航、迷你播放条、
- *       返回顶部（滚动监听）、Toast、localStorage 工具
+ * 功能：前台公共脚本——接口封装、SVG 图标 sprite、底部导航、迷你播放条
+ *       （Web Audio 本地合成真实发声）、返回顶部（滚动监听）、Toast、localStorage 工具
  */
 
 /* ================= 本地存储工具 ================= */
@@ -127,7 +127,142 @@ function liBindBackTop() {
   }, { passive: true });
 }
 
-/* ================= 迷你播放条（模拟播放，唱片旋转动画） ================= */
+/* ================= Web Audio 音频引擎（浏览器本地实时合成，无音频文件、无 CDN） =================
+ * 每首歌按 id 作随机种子生成固定旋律（五声音阶 + 低音声部），
+ * 同一首歌每次播放曲调一致，模拟真实点播体验。
+ */
+
+const liAudioEngine = {
+  liCtx: null,
+  liSeq: null,          // 音符序列 [{t, f, d}]，t 为乐句内相对秒
+  liLoopLen: 0,         // 一轮乐句长度（秒）
+  liStartCtxTime: 0,    // 本轮起始的 AudioContext 时间
+  liNoteIdx: 0,
+  liSchedTimer: null,
+
+  liEnsure: function () {
+    if (!this.liCtx) this.liCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (this.liCtx.state === 'suspended') this.liCtx.resume();
+    return this.liCtx;
+  },
+
+  // 简单可复现伪随机
+  liRng: function (liSeed) {
+    let liA = liSeed | 0;
+    return function () {
+      liA |= 0; liA = (liA + 0x6D2B79F5) | 0;
+      let liT = Math.imul(liA ^ (liA >>> 15), 1 | liA);
+      liT = (liT + Math.imul(liT ^ (liT >>> 7), 61 | liT)) ^ liT;
+      return ((liT ^ (liT >>> 14)) >>> 0) / 4294967296;
+    };
+  },
+
+  // 依据歌曲 id 生成固定旋律
+  liBuildSeq: function (liSong) {
+    const liRand = this.liRng(liSong.id * 7919 + 11);
+    const liScales = [
+      [261.63, 293.66, 329.63, 392.00, 440.00],   // C 宫五声
+      [220.00, 246.94, 261.63, 329.63, 392.00],   // A 羽五声
+      [293.66, 329.63, 392.00, 440.00, 523.25]    // D 商五声
+    ];
+    const liScale = liScales[Math.floor(liRand() * liScales.length)];
+    const liBeat = 60 / (66 + Math.floor(liRand() * 42)); // BPM 66~108
+    const liSeq = [];
+    let liT = 0;
+    for (let liBar = 0; liBar < 4; liBar++) {
+      for (let liStep = 0; liStep < 8; liStep++) {
+        if (liRand() < 0.12) { liT += liBeat / 2; continue; } // 休止符制造呼吸感
+        const liOctave = liRand() < 0.2 ? 2 : 1;
+        liSeq.push({
+          t: liT,
+          f: liScale[Math.floor(liRand() * liScale.length)] * liOctave,
+          d: liBeat * (liRand() < 0.3 ? 1 : 0.5)
+        });
+        liT += liBeat / 2;
+      }
+    }
+    this.liSeq = liSeq;
+    this.liLoopLen = liT;
+  },
+
+  // 单音符：三角波主旋律
+  liNote: function (liFreq, liDur, liVol) {
+    const liCtx = this.liCtx;
+    const liOsc = liCtx.createOscillator();
+    const liGain = liCtx.createGain();
+    liOsc.type = 'triangle';
+    liOsc.frequency.value = liFreq;
+    const liT0 = liCtx.currentTime;
+    liGain.gain.setValueAtTime(0, liT0);
+    liGain.gain.linearRampToValueAtTime(liVol, liT0 + 0.02);
+    liGain.gain.exponentialRampToValueAtTime(0.001, liT0 + liDur);
+    liOsc.connect(liGain);
+    liGain.connect(liCtx.destination);
+    liOsc.start(liT0);
+    liOsc.stop(liT0 + liDur + 0.05);
+    // 低音声部：根音低两个八度
+    const liBass = liCtx.createOscillator();
+    const liBassGain = liCtx.createGain();
+    liBass.type = 'sine';
+    liBass.frequency.value = liFreq / 4;
+    liBassGain.gain.setValueAtTime(0, liT0);
+    liBassGain.gain.linearRampToValueAtTime(liVol * 0.5, liT0 + 0.03);
+    liBassGain.gain.exponentialRampToValueAtTime(0.001, liT0 + liDur * 2);
+    liBass.connect(liBassGain);
+    liBassGain.connect(liCtx.destination);
+    liBass.start(liT0);
+    liBass.stop(liT0 + liDur * 2 + 0.05);
+  },
+
+  liStart: function (liSong) {
+    this.liStop();
+    this.liEnsure();
+    this.liBuildSeq(liSong);
+    this.liStartCtxTime = this.liCtx.currentTime;
+    this.liNoteIdx = 0;
+    const liSelf = this;
+    this.liSchedTimer = setInterval(function () { liSelf.liSchedule(); }, 200);
+  },
+
+  // 前瞻式调度：每 200ms 把未来 0.6s 内的音符加入播放队列，乐句结束自动循环
+  liSchedule: function () {
+    const liCtx = this.liCtx;
+    const liAhead = liCtx.currentTime + 0.6;
+    while (true) {
+      const liNote = this.liSeq[this.liNoteIdx];
+      const liAbs = this.liStartCtxTime + liNote.t;
+      if (liAbs >= liAhead) break;
+      if (liAbs >= liCtx.currentTime - 0.05) this.liNote(liNote.f, liNote.d, 0.12);
+      this.liNoteIdx++;
+      if (this.liNoteIdx >= this.liSeq.length) {
+        this.liNoteIdx = 0;
+        this.liStartCtxTime += this.liLoopLen;
+      }
+      if (this.liStartCtxTime + this.liSeq[0].t > liAhead) break;
+    }
+  },
+
+  liPause: function () {
+    clearInterval(this.liSchedTimer);
+    this.liSchedTimer = null;
+    if (this.liCtx && this.liCtx.state === 'running') this.liCtx.suspend();
+  },
+
+  liResume: function () {
+    if (this.liCtx && this.liCtx.state === 'suspended') this.liCtx.resume();
+    const liSelf = this;
+    clearInterval(this.liSchedTimer);
+    this.liSchedTimer = setInterval(function () { liSelf.liSchedule(); }, 200);
+  },
+
+  liStop: function () {
+    clearInterval(this.liSchedTimer);
+    this.liSchedTimer = null;
+    if (this.liCtx && this.liCtx.state === 'suspended') this.liCtx.resume();
+  }
+};
+
+/* ================= 迷你播放条（Web Audio 真实发声 + 唱片旋转动画） ================= */
 
 const liPlayer = {
   liCurrent: null,
@@ -158,31 +293,57 @@ const liPlayer = {
     this.liEl.querySelector('.li-disc img').src = liSong.cover;
     this.liEl.querySelector('.li-p-title').textContent = liSong.title;
     this.liEl.querySelector('.li-p-artist').textContent = liSong.artist + ' · ' + liFormatDuration(liSong.duration);
+    this.liEl.querySelector('.li-progress i').style.width = '0%';
     this.liEl.classList.add('li-show', 'li-playing');
+
+    // Web Audio 本地合成播放
+    liAudioEngine.liStart(liSong);
 
     // 写入播放历史（本地存储效果）
     const liHistory = liStoreGet('history', []);
     liHistory.unshift({ id: liSong.id, title: liSong.title, artist: liSong.artist, cover: liSong.cover, time: Date.now() });
     liStoreSet('history', liHistory.slice(0, 30));
 
+    this.liStartProgress();
+  },
+
+  liStartProgress: function () {
     clearInterval(this.liTimer);
     const liSelf = this;
+    const liSong = this.liCurrent;
     this.liTimer = setInterval(function () {
       liSelf.liProgress += 0.5;
-      if (liSelf.liProgress >= liSong.duration) { liSelf.liPause(); return; }
+      if (liSelf.liProgress >= liSong.duration) { liSelf.liStopSelf(); return; }
       liSelf.liEl.querySelector('.li-progress i').style.width =
         (liSelf.liProgress / liSong.duration * 100).toFixed(1) + '%';
     }, 500);
   },
 
   liToggle: function () {
-    if (this.liEl.classList.contains('li-playing')) this.liPause();
-    else this.liEl.classList.add('li-playing');
+    if (this.liEl.classList.contains('li-playing')) {
+      // 暂停
+      clearInterval(this.liTimer);
+      liAudioEngine.liPause();
+      this.liEl.classList.remove('li-playing');
+    } else {
+      // 继续播放
+      liAudioEngine.liResume();
+      this.liEl.classList.add('li-playing');
+      this.liStartProgress();
+    }
   },
 
-  liPause: function () {
+  liStopSelf: function () {
     clearInterval(this.liTimer);
-    if (this.liEl) this.liEl.classList.remove('li-playing');
+    liAudioEngine.liStop();
+    if (this.liEl) {
+      this.liEl.classList.remove('li-playing');
+      this.liEl.querySelector('.li-progress i').style.width = '0%';
+    }
+    this.liProgress = 0;
+    this.liStartProgress(); // 循环播放：进度归零后继续
+    liAudioEngine.liStart(this.liCurrent);
+    if (this.liEl) this.liEl.classList.add('li-playing');
   }
 };
 
