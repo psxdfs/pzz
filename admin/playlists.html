@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--
+  文件名：admin/playlists.html（后台歌单管理）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：歌单列表、搜索、分页、新增、编辑、删除
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>咪咕后台 - 歌单管理</title>
+  <link rel="icon" href="../images/li-logo.svg">
+  <link rel="stylesheet" href="../css/li-admin.css">
+</head>
+<body>
+  <main class="li-a-main" data-topbar='<button class="li-a-btn" id="liAddBtn">+ 新增歌单</button>'>
+    <div class="li-a-toolbar">
+      <input type="text" id="liSearchInput" placeholder="搜索歌单名或分类，回车确认">
+      <button class="li-a-btn li-plain" id="liSearchBtn">搜索</button>
+    </div>
+    <div class="li-a-table-card">
+      <table class="li-a-table">
+        <thead><tr>
+          <th>ID</th><th>封面</th><th>歌单名</th><th>分类</th><th>歌曲数</th><th>描述</th><th>操作</th>
+        </tr></thead>
+        <tbody id="liTbody"></tbody>
+      </table>
+      <div class="li-a-pager">
+        <span id="liPagerInfo"></span>
+        <button id="liPagerPrev">上一页</button>
+        <button id="liPagerNext">下一页</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/li-common.js"></script>
+  <script src="../js/li-admin.js"></script>
+  <script src="../js/li-playlists-admin.js"></script>
+</body>
+</html>

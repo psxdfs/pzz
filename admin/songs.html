@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--
+  文件名：admin/songs.html（后台歌曲管理）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：歌曲列表、搜索、分页、新增、编辑、删除（未登录访问接口返回 401 拦截）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>咪咕后台 - 歌曲管理</title>
+  <link rel="icon" href="../images/li-logo.svg">
+  <link rel="stylesheet" href="../css/li-admin.css">
+</head>
+<body>
+  <main class="li-a-main" data-topbar='<button class="li-a-btn" id="liAddBtn">+ 新增歌曲</button>'>
+    <div class="li-a-toolbar">
+      <input type="text" id="liSearchInput" placeholder="搜索歌名或歌手，回车确认">
+      <button class="li-a-btn li-plain" id="liSearchBtn">搜索</button>
+    </div>
+    <div class="li-a-table-card">
+      <table class="li-a-table">
+        <thead><tr>
+          <th>ID</th><th>封面</th><th>歌名</th><th>歌手</th><th>专辑</th><th>所属歌单</th><th>时长</th><th>播放量</th><th>操作</th>
+        </tr></thead>
+        <tbody id="liTbody"></tbody>
+      </table>
+      <div class="li-a-pager">
+        <span id="liPagerInfo"></span>
+        <button id="liPagerPrev">上一页</button>
+        <button id="liPagerNext">下一页</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/li-common.js"></script>
+  <script src="../js/li-admin.js"></script>
+  <script src="../js/li-songs-admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  文件名：admin/index.html（后台仪表盘）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：统计卡片 + ECharts 图表（分类分布饼图、播放 Top10 柱状图、
+        近 7 天新增用户折线图），图表数据全部来自 /api/admin/stat/overview 统计接口
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>咪咕后台 - 仪表盘</title>
+  <link rel="icon" href="../images/li-logo.svg">
+  <link rel="stylesheet" href="../css/li-admin.css">
+</head>
+<body>
+  <main class="li-a-main" data-topbar="">
+    <!-- 统计卡片 -->
+    <section class="li-a-cards">
+      <div class="li-a-card"><div class="li-a-num" id="liNumSong">-</div><p>歌曲总数</p></div>
+      <div class="li-a-card"><div class="li-a-num" id="liNumPlaylist">-</div><p>歌单总数</p></div>
+      <div class="li-a-card"><div class="li-a-num" id="liNumUser">-</div><p>用户总数</p></div>
+      <div class="li-a-card"><div class="li-a-num" id="liNumPlays">-</div><p>累计播放量</p></div>
+    </section>
+
+    <!-- 图表区（ECharts 本地引入） -->
+    <section class="li-a-charts">
+      <div class="li-a-chart-box">
+        <h3>各分类歌曲数量分布</h3>
+        <div class="li-a-chart" id="liChartPie"></div>
+      </div>
+      <div class="li-a-chart-box">
+        <h3>近 7 天新增用户</h3>
+        <div class="li-a-chart" id="liChartLine"></div>
+      </div>
+      <div class="li-a-chart-box li-full">
+        <h3>歌曲播放量 Top 10</h3>
+        <div class="li-a-chart" id="liChartBar"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/echarts.min.js"></script>
+  <script src="../js/li-common.js"></script>
+  <script src="../js/li-admin.js"></script>
+  <script src="../js/li-dashboard.js"></script>
+</body>
+</html>
