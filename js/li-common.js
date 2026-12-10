@@ -157,28 +157,75 @@ const liAudioEngine = {
     };
   },
 
-  // 依据歌曲 id 生成固定旋律
+  // 音名转频率（如 'C#5'）
+  liNoteFreq: function (liName) {
+    const liMap = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+    const liSemi = liMap[liName[0]] + (liName[1] === '#' ? 1 : 0);
+    const liOctave = parseInt(liName[liName.length - 1], 10);
+    const liMidi = (liOctave + 1) * 12 + liSemi;
+    return 440 * Math.pow(2, (liMidi - 69) / 12);
+  },
+
+  // 每首歌的标志性旋律 hook（[音名, 拍数]，贴原曲主旋律，循环播放）
+  liMelodyTable: {
+    1:  [['G4',.5],['G4',.5],['A4',.5],['G4',.5],['E4',1],['D4',.5],['E4',1],['G4',.5],['E4',.5],['D4',.5],['C4',1]],      // 乌梅子酱
+    2:  [['C4',.5],['D4',.5],['E4',.5],['G4',.5],['A4',1],['G4',.5],['E4',.5],['D4',.5],['C4',.5],['D4',.5],['E4',1]],      // 向云端
+    3:  [['A4',1],['G4',.5],['E4',.5],['D4',1],['C4',.5],['D4',.5],['E4',1],['C4',1.5]],                                     // 我记得
+    4:  [['E4',.5],['E4',.5],['E4',.5],['D4',.5],['E4',1],['G4',1],['G4',.5],['E4',.5],['D4',.5],['C4',.5],['D4',.5],['E4',1]], // 孤勇者
+    5:  [['A4',.5],['B4',.5],['C5',1],['B4',.5],['A4',.5],['G4',1],['A4',1],['E4',1.5]],                                     // 起风了
+    6:  [['D4',.5],['D4',.5],['E4',.5],['D4',.5],['C4',1],['A3',.5],['C4',.5],['D4',1.5]],                                   // 大风吹
+    7:  [['E4',.5],['E4',.5],['F#4',.5],['E4',.5],['B3',1],['C#4',.5],['E4',.5],['D4',.5],['C#4',.5],['B3',1]],              // 晴天（前奏riff）
+    8:  [['G4',.5],['G4',.5],['A4',.5],['G4',.5],['E4',1],['D4',.5],['C4',.5],['D4',.5],['E4',1.5]],                         // 童话
+    9:  [['C4',.5],['D4',.5],['E4',1],['G4',1],['E4',.5],['D4',.5],['C4',.5],['D4',.5],['E4',.5],['D4',.5],['C4',1]],        // 后来
+    10: [['C#5',.5],['B4',.5],['A4',.5],['B4',.5],['C#5',1],['A4',.5],['B4',.5],['G#4',1.5]],                                // Faded（电音drop）
+    11: [['G#4',.5],['F#4',.5],['E4',.5],['F#4',.5],['G#4',.5],['B4',.5],['A4',.5],['G#4',.5],['F#4',1]],                    // Shape of You（riff）
+    12: [['E4',.5],['B4',.5],['C5',.5],['B4',.5],['A4',1],['B4',.5],['G#4',.5],['E4',1.5]],                                  // Unity
+    13: [['E4',.5],['E4',.5],['E4',.5],['D4',.5],['C4',.5],['D4',.5],['E4',1],['D4',.5],['C4',.5],['A3',1.5]],               // 成都
+    14: [['A4',.5],['A4',.5],['B4',.5],['A4',.5],['G4',1],['E4',.5],['G4',.5],['E4',.5],['D4',1.5]],                         // 南山南
+    15: [['E4',.5],['E4',.5],['E4',1],['D4',.5],['C4',.5],['B3',.5],['C4',.5],['D4',.5],['E4',1.5]],                         // 平凡之路
+    16: [['G4',.5],['A4',.5],['B4',1],['D5',1],['B4',.5],['A4',.5],['G4',.5],['A4',.5],['B4',.5],['A4',.5],['G4',1]],       // 光年之外
+    17: [['D4',.5],['E4',.5],['G4',1],['A4',1],['G4',.5],['E4',.5],['D4',.5],['E4',.5],['C4',.5],['D4',1.5]],                // 凉凉
+    18: [['E4',.5],['G4',.5],['A4',1],['G4',.5],['E4',.5],['D4',.5],['C4',.5],['D4',1.5]],                                   // 如愿
+    19: [['E4',.5],['E4',.5],['G4',.5],['E4',.5],['D4',1],['C4',.5],['D4',.5],['E4',.5],['C4',1.5]],                         // 野狼Disco
+    20: [['A4',.5],['A4',.5],['G4',.5],['E4',.5],['G4',1],['A4',.5],['C5',.5],['A4',.5],['G4',.5],['E4',1]],                 // 华夏
+    21: [['E4',.5],['E4',.5],['D4',.5],['E4',.5],['G4',1],['A4',.5],['G4',.5],['E4',.5],['D4',.5],['C4',.5],['D4',.5],['E4',1]], // 兰花草
+    22: [['E5',1],['B4',.5],['G#4',.5],['B4',1],['E5',.5],['D#5',.5],['B4',1],['G#4',1.5]],                                  // 夜的钢琴曲五
+    23: [['E5',.5],['D5',.5],['C#5',.5],['D5',.5],['E5',1],['B4',.5],['A4',.5],['B4',.5],['C#5',1.5]],                       // River Flows in You
+    24: [['E5',.25],['D#5',.25],['E5',.25],['F#5',.25],['G#5',.5],['F#5',.25],['E5',.25],['D#5',.25],['E5',1]]               // 克罗地亚狂想曲
+  },
+
+  // 构建播放序列：优先使用歌曲专属旋律，无则按种子生成
   liBuildSeq: function (liSong) {
+    const liMelody = this.liMelodyTable[liSong.id];
     const liRand = this.liRng(liSong.id * 7919 + 11);
-    const liScales = [
-      [261.63, 293.66, 329.63, 392.00, 440.00],   // C 宫五声
-      [220.00, 246.94, 261.63, 329.63, 392.00],   // A 羽五声
-      [293.66, 329.63, 392.00, 440.00, 523.25]    // D 商五声
-    ];
-    const liScale = liScales[Math.floor(liRand() * liScales.length)];
-    const liBeat = 60 / (66 + Math.floor(liRand() * 42)); // BPM 66~108
+    const liBpm = 66 + Math.floor(liRand() * 42);
+    const liBeat = 60 / liBpm;
     const liSeq = [];
     let liT = 0;
-    for (let liBar = 0; liBar < 4; liBar++) {
-      for (let liStep = 0; liStep < 8; liStep++) {
-        if (liRand() < 0.12) { liT += liBeat / 2; continue; } // 休止符制造呼吸感
-        const liOctave = liRand() < 0.2 ? 2 : 1;
-        liSeq.push({
-          t: liT,
-          f: liScale[Math.floor(liRand() * liScale.length)] * liOctave,
-          d: liBeat * (liRand() < 0.3 ? 1 : 0.5)
-        });
-        liT += liBeat / 2;
+
+    if (liMelody) {
+      liMelody.forEach(function (liN) {
+        liSeq.push({ t: liT, f: liAudioEngine.liNoteFreq(liN[0]), d: liBeat * liN[1] * 0.92 });
+        liT += liBeat * liN[1];
+      });
+    } else {
+      const liScales = [
+        [261.63, 293.66, 329.63, 392.00, 440.00],
+        [220.00, 246.94, 261.63, 329.63, 392.00],
+        [293.66, 329.63, 392.00, 440.00, 523.25]
+      ];
+      const liScale = liScales[Math.floor(liRand() * liScales.length)];
+      for (let liBar = 0; liBar < 4; liBar++) {
+        for (let liStep = 0; liStep < 8; liStep++) {
+          if (liRand() < 0.12) { liT += liBeat / 2; continue; }
+          const liOctave = liRand() < 0.2 ? 2 : 1;
+          liSeq.push({
+            t: liT,
+            f: liScale[Math.floor(liRand() * liScale.length)] * liOctave,
+            d: liBeat * (liRand() < 0.3 ? 1 : 0.5)
+          });
+          liT += liBeat / 2;
+        }
       }
     }
     this.liSeq = liSeq;
@@ -277,13 +324,62 @@ const liPlayer = {
       '<div class="li-disc"><img src="" alt="cover"></div>' +
       '<div class="li-song-info"><p class="li-p-title"></p><span class="li-p-artist"></span>' +
       '<div class="li-progress"><i></i></div></div>' +
-      '<button class="li-play-btn">' + liIcon('play') + liIcon('pause') + '</button>';
+      '<button class="li-p-btn" data-act="like" aria-label="喜欢">' + liIcon('heart') + '</button>' +
+      '<button class="li-p-btn" data-act="prev" aria-label="上一首">' + liIcon('back') + '</button>' +
+      '<button class="li-play-btn" data-act="toggle">' + liIcon('play') + liIcon('pause') + '</button>' +
+      '<button class="li-p-btn" data-act="next" aria-label="下一首">' + liIcon('arrow') + '</button>';
     document.body.appendChild(this.liEl);
 
-    const liSelf = this;
-    this.liEl.querySelector('.li-play-btn').addEventListener('click', function () {
-      liSelf.liToggle();
+    this.liEl.addEventListener('click', function (liE) {
+      const liBtn = liE.target.closest('[data-act]');
+      if (!liBtn) return;
+      const liAct = liBtn.dataset.act;
+      if (liAct === 'toggle') liPlayer.liToggle();
+      if (liAct === 'like') liPlayer.liToggleLike();
+      if (liAct === 'prev') liPlayer.liSwitch(-1);
+      if (liAct === 'next') liPlayer.liSwitch(1);
     });
+  },
+
+  // 播放队列：懒加载全量歌曲列表，供上一首/下一首切换
+  liGetQueue: async function () {
+    if (!this.liQueue || !this.liQueue.length) {
+      const liResp = await liFetch('/api/song/list?page=1&size=50');
+      this.liQueue = liResp.code === 0 ? liResp.data.list : [];
+    }
+    return this.liQueue;
+  },
+
+  liSwitch: async function (liDir) {
+    const liQueue = await this.liGetQueue();
+    if (!liQueue.length) return;
+    let liPos = liQueue.findIndex(function (liS) { return liS.id === liPlayer.liCurrent.id; });
+    if (liPos === -1) liPos = 0;
+    liPos = (liPos + liDir + liQueue.length) % liQueue.length;
+    liPlayer.liPlay(liQueue[liPos]);
+  },
+
+  // 红心收藏歌曲（localStorage，个人中心可见）
+  liToggleLike: function () {
+    if (!this.liCurrent) return;
+    let liLiked = liStoreGet('likedSongs', []);
+    const liPos = liLiked.findIndex(function (liS) { return liS.id === liPlayer.liCurrent.id; });
+    if (liPos === -1) {
+      liLiked.unshift(this.liCurrent);
+      liToast('已喜欢《' + this.liCurrent.title + '》');
+    } else {
+      liLiked.splice(liPos, 1);
+      liToast('已取消喜欢');
+    }
+    liStoreSet('likedSongs', liLiked.slice(0, 50));
+    this.liEl.querySelector('[data-act="like"]').classList.toggle('li-liked', liPos === -1);
+  },
+
+  // 根据当前歌曲刷新红心状态
+  liRefreshLike: function () {
+    const liLiked = liStoreGet('likedSongs', []);
+    const liOn = liLiked.some(function (liS) { return liS.id === liPlayer.liCurrent.id; });
+    this.liEl.querySelector('[data-act="like"]').classList.toggle('li-liked', liOn);
   },
 
   liPlay: function (liSong) {
@@ -295,6 +391,7 @@ const liPlayer = {
     this.liEl.querySelector('.li-p-artist').textContent = liSong.artist + ' · ' + liFormatDuration(liSong.duration);
     this.liEl.querySelector('.li-progress i').style.width = '0%';
     this.liEl.classList.add('li-show', 'li-playing');
+    this.liRefreshLike();
 
     // Web Audio 本地合成播放
     liAudioEngine.liStart(liSong);

@@ -28,21 +28,63 @@ if (!liStoreGet('token')) {
   // 收藏与播放历史统计（本地存储）
   const liFavs = liStoreGet('favs', []);
   const liHistory = liStoreGet('history', []);
-  document.getElementById('liFavCount').textContent = liFavs.length + ' 个歌单';
+  const liLikedSongs = liStoreGet('likedSongs', []);
+  document.getElementById('liFavCount').textContent = liLikedSongs.length + ' 首歌曲';
   document.getElementById('liHistoryCount').textContent = liHistory.length + ' 首';
 
-  // 我的收藏弹层
+  // 渲染歌曲行公共函数
+  function liRenderSongRows(liBox, liArr, liEmptyTip) {
+    if (!liArr.length) {
+      liBox.innerHTML = '<li class="li-empty">' + liEmptyTip + '</li>';
+      return;
+    }
+    liBox.innerHTML = liArr.map(function (liSong) {
+      return '<li class="li-song-row" data-id="' + liSong.id + '" data-cover="' + liSong.cover + '" data-artist="' + liSong.artist + '" data-duration="' + (liSong.duration || 200) + '">' +
+        '<img src="' + liSong.cover + '" alt="' + liSong.title + '">' +
+        '<div class="li-song-meta"><p>' + liSong.title + '</p><span>' + liSong.artist + '</span></div>' +
+        liIcon('play').replace('<svg ', '<svg class="li-play-icon" ') +
+        '</li>';
+    }).join('');
+  }
+
+  // 点击行播放
+  function liBindRowPlay(liBox) {
+    liBox.addEventListener('click', function (liE) {
+      const liRow = liE.target.closest('.li-song-row');
+      if (!liRow) return;
+      liPlayer.liPlay({
+        id: parseInt(liRow.dataset.id),
+        title: liRow.querySelector('p').textContent,
+        artist: liRow.dataset.artist,
+        cover: liRow.dataset.cover,
+        duration: parseInt(liRow.dataset.duration) || 200
+      });
+    });
+  }
+
+  // 我的喜欢 / 最近播放 展开/收起
+  const liLikeSec = document.getElementById('liLikeSec');
+  const liHisSec = document.getElementById('liHistorySec2');
   document.getElementById('liMenuFav').addEventListener('click', function (liE) {
     liE.preventDefault();
-    if (!liFavs.length) return liToast('暂无收藏，去歌单页收藏吧');
-    liToast('已收藏 ' + liFavs.length + ' 个歌单：' + liFavs.join('、'));
+    liHisSec.style.display = 'none';
+    const liShow = liLikeSec.style.display === 'none';
+    liLikeSec.style.display = liShow ? 'block' : 'none';
+    if (liShow) {
+      liRenderSongRows(document.getElementById('liLikeList'), liLikedSongs, '还没有喜欢的歌曲，播放时点亮红心吧');
+      liBindRowPlay(document.getElementById('liLikeList'));
+    }
   });
 
-  // 播放历史弹层
   document.getElementById('liMenuHistory').addEventListener('click', function (liE) {
     liE.preventDefault();
-    if (!liHistory.length) return liToast('暂无播放记录');
-    liToast('最近播放：《' + liHistory[0].title + '》-' + liHistory[0].artist);
+    liLikeSec.style.display = 'none';
+    const liShow = liHisSec.style.display === 'none';
+    liHisSec.style.display = liShow ? 'block' : 'none';
+    if (liShow) {
+      liRenderSongRows(document.getElementById('liHistoryList'), liHistory, '暂无播放记录');
+      liBindRowPlay(document.getElementById('liHistoryList'));
+    }
   });
 
   // 退出登录：调接口删 token，清本地存储

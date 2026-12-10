@@ -154,6 +154,23 @@ ul, ol { list-style: none; }
 .li-player.li-playing .li-play-btn .li-icon-pause { display: block; }
 .li-player.li-playing .li-play-btn .li-icon-play { display: none; }
 
+/* 播放条操作按钮（上一首/下一首/喜欢） */
+.li-p-btn {
+  width: 1.9rem; height: 1.9rem;
+  border-radius: 50%;
+  color: var(--li-text-2);
+  display: flex; align-items: center; justify-content: center;
+  flex: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.li-p-btn:active { transform: scale(0.85); }
+.li-p-btn svg { width: 1.05rem; height: 1.05rem; }
+.li-p-btn.li-liked { color: var(--li-accent); }
+
+/* 个人中心歌曲列表 */
+.li-song-list-card { background: var(--li-card); border-radius: var(--li-radius); padding: 0.3rem 1rem; margin-bottom: 0.9rem; }
+.li-list-toggle { display: none; }
+
 @keyframes li-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 /* ================= 轮播图 ================= */
