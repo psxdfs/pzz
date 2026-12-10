@@ -24,6 +24,7 @@ function liGetDb() {
   if (liDb) return liDb;
 
   liDb = new DatabaseSync(LI_DB_PATH);
+  liDb.exec('PRAGMA foreign_keys = ON'); // 开启外键约束，删除被引用数据时接口返回失败
 
   liDb.exec(`
     CREATE TABLE IF NOT EXISTS li_user (

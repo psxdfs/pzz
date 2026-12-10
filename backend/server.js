@@ -275,6 +275,23 @@ liAdminRoutes('song', 'li_song', ['title', 'artist', 'album', 'playlist_id', 'co
 liAdminRoutes('playlist', 'li_playlist', ['name', 'category', 'cover', 'description']);
 liAdminRoutes('user', 'li_user', ['username', 'nickname', 'phone', 'role']);
 
+// 管理端新增用户：需提供密码并加密存储（通用 CRUD 不含密码字段，单独实现）
+liApp.post('/api/admin/user/add', liRequireAdmin, function (liReq, liRes) {
+  const liBody = liReq.body || {};
+  const liUsername = (liBody.username || '').trim();
+  const liPassword = liBody.password || '';
+  if (!/^[a-zA-Z][a-zA-Z0-9_]{3,15}$/.test(liUsername)) return liFail(liRes, 400, '用户名需 4-16 位，字母开头');
+  if (!/^.{6,20}$/.test(liPassword)) return liFail(liRes, 400, '密码需 6-20 位');
+  const liDb = liGetDb();
+  const liExists = liDb.prepare('SELECT id FROM li_user WHERE username = ?').get(liUsername);
+  if (liExists) return liFail(liRes, 400, '用户名已存在');
+  liDb.prepare(
+    'INSERT INTO li_user (username, password, nickname, phone, role, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+  ).run(liUsername, liHashPassword(liPassword), liBody.nickname || liUsername, liBody.phone || '',
+    liBody.role === 'admin' ? 'admin' : 'user', new Date().toISOString().slice(0, 19).replace('T', ' '));
+  liOk(liRes, null, '新增用户成功');
+});
+
 // 管理端用户列表（含 token 数）与歌曲、歌单列表（复用前台列表接口，此处补充管理端搜索接口）
 liApp.get('/api/admin/user/list', liRequireAdmin, function (liReq, liRes) {
   const liPage = Math.max(1, parseInt(liReq.query.page) || 1);

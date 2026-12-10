@@ -3,3 +3,4 @@ backend/node_modules/
 backend/*.db
 .env
 uploads/
+.trae-html-share-packages/
