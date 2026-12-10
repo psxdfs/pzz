@@ -97,17 +97,20 @@ function liToast(liMsg) {
 /* ================= 底部导航（页脚） ================= */
 
 function liRenderTabbar(liActive) {
+  // 还原咪咕音乐底部导航：音乐 / 我的（居中）/ 现场
   const liItems = [
-    ['index.html', 'home', '首页'],
-    ['list.html', 'list', '歌单'],
-    ['search.html', 'search', '搜索'],
-    ['profile.html', 'user', '我的']
+    ['index.html', 'music', '音乐', ''],
+    ['profile.html', 'user', '我的', 'li-center'],
+    ['ai.html', 'fire', '现场', '']
   ];
   const liNav = document.createElement('nav');
   liNav.className = 'li-tabbar';
   liNav.innerHTML = liItems.map(function (liIt) {
-    return '<a href="' + liIt[0] + '" class="' + (liIt[0] === liActive ? 'li-active' : '') + '">' +
-      liIcon(liIt[1]) + '<span>' + liIt[2] + '</span></a>';
+    const liIconHtml = liIt[3] === 'li-center'
+      ? '<span class="li-q-badge">' + liIcon(liIt[1]) + '</span>'
+      : liIcon(liIt[1]);
+    return '<a href="' + liIt[0] + '" class="' + (liIt[0] === liActive ? 'li-active ' : '') + liIt[3] + '">' +
+      liIconHtml + '<span>' + liIt[2] + '</span></a>';
   }).join('');
   document.body.appendChild(liNav);
 }

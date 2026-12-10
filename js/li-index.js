@@ -2,13 +2,13 @@
  * 文件名：li-index.js
  * 作者：li  学号：20250000
  * 编写时间：2026-12-10
- * 功能：首页脚本——轮播图（自动播放+指示点）、tab 选项卡切换榜单、
- *       歌单网格渲染、canvas 粒子背景动画
+ * 功能：首页脚本（还原咪咕音乐音乐页）——轮播图（自动播放+指示点+触摸滑动）、
+ *       推荐歌单网格、排行榜、你可能喜欢、canvas 粒子背景动画
  */
 
 liPageInit('index.html');
 
-/* ================= 1. 轮播图（自动播放 + 点击指示点切换） ================= */
+/* ================= 1. 轮播图（自动播放 + 点击指示点 + 触摸滑动） ================= */
 
 function liInitCarousel() {
   const liTrack = document.getElementById('liBannerTrack');
@@ -34,7 +34,6 @@ function liInitCarousel() {
     liDot.addEventListener('click', function () { liGo(liI); liStart(); });
   });
 
-  // 触摸滑动切换
   let liStartX = 0;
   liTrack.addEventListener('touchstart', function (liE) { liStartX = liE.touches[0].clientX; }, { passive: true });
   liTrack.addEventListener('touchend', function (liE) {
@@ -46,39 +45,28 @@ function liInitCarousel() {
   liStart();
 }
 
-/* ================= 2. tab 选项卡：切换榜单数据 ================= */
+/* ================= 2. 歌曲行渲染（排行榜 / 你可能喜欢共用） ================= */
 
-function liInitTabs() {
-  const liTabBox = document.getElementById('liHotTabs');
-  const liListBox = document.getElementById('liSongList');
+function liRenderSongRows(liBox, liList, liStart) {
+  liBox.innerHTML = liList.map(function (liSong, liI) {
+    return '<li class="li-song-row" data-id="' + liSong.id + '">' +
+      '<span class="li-rank">' + (liStart + liI) + '</span>' +
+      '<img src="' + liSong.cover + '" alt="' + liSong.title + '">' +
+      '<div class="li-song-meta"><p>' + liSong.title + '</p><span>' + liSong.artist + ' · ' + liSong.playlist_name + '</span></div>' +
+      liIcon('play').replace('<svg ', '<svg class="li-play-icon" ') +
+      '</li>';
+  }).join('');
+}
 
-  async function liLoadTab(liTab) {
-    const liUrl = liTab === 'all' ? '/api/song/list?page=1&size=6' : '/api/song/list?page=1&size=6&playlist_id=' + liTab;
-    const liResp = await liFetch(liUrl);
-    liResp.data.list.forEach(function (liSong) { liRowLiCache[liSong.id] = liSong; });
-    liListBox.innerHTML = liResp.data.list.map(function (liSong, liI) {
-      return '<li class="li-song-row" data-id="' + liSong.id + '">' +
-        '<span class="li-rank">' + (liI + 1) + '</span>' +
-        '<img src="' + liSong.cover + '" alt="' + liSong.title + '">' +
-        '<div class="li-song-meta"><p>' + liSong.title + '</p><span>' + liSong.artist + ' · ' + liSong.playlist_name + '</span></div>' +
-        liIcon('play').replace('<svg ', '<svg class="li-play-icon" ') +
-        '</li>';
-    }).join('');
-  }
-
-  liTabBox.addEventListener('click', function (liE) {
-    const liBtn = liE.target.closest('button');
-    if (!liBtn) return;
-    liTabBox.querySelectorAll('button').forEach(function (liB) { liB.classList.remove('li-on'); });
-    liBtn.classList.add('li-on');
-    liLoadTab(liBtn.dataset.tab);
+function liBindRowNav(liBox) {
+  // 点击歌曲行 → 歌曲详情页（歌词/播放）
+  liBox.addEventListener('click', function (liE) {
+    const liRow = liE.target.closest('.li-song-row');
+    if (liRow) location.href = 'song.html?id=' + liRow.dataset.id;
   });
 }
 
-// 缓存当前榜单数据供播放使用
-const liRowLiCache = {};
-
-/* ================= 3. 歌单精选网格 ================= */
+/* ================= 3. 推荐歌单网格 ================= */
 
 async function liLoadPlaylists() {
   const liResp = await liFetch('/api/playlist/list?page=1&size=6');
@@ -108,7 +96,6 @@ function liInitCanvas() {
   liResize();
   window.addEventListener('resize', liResize);
 
-  // 生成漂浮音符粒子
   const liParticles = Array.from({ length: 18 }, function () {
     return {
       x: Math.random() * liWidth,
@@ -141,26 +128,17 @@ function liInitCanvas() {
 
 (async function liMain() {
   liInitCarousel();
-  liInitTabs();
 
-  // 首次加载“热门”榜并缓存数据
-  const liResp = await liFetch('/api/song/list?page=1&size=6');
-  const liListBox = document.getElementById('liSongList');
-  liResp.data.list.forEach(function (liSong) { liRowLiCache[liSong.id] = liSong; });
-  liListBox.innerHTML = liResp.data.list.map(function (liSong, liI) {
-    return '<li class="li-song-row" data-id="' + liSong.id + '">' +
-      '<span class="li-rank">' + (liI + 1) + '</span>' +
-      '<img src="' + liSong.cover + '" alt="' + liSong.title + '">' +
-      '<div class="li-song-meta"><p>' + liSong.title + '</p><span>' + liSong.artist + ' · ' + liSong.playlist_name + '</span></div>' +
-      liIcon('play').replace('<svg ', '<svg class="li-play-icon" ') +
-      '</li>';
-  }).join('');
+  // 排行榜（播放量 Top 6）与你可能喜欢（第 7-12 名）
+  const liResp = await liFetch('/api/song/list?page=1&size=12');
+  const liRankBox = document.getElementById('liRankList');
+  const liLikeBox = document.getElementById('liLikeList');
+  const liAll = liResp.data.list;
 
-  // 点击歌曲行 → 歌曲详情页（歌词/播放）
-  liListBox.addEventListener('click', function (liE) {
-    const liRow = liE.target.closest('.li-song-row');
-    if (liRow) location.href = 'song.html?id=' + liRow.dataset.id;
-  });
+  liRenderSongRows(liRankBox, liAll.slice(0, 6), 1);
+  liBindRowNav(liRankBox);
+  liRenderSongRows(liLikeBox, liAll.slice(6, 12), 7);
+  liBindRowNav(liLikeBox);
 
   liLoadPlaylists();
   liInitCanvas();

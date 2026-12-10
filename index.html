@@ -1,21 +1,22 @@
 <!DOCTYPE html>
 <!--
-  文件名：index.html（首页，一级页面）
+  文件名：index.html（首页，一级页面，高精度还原咪咕音乐 App「音乐」页）
   作者：li  学号：20250000
   编写时间：2026-12-10
-  功能：轮播图、tab 选项卡热歌切换、歌单精选、canvas 粒子动画、迷你播放条
+  功能：白底页头+分类 tab（歌单/电台/排行榜/歌手）、快捷圆形入口、轮播图
+        （canvas 粒子背景）、推荐歌单、排行榜、你可能喜欢、迷你播放条
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>咪咕音乐 - 首页</title>
+  <title>咪咕音乐 - 音乐</title>
   <link rel="icon" href="images/li-logo.svg">
   <link rel="stylesheet" href="css/li.css">
 </head>
 <body>
-  <!-- 页头 -->
-  <header class="li-header">
+  <!-- 页头：白底 logo + 搜索（还原咪咕音乐音乐页顶部） -->
+  <header class="li-header li-home">
     <img class="li-logo" src="images/li-logo.svg" alt="咪咕音乐logo">
     <span class="li-title">咪咕音乐</span>
     <a class="li-search-pill" href="search.html">
@@ -24,7 +25,23 @@
     </a>
   </header>
 
+  <!-- 分类 tab 行（还原咪咕音乐 7.0 四个 tab 入口） -->
+  <nav class="li-cat-tabs">
+    <a class="li-on" href="list.html">歌单</a>
+    <a href="ai.html">电台</a>
+    <a href="#liRankSec">排行榜</a>
+    <a href="search.html">歌手</a>
+  </nav>
+
   <main class="li-main">
+    <!-- 快捷圆形入口 -->
+    <ul class="li-quick">
+      <li><a href="ai.html"><span class="li-q-circle"><svg aria-hidden="true"><use href="#li-i-music"></use></svg></span>每日推荐</a></li>
+      <li><a href="list.html"><span class="li-q-circle"><svg aria-hidden="true"><use href="#li-i-list"></use></svg></span>歌单广场</a></li>
+      <li><a href="#liRankSec"><span class="li-q-circle"><svg aria-hidden="true"><use href="#li-i-fire"></use></svg></span>排行榜</a></li>
+      <li><a href="ai.html"><span class="li-q-circle"><svg aria-hidden="true"><use href="#li-i-ai"></use></svg></span>咪咕现场</a></li>
+    </ul>
+
     <!-- 轮播图（canvas 粒子背景动画覆盖） -->
     <div class="li-banner-wrap">
       <canvas class="li-canvas-bg" id="liCanvasBg"></canvas>
@@ -40,27 +57,31 @@
       </section>
     </div>
 
-    <!-- tab 选项卡：分类内容切换 -->
+    <!-- 推荐歌单 -->
     <section>
       <div class="li-section-head">
-        <h2>歌曲榜</h2>
-        <a href="list.html">更多歌单 ›</a>
-      </div>
-      <div class="li-tabs" id="liHotTabs">
-        <button class="li-on" data-tab="all">热门</button>
-        <button data-tab="1">新歌</button>
-        <button data-tab="2">飙升</button>
-      </div>
-      <ol id="liSongList"></ol>
-    </section>
-
-    <!-- 歌单精选 -->
-    <section>
-      <div class="li-section-head">
-        <h2>歌单精选</h2>
-        <a href="list.html">全部 ›</a>
+        <h2>推荐歌单</h2>
+        <a href="list.html">歌单广场 ›</a>
       </div>
       <ul class="li-grid" id="liPlaylistGrid"></ul>
+    </section>
+
+    <!-- 排行榜 -->
+    <section id="liRankSec">
+      <div class="li-section-head">
+        <h2>排行榜</h2>
+        <span>热歌速递榜</span>
+      </div>
+      <ol id="liRankList"></ol>
+    </section>
+
+    <!-- 你可能喜欢 -->
+    <section>
+      <div class="li-section-head">
+        <h2>你可能喜欢</h2>
+        <span>基于你的收听偏好</span>
+      </div>
+      <ol id="liLikeList"></ol>
     </section>
 
     <p class="li-footer-note">咪咕音乐 · 三级项目演示站<br>悦动心声，乐随指动</p>

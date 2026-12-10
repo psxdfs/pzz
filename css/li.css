@@ -6,8 +6,8 @@
  */
 
 :root {
-  --li-accent: #e84c88;
-  --li-accent-light: #ff7aa2;
+  --li-accent: #f0384e;
+  --li-accent-light: #ff6b7d;
   --li-bg: #f6f7f9;
   --li-card: #ffffff;
   --li-text: #333333;
@@ -69,6 +69,71 @@ ul, ol { list-style: none; }
 .li-search-pill:active { transform: scale(0.97); }
 .li-search-pill svg { width: 1rem; height: 1rem; flex: none; }
 
+/* 首页白底页头（还原咪咕音乐音乐页顶部） */
+.li-header.li-home { background: #fff; box-shadow: none; border-bottom: 1px solid var(--li-line); }
+.li-header.li-home .li-title { color: var(--li-accent); font-weight: 800; letter-spacing: 0.05rem; }
+.li-header.li-home .li-search-pill { background: #f2f3f5; }
+
+/* 顶部分类 tab 行（歌单/电台/排行榜/歌手） */
+.li-cat-tabs {
+  position: sticky;
+  top: 3.5rem;
+  z-index: 89;
+  display: flex;
+  gap: 1.6rem;
+  background: #fff;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--li-line);
+}
+.li-cat-tabs a {
+  font-size: 0.92rem;
+  color: var(--li-text-2);
+  position: relative;
+  padding-bottom: 0.3rem;
+  transition: color 0.3s ease;
+}
+.li-cat-tabs a.li-on { color: var(--li-accent); font-weight: 700; }
+.li-cat-tabs a.li-on::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 1.4rem; height: 0.18rem;
+  border-radius: 0.2rem;
+  background: var(--li-accent);
+}
+
+/* 快捷圆形入口（每日推荐/歌单广场/排行榜/咪咕现场） */
+.li-quick {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.9rem 0.3rem 0.4rem;
+}
+.li-quick a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--li-text-2);
+  transition: transform 0.3s ease;
+}
+.li-quick a:active { transform: scale(0.92); }
+.li-quick .li-q-circle {
+  width: 3rem; height: 3rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--li-accent), var(--li-accent-light));
+  box-shadow: 0 4px 10px rgba(240, 56, 78, 0.28);
+}
+.li-quick .li-q-circle svg { width: 1.3rem; height: 1.3rem; }
+.li-quick li:nth-child(2) .li-q-circle { background: linear-gradient(135deg, #ff9500, #ffbe30); box-shadow: 0 4px 10px rgba(255, 149, 0, 0.25); }
+.li-quick li:nth-child(3) .li-q-circle { background: linear-gradient(135deg, #7a4cff, #b18cff); box-shadow: 0 4px 10px rgba(122, 76, 255, 0.25); }
+.li-quick li:nth-child(4) .li-q-circle { background: linear-gradient(135deg, #00b26b, #4cd98f); box-shadow: 0 4px 10px rgba(0, 178, 107, 0.25); }
+
 .li-header-back { width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center; }
 .li-header-back svg { width: 1.3rem; height: 1.3rem; color: #fff; }
 
@@ -102,6 +167,20 @@ ul, ol { list-style: none; }
 }
 .li-tabbar a svg { width: 1.4rem; height: 1.4rem; }
 .li-tabbar a.li-active { color: var(--li-accent); }
+.li-tabbar a.li-center { transform: translateY(-0.35rem); }
+.li-tabbar a.li-center .li-q-badge {
+  width: 2.6rem; height: 2.6rem;
+  margin: -0.2rem auto 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--li-accent), var(--li-accent-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(240, 56, 78, 0.4);
+}
+.li-tabbar a.li-center .li-q-badge svg { width: 1.3rem; height: 1.3rem; }
+.li-tabbar a.li-center.li-active .li-q-badge { background: linear-gradient(135deg, #c81e33, var(--li-accent)); }
 
 /* ================= 迷你播放条 ================= */
 
