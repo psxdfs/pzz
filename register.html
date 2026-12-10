@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  文件名：register.html（注册页）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：用户名/密码/手机号正则校验、密码一致性校验、注册接口调用
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - 注册</title>
+  <link rel="icon" href="images/li-logo.svg">
+  <link rel="stylesheet" href="css/li.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="li-header">
+    <a class="li-header-back" href="login.html">
+      <svg aria-hidden="true"><use href="#li-i-back"></use></svg>
+    </a>
+    <span class="li-title">注册</span>
+  </header>
+
+  <main class="li-main">
+    <div class="li-form-card">
+      <form id="liRegisterForm" novalidate>
+        <div class="li-form-item">
+          <label>用户名</label>
+          <div class="li-input-box">
+            <svg aria-hidden="true"><use href="#li-i-user"></use></svg>
+            <input type="text" id="liUsername" placeholder="字母开头的 4-16 位用户名" autocomplete="username">
+          </div>
+        </div>
+        <div class="li-form-err" id="liErrUsername"></div>
+
+        <div class="li-form-item">
+          <label>昵称</label>
+          <div class="li-input-box">
+            <svg aria-hidden="true"><use href="#li-i-music"></use></svg>
+            <input type="text" id="liNickname" placeholder="给自己起个昵称吧">
+          </div>
+        </div>
+        <div class="li-form-err" id="liErrNickname"></div>
+
+        <div class="li-form-item">
+          <label>手机号（选填）</label>
+          <div class="li-input-box">
+            <svg aria-hidden="true"><use href="#li-i-phone"></use></svg>
+            <input type="tel" id="liPhone" placeholder="11 位手机号" autocomplete="tel">
+          </div>
+        </div>
+        <div class="li-form-err" id="liErrPhone"></div>
+
+        <div class="li-form-item">
+          <label>密码</label>
+          <div class="li-input-box">
+            <svg aria-hidden="true"><use href="#li-i-lock"></use></svg>
+            <input type="password" id="liPassword" placeholder="6-20 位密码" autocomplete="new-password">
+          </div>
+        </div>
+        <div class="li-form-err" id="liErrPassword"></div>
+
+        <div class="li-form-item">
+          <label>确认密码</label>
+          <div class="li-input-box">
+            <svg aria-hidden="true"><use href="#li-i-lock"></use></svg>
+            <input type="password" id="liPassword2" placeholder="再次输入密码" autocomplete="new-password">
+          </div>
+        </div>
+        <div class="li-form-err" id="liErrPassword2"></div>
+
+        <button type="submit" class="li-submit">注 册</button>
+      </form>
+
+      <p class="li-form-foot">已有账号？<a href="login.html">直接登录</a></p>
+    </div>
+  </main>
+
+  <script src="js/li-common.js"></script>
+  <script src="js/li-auth.js"></script>
+</body>
+</html>

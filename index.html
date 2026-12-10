@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  文件名：index.html（首页，一级页面）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：轮播图、tab 选项卡热歌切换、歌单精选、canvas 粒子动画、迷你播放条
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - 首页</title>
+  <link rel="icon" href="images/li-logo.svg">
+  <link rel="stylesheet" href="css/li.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="li-header">
+    <img class="li-logo" src="images/li-logo.svg" alt="咪咕音乐logo">
+    <span class="li-title">咪咕音乐</span>
+    <a class="li-search-pill" href="search.html">
+      <svg aria-hidden="true"><use href="#li-i-search"></use></svg>
+      <span>搜索歌曲、歌手</span>
+    </a>
+  </header>
+
+  <main class="li-main">
+    <!-- 轮播图（canvas 粒子背景动画覆盖） -->
+    <div class="li-banner-wrap">
+      <canvas class="li-canvas-bg" id="liCanvasBg"></canvas>
+      <section class="li-banner">
+        <div class="li-banner-track" id="liBannerTrack">
+          <img src="images/li-banner-1.svg" alt="banner1">
+          <img src="images/li-banner-2.svg" alt="banner2">
+          <img src="images/li-banner-3.svg" alt="banner3">
+        </div>
+        <div class="li-dots" id="liBannerDots">
+          <i class="li-on"></i><i></i><i></i>
+        </div>
+      </section>
+    </div>
+
+    <!-- tab 选项卡：分类内容切换 -->
+    <section>
+      <div class="li-section-head">
+        <h2>歌曲榜</h2>
+        <a href="list.html">更多歌单 ›</a>
+      </div>
+      <div class="li-tabs" id="liHotTabs">
+        <button class="li-on" data-tab="all">热门</button>
+        <button data-tab="1">新歌</button>
+        <button data-tab="2">飙升</button>
+      </div>
+      <ol id="liSongList"></ol>
+    </section>
+
+    <!-- 歌单精选 -->
+    <section>
+      <div class="li-section-head">
+        <h2>歌单精选</h2>
+        <a href="list.html">全部 ›</a>
+      </div>
+      <ul class="li-grid" id="liPlaylistGrid"></ul>
+    </section>
+
+    <p class="li-footer-note">咪咕音乐 · 三级项目演示站<br>悦动心声，乐随指动</p>
+  </main>
+
+  <script src="js/li-common.js"></script>
+  <script src="js/li-index.js"></script>
+</body>
+</html>

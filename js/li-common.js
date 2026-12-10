@@ -1,0 +1,211 @@
+/**
+ * 文件名：li-common.js
+ * 作者：li  学号：20250000
+ * 编写时间：2026-12-10
+ * 功能：前台公共脚本——接口封装、SVG 图标 sprite、底部导航、迷你播放条、
+ *       返回顶部（滚动监听）、Toast、localStorage 工具
+ */
+
+/* ================= 本地存储工具 ================= */
+
+function liStoreGet(liKey, liDefault) {
+  try {
+    const liVal = localStorage.getItem('li_' + liKey);
+    return liVal === null ? (liDefault || null) : JSON.parse(liVal);
+  } catch (liE) { return liDefault || null; }
+}
+function liStoreSet(liKey, liVal) {
+  localStorage.setItem('li_' + liKey, JSON.stringify(liVal));
+}
+function liStoreDel(liKey) { localStorage.removeItem('li_' + liKey); }
+
+/* ================= 接口封装：自动携带 token，401 统一拦截 ================= */
+
+async function liFetch(liPath, liOptions) {
+  liOptions = liOptions || {};
+  const liHeaders = Object.assign({ 'Content-Type': 'application/json' }, liOptions.headers || {});
+  const liToken = liStoreGet('token');
+  if (liToken) liHeaders['Authorization'] = 'Bearer ' + liToken;
+
+  const liResp = await fetch(liPath, {
+    method: liOptions.method || 'GET',
+    headers: liHeaders,
+    body: liOptions.body ? JSON.stringify(liOptions.body) : undefined
+  });
+  const liJson = await liResp.json();
+
+  // 登录态失效：清除 token 并跳转登录页（登录/注册页除外）
+  if (liJson.code === 401 && !location.pathname.includes('login')) {
+    liStoreDel('token');
+    liStoreDel('user');
+    location.href = 'login.html';
+  }
+  return liJson;
+}
+
+/* ================= SVG 图标 sprite（自定义图标，本地内联） ================= */
+
+function liInjectIcons() {
+  const liSvg = document.createElement('div');
+  liSvg.style.display = 'none';
+  liSvg.innerHTML = `
+  <svg xmlns="http://www.w3.org/2000/svg">
+    <symbol id="li-i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></symbol>
+    <symbol id="li-i-list" viewBox="0 0 24 24"><path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4zm14 0v-3l5 4-5 4z" transform="translate(0 -1)"/></symbol>
+    <symbol id="li-i-search" viewBox="0 0 24 24"><path fill="currentColor" d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.7 12.7l-3.4-3.4-1.4 1.4 3.4 3.4a1 1 0 0 0 1.4-1.4z"/></symbol>
+    <symbol id="li-i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 10c4.4 0 8 2.2 8 5v1H4v-1c0-2.8 3.6-5 8-5z"/></symbol>
+    <symbol id="li-i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5l11 7-11 7z"/></symbol>
+    <symbol id="li-i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></symbol>
+    <symbol id="li-i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8-5.5-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 5.5-8 11-8 11z"/></symbol>
+    <symbol id="li-i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="li-i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="li-i-top" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 14l7-7 7 7M5 20h14"/></symbol>
+    <symbol id="li-i-fire" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2s1 3-1.5 6C8 11 6 12.5 6 15a6 6 0 0 0 12 0c0-2-1-3.5-2-5-.6 1.4-1.6 2-2.5 2 .8-2.6.5-6.5-1.5-10z"/></symbol>
+    <symbol id="li-i-ai" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9zM5 15l.8 1.7L7.5 17.5l-1.7.8L5 20l-.8-1.7L2.5 17.5l1.7-.8z"/></symbol>
+    <symbol id="li-i-music" viewBox="0 0 24 24"><path fill="currentColor" d="M19 3v12.1a3.5 3.5 0 1 1-2-3.2V7.4l-7 1.6v8.1a3.5 3.5 0 1 1-2-3.2V7.5L19 3z"/></symbol>
+    <symbol id="li-i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 16h4v1.5h-4z"/></symbol>
+    <symbol id="li-i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a4 4 0 0 1 4 4v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1V7a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v2h4V7a2 2 0 0 0-2-2z"/></symbol>
+    <symbol id="li-i-trash" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4zm-3 6h12l-1 12H7z"/></symbol>
+    <symbol id="li-i-info" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1 8v7h2v-7zm0-4v2h2V6z"/></symbol>
+    <symbol id="li-i-history" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a9 9 0 1 1-9 9h2a7 7 0 1 0 7-7 7 7 0 0 0-6.3 4H8v2H3V6h2v1.7A9 9 0 0 1 12 3zm-1 5h2v4.6l3 1.8-1 1.7-4-2.4z"/></symbol>
+    <symbol id="li-i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-1 3h2v5.6l3.5 2.1-1 1.7L11 13.7z"/></symbol>
+  </svg>`;
+  document.body.appendChild(liSvg);
+}
+
+// 使用图标的辅助函数：<svg class=".."><use href="#li-i-play"/></svg>
+function liIcon(liName) {
+  return '<svg aria-hidden="true"><use href="#li-i-' + liName + '"/></svg>';
+}
+
+/* ================= Toast ================= */
+
+let liToastTimer = null;
+function liToast(liMsg) {
+  let liEl = document.querySelector('.li-toast');
+  if (!liEl) {
+    liEl = document.createElement('div');
+    liEl.className = 'li-toast';
+    document.body.appendChild(liEl);
+  }
+  liEl.textContent = liMsg;
+  liEl.classList.add('li-show');
+  clearTimeout(liToastTimer);
+  liToastTimer = setTimeout(function () { liEl.classList.remove('li-show'); }, 1800);
+}
+
+/* ================= 底部导航（页脚） ================= */
+
+function liRenderTabbar(liActive) {
+  const liItems = [
+    ['index.html', 'home', '首页'],
+    ['list.html', 'list', '歌单'],
+    ['search.html', 'search', '搜索'],
+    ['profile.html', 'user', '我的']
+  ];
+  const liNav = document.createElement('nav');
+  liNav.className = 'li-tabbar';
+  liNav.innerHTML = liItems.map(function (liIt) {
+    return '<a href="' + liIt[0] + '" class="' + (liIt[0] === liActive ? 'li-active' : '') + '">' +
+      liIcon(liIt[1]) + '<span>' + liIt[2] + '</span></a>';
+  }).join('');
+  document.body.appendChild(liNav);
+}
+
+/* ================= 返回顶部（scroll 滚动监听效果） ================= */
+
+function liBindBackTop() {
+  const liBtn = document.createElement('button');
+  liBtn.className = 'li-backtop';
+  liBtn.innerHTML = liIcon('top');
+  liBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.body.appendChild(liBtn);
+
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) liBtn.classList.add('li-show');
+    else liBtn.classList.remove('li-show');
+  }, { passive: true });
+}
+
+/* ================= 迷你播放条（模拟播放，唱片旋转动画） ================= */
+
+const liPlayer = {
+  liCurrent: null,
+  liTimer: null,
+  liProgress: 0,
+
+  liInit: function () {
+    if (document.querySelector('.li-player')) return;
+    this.liEl = document.createElement('div');
+    this.liEl.className = 'li-player';
+    this.liEl.innerHTML =
+      '<div class="li-disc"><img src="" alt="cover"></div>' +
+      '<div class="li-song-info"><p class="li-p-title"></p><span class="li-p-artist"></span>' +
+      '<div class="li-progress"><i></i></div></div>' +
+      '<button class="li-play-btn">' + liIcon('play') + liIcon('pause') + '</button>';
+    document.body.appendChild(this.liEl);
+
+    const liSelf = this;
+    this.liEl.querySelector('.li-play-btn').addEventListener('click', function () {
+      liSelf.liToggle();
+    });
+  },
+
+  liPlay: function (liSong) {
+    this.liInit();
+    this.liCurrent = liSong;
+    this.liProgress = 0;
+    this.liEl.querySelector('.li-disc img').src = liSong.cover;
+    this.liEl.querySelector('.li-p-title').textContent = liSong.title;
+    this.liEl.querySelector('.li-p-artist').textContent = liSong.artist + ' · ' + liFormatDuration(liSong.duration);
+    this.liEl.classList.add('li-show', 'li-playing');
+
+    // 写入播放历史（本地存储效果）
+    const liHistory = liStoreGet('history', []);
+    liHistory.unshift({ id: liSong.id, title: liSong.title, artist: liSong.artist, cover: liSong.cover, time: Date.now() });
+    liStoreSet('history', liHistory.slice(0, 30));
+
+    clearInterval(this.liTimer);
+    const liSelf = this;
+    this.liTimer = setInterval(function () {
+      liSelf.liProgress += 0.5;
+      if (liSelf.liProgress >= liSong.duration) { liSelf.liPause(); return; }
+      liSelf.liEl.querySelector('.li-progress i').style.width =
+        (liSelf.liProgress / liSong.duration * 100).toFixed(1) + '%';
+    }, 500);
+  },
+
+  liToggle: function () {
+    if (this.liEl.classList.contains('li-playing')) this.liPause();
+    else this.liEl.classList.add('li-playing');
+  },
+
+  liPause: function () {
+    clearInterval(this.liTimer);
+    if (this.liEl) this.liEl.classList.remove('li-playing');
+  }
+};
+
+/* ================= 公共工具 ================= */
+
+// 秒 → mm:ss
+function liFormatDuration(liSec) {
+  liSec = parseInt(liSec) || 0;
+  const liM = Math.floor(liSec / 60), liS = liSec % 60;
+  return liM + ':' + String(liS).padStart(2, '0');
+}
+
+// 播放量格式化（98623 → 9.8万）
+function liFormatPlays(liN) {
+  liN = parseInt(liN) || 0;
+  if (liN >= 100000000) return (liN / 100000000).toFixed(1) + '亿';
+  if (liN >= 10000) return (liN / 10000).toFixed(1) + '万';
+  return String(liN);
+}
+
+// 页面初始化统一入口
+function liPageInit(liActive) {
+  liInjectIcons();
+  liRenderTabbar(liActive);
+  liBindBackTop();
+}

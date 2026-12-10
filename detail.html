@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  文件名：detail.html（歌单详情页，三级页面）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：URL 传参 ?id= 获取歌单详情、歌单内歌曲列表、收藏（localStorage）、迷你播放
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - 歌单详情</title>
+  <link rel="icon" href="images/li-logo.svg">
+  <link rel="stylesheet" href="css/li.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="li-header">
+    <a class="li-header-back" href="list.html">
+      <svg aria-hidden="true"><use href="#li-i-back"></use></svg>
+    </a>
+    <span class="li-title">歌单详情</span>
+    <button class="li-fav-btn" id="liFavBtn" style="margin-left:auto;margin-top:0">
+      <svg aria-hidden="true"><use href="#li-i-heart"></use></svg>
+      <span>收藏</span>
+    </button>
+  </header>
+
+  <main class="li-main">
+    <!-- 歌单信息（URL 传参按 id 加载） -->
+    <section class="li-dl-hero">
+      <img id="liPlCover" src="images/li-pl-01.svg" alt="歌单封面">
+      <div>
+        <h2 id="liPlName">加载中…</h2>
+        <p id="liPlDesc"></p>
+        <span class="li-dl-count" id="liPlCount"></span>
+      </div>
+    </section>
+
+    <!-- 歌单内歌曲列表（内容多于列表页卡片：含专辑、时长、播放量） -->
+    <section>
+      <div class="li-section-head">
+        <h2>歌曲列表</h2>
+        <span id="liSongTotal"></span>
+      </div>
+      <ol id="liSongRows"></ol>
+    </section>
+  </main>
+
+  <script src="js/li-common.js"></script>
+  <script src="js/li-detail.js"></script>
+</body>
+</html>

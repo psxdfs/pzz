@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  文件名：search.html（搜索结果页）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：关键词搜索（input 防抖 + 回车）、搜索历史（localStorage）、热搜词
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - 搜索</title>
+  <link rel="icon" href="images/li-logo.svg">
+  <link rel="stylesheet" href="css/li.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="li-header">
+    <a class="li-header-back" href="index.html">
+      <svg aria-hidden="true"><use href="#li-i-back"></use></svg>
+    </a>
+    <span class="li-title">搜索</span>
+  </header>
+
+  <main class="li-main">
+    <!-- 搜索框 -->
+    <div class="li-form-item" style="margin-bottom:1.1rem">
+      <div class="li-input-box">
+        <svg aria-hidden="true"><use href="#li-i-search"></use></svg>
+        <input type="search" id="liSearchInput" placeholder="输入歌名或歌手，回车搜索">
+      </div>
+    </div>
+
+    <!-- 搜索历史（本地存储） -->
+    <section id="liHistorySec" style="margin-bottom:1.2rem">
+      <div class="li-history-head li-section-head">
+        <h2>搜索历史</h2>
+        <button id="liClearHistory" aria-label="清空历史">
+          <svg aria-hidden="true"><use href="#li-i-trash"></use></svg>
+        </button>
+      </div>
+      <div class="li-hot-words" id="liHistoryWords"></div>
+    </section>
+
+    <!-- 热搜词（来自接口真实播放量数据） -->
+    <section style="margin-bottom:1.2rem">
+      <div class="li-section-head"><h2>热搜榜</h2></div>
+      <div class="li-hot-words" id="liHotWords"></div>
+    </section>
+
+    <!-- 搜索结果 -->
+    <section id="liResultSec" style="display:none">
+      <div class="li-section-head"><h2>搜索结果</h2><span id="liResultCount"></span></div>
+      <ol id="liResultList"></ol>
+    </section>
+  </main>
+
+  <script src="js/li-common.js"></script>
+  <script src="js/li-search.js"></script>
+</body>
+</html>

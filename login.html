@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  文件名：login.html（登录页）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：表单正则校验、服务端图形验证码、登录成功保存 token 保持登录态
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - 登录</title>
+  <link rel="icon" href="images/li-logo.svg">
+  <link rel="stylesheet" href="css/li.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="li-header">
+    <a class="li-header-back" href="index.html">
+      <svg aria-hidden="true"><use href="#li-i-back"></use></svg>
+    </a>
+    <span class="li-title">登录</span>
+  </header>
+
+  <main class="li-main">
+    <div class="li-form-card">
+      <form id="liLoginForm" novalidate>
+        <div class="li-form-item">
+          <label>用户名</label>
+          <div class="li-input-box">
+            <svg aria-hidden="true"><use href="#li-i-user"></use></svg>
+            <input type="text" id="liUsername" placeholder="字母开头的 4-16 位用户名" autocomplete="username">
+          </div>
+        </div>
+        <div class="li-form-err" id="liErrUsername"></div>
+
+        <div class="li-form-item">
+          <label>密码</label>
+          <div class="li-input-box">
+            <svg aria-hidden="true"><use href="#li-i-lock"></use></svg>
+            <input type="password" id="liPassword" placeholder="6-20 位密码" autocomplete="current-password">
+          </div>
+        </div>
+        <div class="li-form-err" id="liErrPassword"></div>
+
+        <div class="li-form-item">
+          <label>图形验证码</label>
+          <div class="li-input-box">
+            <input type="text" id="liCaptcha" placeholder="不区分大小写" maxlength="4">
+            <img class="li-captcha-img" id="liCaptchaImg" src="" alt="图形验证码" title="点击刷新">
+          </div>
+        </div>
+        <div class="li-form-err" id="liErrCaptcha"></div>
+
+        <button type="submit" class="li-submit">登 录</button>
+      </form>
+
+      <p class="li-form-foot">还没有账号？<a href="register.html">立即注册</a></p>
+      <p class="li-form-foot" style="margin-top:0.4rem;font-size:0.7rem">演示账号：li_demo / li123456　管理员：li_admin / li123456</p>
+    </div>
+  </main>
+
+  <script src="js/li-common.js"></script>
+  <script src="js/li-auth.js"></script>
+</body>
+</html>

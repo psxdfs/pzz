@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  文件名：ai.html（AI 音乐助手页，LLM 调用功能页面）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：与大模型对话（后端 /api/ai/chat 服务端代理），支持快捷问题
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - AI 音乐助手</title>
+  <link rel="icon" href="images/li-logo.svg">
+  <link rel="stylesheet" href="css/li.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="li-header">
+    <a class="li-header-back" href="profile.html">
+      <svg aria-hidden="true"><use href="#li-i-back"></use></svg>
+    </a>
+    <span class="li-title">AI 音乐助手</span>
+    <span style="margin-left:auto;font-size:0.7rem;color:rgba(255,255,255,0.85)" id="liAiMode"></span>
+  </header>
+
+  <main class="li-main" style="padding-bottom:4.6rem">
+    <div class="li-chat-box" id="liChatBox">
+      <div class="li-chat-msg li-ai">你好，我是咪咕音乐 AI 助手 🎵 可以帮你找歌、推荐歌单、聊聊音乐。试试下面的问题吧！</div>
+    </div>
+
+    <!-- 快捷提问 -->
+    <div class="li-hot-words" id="liQuickAsk" style="margin-top:0.4rem">
+      <button>推荐适合跑步的歌</button>
+      <button>华语新歌有哪些</button>
+      <button>适合睡前听的轻音乐</button>
+    </div>
+  </main>
+
+  <!-- 输入栏 -->
+  <div class="li-chat-input">
+    <input type="text" id="liChatInput" placeholder="输入你的问题…">
+    <button id="liChatSend">发送</button>
+  </div>
+
+  <script src="js/li-common.js"></script>
+  <script src="js/li-ai.js"></script>
+</body>
+</html>

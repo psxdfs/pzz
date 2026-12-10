@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+  文件名：about.html（关于/帮助页）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：静态信息展示——项目说明、使用帮助、常见问题
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - 关于与帮助</title>
+  <link rel="icon" href="images/li-logo.svg">
+  <link rel="stylesheet" href="css/li.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="li-header">
+    <a class="li-header-back" href="profile.html">
+      <svg aria-hidden="true"><use href="#li-i-back"></use></svg>
+    </a>
+    <span class="li-title">关于与帮助</span>
+  </header>
+
+  <main class="li-main">
+    <section class="li-about-card" style="text-align:center;padding-top:1.6rem;padding-bottom:1.6rem">
+      <img src="images/li-logo.svg" alt="咪咕音乐logo" style="width:3.4rem;height:3.4rem;margin:0 auto 0.6rem">
+      <h3>咪咕音乐 · 演示版</h3>
+      <p>《高级网页设计I》三级项目作品<br>HTML5 + CSS3 + 原生 JavaScript + Node.js</p>
+    </section>
+
+    <section class="li-about-card">
+      <h3>功能介绍</h3>
+      <p>本站以咪咕音乐 App 为原型，提供歌单浏览、歌曲搜索、收藏、播放历史、AI 音乐助手等前台功能，并配有完整的后台管理系统（仪表盘图表、歌曲/歌单/用户增删改查）。数据由 Node.js + SQLite 接口提供，前后端分离。</p>
+    </section>
+
+    <section class="li-about-card">
+      <h3>常见问题</h3>
+      <p>1. 如何收藏歌单？—— 进入歌单详情页，点击右上角“收藏”按钮。</p>
+      <p>2. 播放历史保存在哪？—— 保存在浏览器 localStorage 中，清除浏览器数据会同时清除收藏与历史。</p>
+      <p>3. 忘记密码怎么办？—— 本演示站暂未提供找回密码，可使用演示账号 li_demo / li123456 登录体验。</p>
+    </section>
+
+    <section class="li-about-card">
+      <h3>版权说明</h3>
+      <p>本站为课程学习作品，页面样式参考咪咕音乐，全部歌曲、歌手信息与图片素材均为演示用虚构内容，不用于任何商业用途。</p>
+    </section>
+
+    <p class="li-footer-note">咪咕音乐 · 三级项目演示站<br>悦动心声，乐随指动</p>
+  </main>
+
+  <script src="js/li-common.js"></script>
+</body>
+</html>

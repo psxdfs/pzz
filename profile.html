@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  文件名：profile.html（个人中心）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：登录态校验拦截、用户信息展示、我的收藏/播放历史（localStorage）、退出登录
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - 我的</title>
+  <link rel="icon" href="images/li-logo.svg">
+  <link rel="stylesheet" href="css/li.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="li-header">
+    <img class="li-logo" src="images/li-logo.svg" alt="咪咕音乐logo">
+    <span class="li-title">我的</span>
+  </header>
+
+  <main class="li-main">
+    <!-- 用户信息 -->
+    <section class="li-profile-hero">
+      <img id="liAvatar" src="images/li-avatar.svg" alt="用户头像">
+      <div>
+        <p class="li-p-name" id="liNickname">未登录</p>
+        <p class="li-p-sub" id="liUserSub">登录后可同步收藏与播放历史</p>
+      </div>
+    </section>
+
+    <!-- 功能菜单 -->
+    <nav class="li-menu">
+      <a href="#" id="liMenuFav">
+        <svg aria-hidden="true"><use href="#li-i-heart"></use></svg>
+        <span>我的收藏</span>
+        <span class="li-menu-val" id="liFavCount">0 个歌单</span>
+        <svg class="li-arrow" aria-hidden="true"><use href="#li-i-arrow"></use></svg>
+      </a>
+      <a href="#" id="liMenuHistory">
+        <svg aria-hidden="true"><use href="#li-i-history"></use></svg>
+        <span>播放历史</span>
+        <span class="li-menu-val" id="liHistoryCount">0 首</span>
+        <svg class="li-arrow" aria-hidden="true"><use href="#li-i-arrow"></use></svg>
+      </a>
+      <a href="ai.html">
+        <svg aria-hidden="true"><use href="#li-i-ai"></use></svg>
+        <span>AI 音乐助手</span>
+        <span class="li-menu-val">智能推荐</span>
+        <svg class="li-arrow" aria-hidden="true"><use href="#li-i-arrow"></use></svg>
+      </a>
+      <a href="about.html">
+        <svg aria-hidden="true"><use href="#li-i-info"></use></svg>
+        <span>关于与帮助</span>
+        <svg class="li-arrow" aria-hidden="true"><use href="#li-i-arrow"></use></svg>
+      </a>
+      <a href="admin/index.html" id="liMenuAdmin" style="display:none">
+        <svg aria-hidden="true"><use href="#li-i-list"></use></svg>
+        <span>后台管理</span>
+        <span class="li-menu-val">仅管理员可见</span>
+        <svg class="li-arrow" aria-hidden="true"><use href="#li-i-arrow"></use></svg>
+      </a>
+    </nav>
+
+    <button class="li-logout" id="liLogoutBtn" style="display:none">退出登录</button>
+  </main>
+
+  <script src="js/li-common.js"></script>
+  <script src="js/li-profile.js"></script>
+</body>
+</html>

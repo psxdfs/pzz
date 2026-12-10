@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--
+  文件名：list.html（歌单列表页，二级页面）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：分类筛选 chips、歌单卡片网格、加载更多分页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - 歌单</title>
+  <link rel="icon" href="images/li-logo.svg">
+  <link rel="stylesheet" href="css/li.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="li-header">
+    <a class="li-header-back" href="index.html">
+      <svg aria-hidden="true"><use href="#li-i-back"></use></svg>
+    </a>
+    <span class="li-title">歌单广场</span>
+  </header>
+
+  <main class="li-main">
+    <!-- 分类筛选 -->
+    <div class="li-chips" id="liCatChips">
+      <button class="li-on">全部</button>
+    </div>
+
+    <!-- 歌单卡片列表 -->
+    <ul class="li-grid li-grid-2" id="liPlaylistList"></ul>
+
+    <button class="li-more" id="liLoadMore">加载更多</button>
+    <p class="li-empty" id="liEmptyTip" style="display:none">没有更多歌单了～</p>
+  </main>
+
+  <script src="js/li-common.js"></script>
+  <script src="js/li-list.js"></script>
+</body>
+</html>
