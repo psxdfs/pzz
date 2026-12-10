@@ -44,7 +44,8 @@
       { name: 'cover', label: '封面路径（如 ../images/li-cover-01.svg）', type: 'text', default: '../images/li-cover-01.svg' },
       { name: 'duration', label: '时长（秒）', type: 'number', default: 240 },
       { name: 'plays', label: '初始播放量', type: 'number', default: 0 },
-      { name: 'intro', label: '歌曲简介', type: 'textarea' }
+      { name: 'intro', label: '歌曲简介', type: 'textarea' },
+      { name: 'lyrics', label: '歌词（每行一句，演示填词）', type: 'textarea' }
     ]
   });
 })();

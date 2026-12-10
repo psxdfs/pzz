@@ -156,9 +156,10 @@ function liInitCanvas() {
       '</li>';
   }).join('');
 
+  // 点击歌曲行 → 歌曲详情页（歌词/播放）
   liListBox.addEventListener('click', function (liE) {
     const liRow = liE.target.closest('.li-song-row');
-    if (liRow) liPlayer.liPlay(liRowLiCache[liRow.dataset.id]);
+    if (liRow) location.href = 'song.html?id=' + liRow.dataset.id;
   });
 
   liLoadPlaylists();

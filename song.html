@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  文件名：song.html（歌曲详情页，四级页面）
+  作者：li  学号：20250000
+  编写时间：2026-12-10
+  功能：URL 传参取歌曲 id 加载详情、大封面播放控制、歌词逐行滚动同步、
+        红心喜欢、相关推荐
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - 歌曲详情</title>
+  <link rel="icon" href="images/li-logo.svg">
+  <link rel="stylesheet" href="css/li.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="li-header">
+    <a class="li-header-back" href="javascript:history.back()">
+      <svg aria-hidden="true"><use href="#li-i-back"></use></svg>
+    </a>
+    <span class="li-title">歌曲详情</span>
+    <button class="li-fav-btn" id="liLikeBtn" style="margin-left:auto;margin-top:0">
+      <svg aria-hidden="true"><use href="#li-i-heart"></use></svg>
+      <span>喜欢</span>
+    </button>
+  </header>
+
+  <main class="li-main">
+    <!-- 歌曲信息 -->
+    <section class="li-song-hero">
+      <img id="liSongCover" src="images/li-logo.svg" alt="歌曲封面">
+      <div class="li-song-hero-info">
+        <h2 id="liSongTitle">加载中…</h2>
+        <p id="liSongArtist"></p>
+        <span id="liSongMeta"></span>
+      </div>
+    </section>
+
+    <!-- 播放控制 -->
+    <section class="li-play-ctrl">
+      <button class="li-play-ctrl-btn" id="liBigPlay">
+        <svg aria-hidden="true"><use href="#li-i-play"></use></svg>
+        <span>播放</span>
+      </button>
+      <div class="li-play-progress"><i id="liPlayBar"></i></div>
+      <div class="li-play-time"><span id="liTimeCur">0:00</span><span id="liTimeAll"></span></div>
+    </section>
+
+    <!-- 歌词（演示填词，随播放逐行滚动） -->
+    <section>
+      <div class="li-section-head">
+        <h2>歌词</h2>
+        <span>演示填词 · 非官方歌词</span>
+      </div>
+      <div class="li-lyrics" id="liLyricsBox">
+        <p class="li-empty">暂无歌词</p>
+      </div>
+    </section>
+
+    <!-- 歌曲简介 -->
+    <section class="li-about-card">
+      <h3>歌曲简介</h3>
+      <p id="liSongIntro"></p>
+    </section>
+
+    <!-- 相关推荐 -->
+    <section>
+      <div class="li-section-head"><h2>相关推荐</h2></div>
+      <ol id="liRelatedList"></ol>
+    </section>
+  </main>
+
+  <script src="js/li-common.js"></script>
+  <script src="js/li-song.js"></script>
+</body>
+</html>

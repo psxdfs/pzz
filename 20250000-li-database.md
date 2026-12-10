@@ -58,6 +58,7 @@ CREATE TABLE IF NOT EXISTS li_song (
   duration INTEGER NOT NULL DEFAULT 0,  -- 秒
   plays INTEGER NOT NULL DEFAULT 0,
   intro TEXT DEFAULT '',
+  lyrics TEXT DEFAULT '',               -- 歌词（演示填词，\n 分行）
   created_at TEXT NOT NULL
 );
 

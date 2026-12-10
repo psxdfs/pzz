@@ -324,6 +324,64 @@ ul, ol { list-style: none; }
 .li-more:active { transform: scale(0.95); border-color: var(--li-accent); color: var(--li-accent); }
 .li-empty { text-align: center; color: var(--li-text-3); font-size: 0.85rem; padding: 2.5rem 0; }
 
+/* ================= 歌曲详情页 ================= */
+
+.li-song-hero {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem;
+  margin: -0.9rem -1rem 1rem;
+  background: linear-gradient(180deg, rgba(232, 76, 136, 0.10), transparent);
+}
+.li-song-hero img { width: 8rem; height: 8rem; border-radius: 0.8rem; object-fit: cover; box-shadow: 0 6px 18px rgba(0,0,0,0.16); flex: none; }
+.li-song-hero-info h2 { font-size: 1.1rem; line-height: 1.4; margin-bottom: 0.35rem; }
+.li-song-hero-info p { font-size: 0.8rem; color: var(--li-text-2); }
+.li-song-hero-info span { display: block; margin-top: 0.45rem; font-size: 0.72rem; color: var(--li-text-3); }
+
+/* 播放控制区 */
+.li-play-ctrl { background: var(--li-card); border-radius: var(--li-radius); padding: 1rem; margin-bottom: 1rem; }
+.li-play-ctrl-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem;
+  border-radius: 2.5rem;
+  background: linear-gradient(135deg, var(--li-accent), var(--li-accent-light));
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+.li-play-ctrl-btn:active { transform: scale(0.97); }
+.li-play-ctrl-btn svg { width: 1.1rem; height: 1.1rem; }
+.li-play-progress { height: 3px; background: var(--li-line); border-radius: 3px; margin-top: 0.9rem; }
+.li-play-progress i { display: block; height: 100%; width: 0%; background: var(--li-accent); border-radius: 3px; transition: width 0.5s linear; }
+.li-play-time { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--li-text-3); margin-top: 0.3rem; }
+
+/* 歌词滚动区 */
+.li-lyrics {
+  background: var(--li-card);
+  border-radius: var(--li-radius);
+  padding: 1.2rem 1.1rem;
+  height: 15rem;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+.li-lyrics .li-line {
+  font-size: 0.88rem;
+  color: var(--li-text-3);
+  line-height: 2.2;
+  text-align: center;
+  transition: color 0.4s ease, transform 0.4s ease;
+}
+.li-lyrics .li-line.li-on {
+  color: var(--li-accent);
+  font-weight: 700;
+  transform: scale(1.06);
+}
+
 /* ================= 歌单详情页 ================= */
 
 .li-dl-hero {

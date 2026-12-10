@@ -35,11 +35,10 @@ async function liLoadDetail() {
   }).join('');
 }
 
-// 点击歌曲行播放（缓存详情数据）
-let liSongCache = {};
+// 点击歌曲行 → 歌曲详情页
 document.getElementById('liSongRows').addEventListener('click', function (liE) {
   const liRow = liE.target.closest('.li-song-row');
-  if (liRow && liSongCache[liRow.dataset.id]) liPlayer.liPlay(liSongCache[liRow.dataset.id]);
+  if (liRow) location.href = 'song.html?id=' + liRow.dataset.id;
 });
 
 /* ================= 收藏（本地存储效果） ================= */
@@ -67,11 +66,6 @@ document.getElementById('liFavBtn').addEventListener('click', function () {
 });
 
 (async function liMain() {
-  // 先缓存歌曲数据再渲染，供播放使用
-  const liResp = await liFetch('/api/playlist/detail?id=' + liPlaylistId);
-  if (liResp.code === 0) {
-    liResp.data.songs.forEach(function (liSong) { liSongCache[liSong.id] = liSong; });
-  }
   liLoadDetail();
   liRenderFav();
 })();

@@ -47,18 +47,11 @@ if (!liStoreGet('token')) {
     }).join('');
   }
 
-  // 点击行播放
+  // 点击行跳转歌曲详情页
   function liBindRowPlay(liBox) {
     liBox.addEventListener('click', function (liE) {
       const liRow = liE.target.closest('.li-song-row');
-      if (!liRow) return;
-      liPlayer.liPlay({
-        id: parseInt(liRow.dataset.id),
-        title: liRow.querySelector('p').textContent,
-        artist: liRow.dataset.artist,
-        cover: liRow.dataset.cover,
-        duration: parseInt(liRow.dataset.duration) || 200
-      });
+      if (liRow) location.href = 'song.html?id=' + liRow.dataset.id;
     });
   }
 

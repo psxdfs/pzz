@@ -55,6 +55,7 @@ function liGetDb() {
       duration INTEGER NOT NULL DEFAULT 0,
       plays INTEGER NOT NULL DEFAULT 0,
       intro TEXT DEFAULT '',
+      lyrics TEXT DEFAULT '',
       created_at TEXT NOT NULL
     );
     CREATE TABLE IF NOT EXISTS li_token (

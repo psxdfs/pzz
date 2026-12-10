@@ -84,17 +84,10 @@ async function liDoSearch(liKw) {
   }).join('');
 }
 
-// 结果点击播放
-let liResultCache = {};
-document.getElementById('liResultList').addEventListener('click', async function (liE) {
+// 结果点击 → 歌曲详情页
+document.getElementById('liResultList').addEventListener('click', function (liE) {
   const liRow = liE.target.closest('.li-song-row');
-  if (!liRow) return;
-  const liId = liRow.dataset.id;
-  if (!liResultCache[liId]) {
-    const liResp = await liFetch('/api/song/detail?id=' + liId);
-    if (liResp.code === 0) liResultCache[liId] = liResp.data;
-  }
-  if (liResultCache[liId]) liPlayer.liPlay(liResultCache[liId]);
+  if (liRow) location.href = 'song.html?id=' + liRow.dataset.id;
 });
 
 /* ================= 输入事件：防抖 400ms 实时过滤 + 回车立即搜索 ================= */
