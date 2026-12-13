@@ -631,6 +631,21 @@ ul, ol { list-style: none; }
 }
 .li-comment-like.li-liked { color: var(--li-accent); background: rgba(240, 56, 78, 0.08); }
 
+/* ================= 排行榜页 ================= */
+
+.li-rank-tabs { margin-top: 0.8rem; }
+.li-rank-updated { font-size: 0.7rem; color: var(--li-text-3); text-align: center; padding: 0.5rem 0 0.2rem; }
+.li-medal { width: 1.7rem; text-align: center; font-size: 1.15rem; flex: none; }
+.li-rank-num {
+  width: 1.7rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--li-text-3);
+  font-style: italic;
+  flex: none;
+}
+
 /* ================= 歌单详情页 ================= */
 
 .li-dl-hero {
