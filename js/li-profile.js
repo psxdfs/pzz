@@ -25,6 +25,26 @@ if (!liStoreGet('token')) {
   if (liUser.role === 'admin') document.getElementById('liMenuAdmin').style.display = 'flex';
   document.getElementById('liLogoutBtn').style.display = 'block';
 
+  // 签到与积分（每日首次 +5）
+  const liSignCard = document.getElementById('liSignCard');
+  const liSignBtn = document.getElementById('liSignBtn');
+  const liToday = new Date().toISOString().slice(0, 10);
+  liSignCard.style.display = 'block';
+  document.getElementById('liSignPoints').textContent = liUser.points;
+  function liSetSignState(liSigned) {
+    liSignBtn.disabled = liSigned;
+    liSignBtn.textContent = liSigned ? '已签到' : '签到';
+  }
+  liSetSignState(liUser.sign_date === liToday);
+  liSignBtn.addEventListener('click', async function () {
+    const liSignResp = await liFetch('/api/user/sign', { method: 'POST', body: '{}' });
+    liToast(liSignResp.message);
+    if (liSignResp.code === 0) {
+      document.getElementById('liSignPoints').textContent = liSignResp.data.points;
+      liSetSignState(true);
+    }
+  });
+
   // 会员中心入口状态
   const liUserInfo = liStoreGet('user', null);
   if (liUserInfo && liUserInfo.is_vip === 1) {

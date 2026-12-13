@@ -11,10 +11,10 @@ function liSeed(liDb, liHashPassword) {
 
   // ---------- 用户 ----------
   const liUserInsert = liDb.prepare(
-    'INSERT INTO li_user (username, password, nickname, phone, avatar, role, is_vip, vip_expire, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    'INSERT INTO li_user (username, password, nickname, phone, avatar, role, is_vip, vip_expire, points, sign_date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
   );
-  liUserInsert.run('li_admin', liHashPassword('li123456'), '咪咕管理员', '13800000000', '../images/li-avatar.svg', 'admin', 1, '2027-12-31', liNow);
-  liUserInsert.run('li_demo', liHashPassword('li123456'), '乐享听友', '13800000001', '../images/li-avatar.svg', 'user', 0, '', liNow);
+  liUserInsert.run('li_admin', liHashPassword('li123456'), '咪咕管理员', '13800000000', '../images/li-avatar.svg', 'admin', 1, '2027-12-31', 120, '', liNow);
+  liUserInsert.run('li_demo', liHashPassword('li123456'), '乐享听友', '13800000001', '../images/li-avatar.svg', 'user', 0, '', 35, '', liNow);
 
   // ---------- 歌单（分类，模仿咪咕音乐榜单栏目） ----------
   const liPlaylists = [
@@ -98,11 +98,11 @@ function liSeed(liDb, liHashPassword) {
   // ---------- 演示用户与歌曲评论 ----------
   const liDemoUsers = ['乐享小达人', '耳机不离身', '深夜电台', '音浪玩家'];
   const liDemoInsert = liDb.prepare(
-    'INSERT INTO li_user (username, password, nickname, phone, avatar, role, is_vip, vip_expire, created_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?)'
+    'INSERT INTO li_user (username, password, nickname, phone, avatar, role, is_vip, vip_expire, points, sign_date, created_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)'
   );
   const liDemoIds = [];
   liDemoUsers.forEach(function (liNick, liI) {
-    const liInfo = liDemoInsert.run('li_fan' + (liI + 1), liHashPassword('li123456'), liNick, '', '../images/li-avatar.svg', 'user', '', liNow);
+    const liInfo = liDemoInsert.run('li_fan' + (liI + 1), liHashPassword('li123456'), liNick, '', '../images/li-avatar.svg', 'user', '', 10 + liI * 5, '', liNow);
     liDemoIds.push(Number(liInfo.lastInsertRowid));
   });
 

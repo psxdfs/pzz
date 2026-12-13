@@ -21,7 +21,7 @@
 | 404 | 数据不存在 |
 | 500 | 服务端错误 |
 
-## 接口清单总览（共 17 个）
+## 接口清单总览（共 22 个）
 
 | # | 接口 | 方法 | 路径 | 鉴权 |
 |---|------|------|------|------|
@@ -36,12 +36,17 @@
 | 9 | 退出登录 | POST | /api/user/logout | 登录 |
 | 10 | 当前用户信息 | GET | /api/user/info | 登录 |
 | 11 | 开通/续费会员 | POST | /api/user/vip | 登录 |
-| 12 | 歌曲-新增 | POST | /api/admin/song/add | 管理员 |
-| 13 | 歌曲-修改/删除 | PUT/DELETE | /api/admin/song/:id | 管理员 |
-| 14 | 歌单-新增 | POST | /api/admin/playlist/add | 管理员 |
-| 15 | 歌单/用户-修改/删除 | PUT/DELETE | /api/admin/playlist/:id、/api/admin/user/:id | 管理员 |
-| 16 | 用户-新增/列表（管理端） | POST/GET | /api/admin/user/add、/api/admin/{song,playlist,user}/list | 管理员 |
-| 17 | 统计（仪表盘） | GET | /api/admin/stat/overview | 管理员 |
+| 12 | 每日签到 | POST | /api/user/sign | 登录 |
+| 13 | 评论列表 | GET | /api/comment/list | 公开 |
+| 14 | 发表评论 | POST | /api/comment/add | 登录 |
+| 15 | 评论点赞 | POST | /api/comment/like | 公开 |
+| 16 | 播放量自增 | POST | /api/song/play/:id | 公开 |
+| 17 | 歌曲-新增 | POST | /api/admin/song/add | 管理员 |
+| 18 | 歌曲-修改/删除 | PUT/DELETE | /api/admin/song/:id | 管理员 |
+| 19 | 歌单-新增 | POST | /api/admin/playlist/add | 管理员 |
+| 20 | 歌单/用户/评论-修改/删除 | PUT/DELETE | /api/admin/{playlist,user,comment}/:id | 管理员 |
+| 21 | 用户/评论-新增/列表（管理端） | POST/GET | /api/admin/user/add、/api/admin/{song,playlist,user,comment}/list | 管理员 |
+| 22 | 统计（仪表盘） | GET | /api/admin/stat/overview | 管理员 |
 
 另有 LLM 接口：POST /api/ai/chat（详见第 12 节）。
 

@@ -134,6 +134,19 @@ liApp.post('/api/user/login', function (liReq, liRes) {
   }, '登录成功');
 });
 
+// 每日签到（需登录）：每天首次 +5 积分，重复签到返回当天状态
+liApp.post('/api/user/sign', liRequireAuth, function (liReq, liRes) {
+  const liToday = new Date().toISOString().slice(0, 10);
+  const liRow = liReq.liUser;
+  if (liRow.sign_date === liToday) {
+    return liOk(liRes, { points: liRow.points, signed: true, today: liToday }, '今天已签到过啦');
+  }
+  const liNewPoints = liRow.points + 5;
+  liGetDb().prepare('UPDATE li_user SET points = ?, sign_date = ? WHERE id = ?')
+    .run(liNewPoints, liToday, liRow.id);
+  liOk(liRes, { points: liNewPoints, signed: true, today: liToday }, '签到成功，积分 +5');
+});
+
 // 开通/续费会员（需登录）：plan = month | quarter | year
 liApp.post('/api/user/vip', liRequireAuth, function (liReq, liRes) {
   const liPlan = (liReq.body && liReq.body.plan) || 'month';
@@ -165,7 +178,7 @@ liApp.post('/api/user/logout', liRequireAuth, function (liReq, liRes) {
 // 当前用户信息（需登录）
 liApp.get('/api/user/info', liRequireAuth, function (liReq, liRes) {
   const liRow = liReq.liUser;
-  liOk(liRes, { id: liRow.id, username: liRow.username, nickname: liRow.nickname, phone: liRow.phone, avatar: liRow.avatar, role: liRow.role, is_vip: liRow.is_vip, vip_expire: liRow.vip_expire, created_at: liRow.created_at });
+  liOk(liRes, { id: liRow.id, username: liRow.username, nickname: liRow.nickname, phone: liRow.phone, avatar: liRow.avatar, role: liRow.role, is_vip: liRow.is_vip, vip_expire: liRow.vip_expire, points: liRow.points, sign_date: liRow.sign_date, created_at: liRow.created_at });
 });
 
 /* ================= 评论模块 ================= */

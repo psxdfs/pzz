@@ -37,6 +37,8 @@ function liGetDb() {
       role TEXT NOT NULL DEFAULT 'user',
       is_vip INTEGER NOT NULL DEFAULT 0,  -- 会员状态 0/1
       vip_expire TEXT NOT NULL DEFAULT '',-- 会员到期日 YYYY-MM-DD
+      points INTEGER NOT NULL DEFAULT 0,  -- 积分（每日签到 +5）
+      sign_date TEXT NOT NULL DEFAULT '', -- 最近签到日 YYYY-MM-DD
       created_at TEXT NOT NULL
     );
     CREATE TABLE IF NOT EXISTS li_playlist (

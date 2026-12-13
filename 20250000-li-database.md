@@ -36,6 +36,8 @@ CREATE TABLE IF NOT EXISTS li_user (
   role TEXT NOT NULL DEFAULT 'user',    -- 角色：user / admin
   is_vip INTEGER NOT NULL DEFAULT 0,    -- 会员状态 0/1
   vip_expire TEXT NOT NULL DEFAULT '',  -- 会员到期日 YYYY-MM-DD
+  points INTEGER NOT NULL DEFAULT 0,    -- 积分（每日签到 +5）
+  sign_date TEXT NOT NULL DEFAULT '',   -- 最近签到日 YYYY-MM-DD
   created_at TEXT NOT NULL
 );
 
@@ -62,6 +64,16 @@ CREATE TABLE IF NOT EXISTS li_song (
   intro TEXT DEFAULT '',
   lyrics TEXT DEFAULT '',               -- 歌词（支持 LRC 时间轴，\n 分行）
   vip INTEGER NOT NULL DEFAULT 0,       -- VIP 歌曲 0/1（非会员试听 15 秒）
+  created_at TEXT NOT NULL
+);
+
+-- 5. 评论表（歌曲评论，多对一 → 歌曲/用户）
+CREATE TABLE IF NOT EXISTS li_comment (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  song_id INTEGER NOT NULL REFERENCES li_song(id),
+  user_id INTEGER NOT NULL REFERENCES li_user(id),
+  content TEXT NOT NULL,                -- 评论内容（≤200 字）
+  likes INTEGER NOT NULL DEFAULT 0,     -- 点赞数
   created_at TEXT NOT NULL
 );
 
