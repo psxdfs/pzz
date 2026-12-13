@@ -168,6 +168,63 @@ liApp.get('/api/user/info', liRequireAuth, function (liReq, liRes) {
   liOk(liRes, { id: liRow.id, username: liRow.username, nickname: liRow.nickname, phone: liRow.phone, avatar: liRow.avatar, role: liRow.role, is_vip: liRow.is_vip, vip_expire: liRow.vip_expire, created_at: liRow.created_at });
 });
 
+/* ================= 评论模块 ================= */
+
+// 评论分页列表（公开，按时间倒序）
+liApp.get('/api/comment/list', function (liReq, liRes) {
+  const liSongId = parseInt(liReq.query.song_id) || 0;
+  if (!liSongId) return liFail(liRes, 400, '缺少 song_id 参数');
+  const liPage = Math.max(1, parseInt(liReq.query.page) || 1);
+  const liSize = Math.min(30, Math.max(1, parseInt(liReq.query.size) || 10));
+  const liDb = liGetDb();
+  const liTotal = liDb.prepare('SELECT COUNT(*) AS c FROM li_comment WHERE song_id = ?').get(liSongId).c;
+  const liList = liDb.prepare(
+    'SELECT c.id, c.content, c.likes, c.created_at, u.nickname, u.avatar, u.is_vip ' +
+    'FROM li_comment c JOIN li_user u ON u.id = c.user_id ' +
+    'WHERE c.song_id = ? ORDER BY c.id DESC LIMIT ? OFFSET ?'
+  ).all(liSongId, liSize, (liPage - 1) * liSize);
+  liOk(liRes, { total: liTotal, list: liList });
+});
+
+// 发表评论（需登录）
+liApp.post('/api/comment/add', liRequireAuth, function (liReq, liRes) {
+  const liSongId = parseInt(liReq.body && liReq.body.song_id) || 0;
+  const liContent = ((liReq.body && liReq.body.content) || '').trim();
+  if (!liSongId) return liFail(liRes, 400, '缺少 song_id 参数');
+  if (!liContent) return liFail(liRes, 400, '评论内容不能为空');
+  if (liContent.length > 200) return liFail(liRes, 400, '评论最多 200 字');
+
+  const liDb = liGetDb();
+  const liSong = liDb.prepare('SELECT id FROM li_song WHERE id = ?').get(liSongId);
+  if (!liSong) return liFail(liRes, 404, '歌曲不存在');
+  const liInfo = liDb.prepare(
+    'INSERT INTO li_comment (song_id, user_id, content, likes, created_at) VALUES (?, ?, ?, 0, ?)'
+  ).run(liSongId, liReq.liUser.id, liContent, new Date().toISOString().slice(0, 19).replace('T', ' '));
+  liOk(liRes, { id: Number(liInfo.lastInsertRowid) }, '评论发表成功');
+});
+
+// 播放量自增（前台播放歌曲时调用）
+liApp.post('/api/song/play/:id', function (liReq, liRes) {
+  const liId = parseInt(liReq.params.id) || 0;
+  const liDb = liGetDb();
+  const liRow = liDb.prepare('SELECT id FROM li_song WHERE id = ?').get(liId);
+  if (!liRow) return liFail(liRes, 404, '歌曲不存在');
+  liDb.prepare('UPDATE li_song SET plays = plays + 1 WHERE id = ?').run(liId);
+  liOk(liRes, null, '播放量已更新');
+});
+
+// 评论点赞（公开，防刷：同一浏览器由前端 localStorage 记录已点赞 id）
+liApp.post('/api/comment/like', function (liReq, liRes) {
+  const liCommentId = parseInt(liReq.body && liReq.body.comment_id) || 0;
+  if (!liCommentId) return liFail(liRes, 400, '缺少 comment_id 参数');
+  const liDb = liGetDb();
+  const liRow = liDb.prepare('SELECT id FROM li_comment WHERE id = ?').get(liCommentId);
+  if (!liRow) return liFail(liRes, 404, '评论不存在');
+  const liNewLikes = liDb.prepare('UPDATE li_comment SET likes = likes + 1 WHERE id = ?').run(liCommentId);
+  const liLikes = liDb.prepare('SELECT likes FROM li_comment WHERE id = ?').get(liCommentId).likes;
+  liOk(liRes, { likes: liLikes }, '点赞成功');
+});
+
 /* ================= 歌曲模块 ================= */
 
 // 歌曲分页列表（支持按歌单筛选、按播放量排序）
@@ -295,6 +352,7 @@ function liAdminRoutes(liBase, liTable, liFields) {
 liAdminRoutes('song', 'li_song', ['title', 'artist', 'album', 'playlist_id', 'cover', 'duration', 'plays', 'intro']);
 liAdminRoutes('playlist', 'li_playlist', ['name', 'category', 'cover', 'description']);
 liAdminRoutes('user', 'li_user', ['username', 'nickname', 'phone', 'role', 'is_vip', 'vip_expire']);
+liAdminRoutes('comment', 'li_comment', ['song_id', 'user_id', 'content']);
 
 // 管理端新增用户：需提供密码并加密存储（通用 CRUD 不含密码字段，单独实现）
 liApp.post('/api/admin/user/add', liRequireAdmin, function (liReq, liRes) {

@@ -33,6 +33,7 @@ function liAdminLayout(liActive, liTitle) {
     liNavItem('songs.html', 'music', '歌曲管理') +
     liNavItem('playlists.html', 'list', '歌单管理') +
     liNavItem('users.html', 'user', '用户管理') +
+    liNavItem('comments.html', 'list', '评论管理') +
     '</nav>' +
     '<div class="li-a-user"><span id="liAdminWho">…</span><br><a class="li-a-logout" id="liAdminLogout">退出登录</a></div>';
   document.body.insertBefore(liSide, document.body.firstChild);

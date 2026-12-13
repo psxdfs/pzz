@@ -135,6 +135,73 @@ setInterval(function () {
   liBigPlay.classList.toggle('li-playing', !!liPlaying);
 }, 500);
 
+/* ================= 评论 ================= */
+
+// 渲染评论列表
+async function liLoadComments() {
+  const liResp = await liFetch('/api/comment/list?song_id=' + liSongId + '&size=20');
+  if (liResp.code !== 0) return;
+  document.getElementById('liCommentCount').textContent = liResp.data.total + ' 条';
+  const liList = liResp.data.list;
+  const liBox = document.getElementById('liCommentList');
+  if (!liList.length) {
+    liBox.innerHTML = '<li class="li-empty">还没有评论，快来抢沙发</li>';
+    return;
+  }
+  const liLikedIds = liStoreGet('likedComments', []);
+  liBox.innerHTML = liList.map(function (liC) {
+    const liLiked = liLikedIds.indexOf(liC.id) !== -1;
+    return '<li class="li-comment">' +
+      '<img src="' + liC.avatar + '" alt="头像">' +
+      '<div class="li-comment-body">' +
+      '<p class="li-comment-name">' + liC.nickname + (liC.is_vip === 1 ? '<i class="li-vip-tag">VIP</i>' : '') +
+      '<span class="li-comment-time">' + liC.created_at.slice(0, 10) + '</span></p>' +
+      '<p class="li-comment-text">' + liC.content + '</p>' +
+      '<button class="li-comment-like' + (liLiked ? ' li-liked' : '') + '" data-id="' + liC.id + '">' +
+      '♥ ' + (liC.likes + (liLiked ? 1 : 0)) + '</button>' +
+      '</div></li>';
+  }).join('');
+}
+
+// 发表评论（需登录）
+document.getElementById('liCommentSubmit').addEventListener('click', async function () {
+  const liInput = document.getElementById('liCommentInput');
+  const liContent = liInput.value.trim();
+  if (!liContent) return liToast('评论内容不能为空');
+  if (!liStoreGet('token', '')) {
+    if (confirm('发表评论需要先登录，是否前往登录页？')) location.href = 'login.html';
+    return;
+  }
+  const liResp = await liFetch('/api/comment/add', {
+    method: 'POST',
+    body: JSON.stringify({ song_id: liSongId, content: liContent })
+  });
+  if (liResp.code === 0) {
+    liToast('评论发表成功');
+    liInput.value = '';
+    liLoadComments();
+  } else {
+    liToast(liResp.message);
+  }
+});
+
+// 评论点赞（本地记录防重复刷新）
+document.getElementById('liCommentList').addEventListener('click', async function (liE) {
+  const liBtn = liE.target.closest('.li-comment-like');
+  if (!liBtn || liBtn.classList.contains('li-liked')) return;
+  const liResp = await liFetch('/api/comment/like', {
+    method: 'POST',
+    body: JSON.stringify({ comment_id: parseInt(liBtn.dataset.id) })
+  });
+  if (liResp.code === 0) {
+    const liLikedIds = liStoreGet('likedComments', []);
+    liLikedIds.push(parseInt(liBtn.dataset.id));
+    liStoreSet('likedComments', liLikedIds);
+    liBtn.classList.add('li-liked');
+    liBtn.textContent = '♥ ' + liResp.data.likes;
+  }
+});
+
 /* ================= 红心喜欢 ================= */
 
 function liRenderLike() {
@@ -164,4 +231,5 @@ document.getElementById('liLikeBtn').addEventListener('click', function () {
 (async function liMain() {
   await liLoadDetail();
   liRenderLike();
+  liLoadComments();
 })();

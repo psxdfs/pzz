@@ -419,6 +419,9 @@ const liPlayer = {
     // Web Audio 本地合成播放
     liAudioEngine.liStart(liSong);
 
+    // 播放量自增（静默上报，仪表盘数据真实联动）
+    liFetch('/api/song/play/' + liSong.id, { method: 'POST', body: '{}' });
+
     // 写入播放历史（本地存储效果）
     const liHistory = liStoreGet('history', []);
     liHistory.unshift({ id: liSong.id, title: liSong.title, artist: liSong.artist, cover: liSong.cover, time: Date.now() });

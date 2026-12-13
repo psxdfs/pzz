@@ -61,6 +61,14 @@ function liGetDb() {
       vip INTEGER DEFAULT 0,              -- VIP 歌曲 0/1（非会员试听）
       created_at TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS li_comment (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      song_id INTEGER NOT NULL REFERENCES li_song(id),
+      user_id INTEGER NOT NULL REFERENCES li_user(id),
+      content TEXT NOT NULL,
+      likes INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS li_token (
       token TEXT PRIMARY KEY,
       user_id INTEGER NOT NULL REFERENCES li_user(id),

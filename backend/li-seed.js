@@ -95,7 +95,55 @@ function liSeed(liDb, liHashPassword) {
     liSongInsert.run(liRow[0], liRow[1], liRow[2], liRow[3], '../images/' + liRow[4], liRow[5], liRow[6], liRow[7], liRow[8], liVipIds.indexOf(liI + 1) !== -1 ? 1 : 0, liNow);
   });
 
-  console.log('[li-seed] 种子数据写入完成：1 管理员 + 1 用户 + 8 歌单 + 24 歌曲（真实歌曲信息与真实封面）');
+  // ---------- 演示用户与歌曲评论 ----------
+  const liDemoUsers = ['乐享小达人', '耳机不离身', '深夜电台', '音浪玩家'];
+  const liDemoInsert = liDb.prepare(
+    'INSERT INTO li_user (username, password, nickname, phone, avatar, role, is_vip, vip_expire, created_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?)'
+  );
+  const liDemoIds = [];
+  liDemoUsers.forEach(function (liNick, liI) {
+    const liInfo = liDemoInsert.run('li_fan' + (liI + 1), liHashPassword('li123456'), liNick, '', '../images/li-avatar.svg', 'user', '', liNow);
+    liDemoIds.push(Number(liInfo.lastInsertRowid));
+  });
+
+  // [歌曲id, 演示用户序号, 评论内容, 点赞数]——覆盖全部 24 首歌，每首 2 条
+  const liCommentData = [
+    [1, 0, '乌梅子酱的副歌真的太甜了，单曲循环一整天！', 128], [1, 1, '李荣浩的歌总能把日常唱出味道，收藏了。', 56],
+    [2, 2, '向云端一响，仿佛整个人都轻盈了，通勤必听。', 89], [2, 3, '夏日限定治愈神曲，强烈推荐给emo的朋友。', 34],
+    [3, 0, '赵雷讲故事的功力太强了，听懂已是曲中人。', 210], [3, 2, '深夜听《我记得》破防了，思绪万千。', 77],
+    [4, 1, '孤勇者前奏一响全身起鸡皮疙瘩，燃到不行！', 356], [4, 3, '致敬每一个平凡英雄，陈奕迅的演绎无可挑剔。', 198],
+    [5, 0, '「我曾难自拔于世界之大」，青春回忆杀。', 245], [5, 2, '起风了永远的神，高考那年循环了一夏天。', 156],
+    [6, 1, '大风吹的复古Disco氛围感拉满，舞池神曲！', 92], [6, 3, '王赫野和刘惜君的声线太搭了。', 41],
+    [7, 0, '周杰伦的晴天就是青春本身，前奏一响回到教室。', 666], [7, 1, '叶惠美专辑封神，晴天是永远的白月光。', 432],
+    [8, 2, '童话里都是骗人的，但这首歌是真心话。', 187], [8, 0, '光良的嗓音干净得像少年时代。', 95],
+    [9, 3, '后来终于学会去爱，可惜人已不在。', 276], [9, 1, '毕业晚会全班合唱的歌，听一次哭一次。', 143],
+    [10, 0, 'Faded电音一响就是整个夜晚，Alan Walker yyds。', 289], [10, 2, '空灵女声加标志性电音，百听不厌。', 167],
+    [11, 1, 'Shape of You的节拍太洗脑了，健身房必备。', 134], [11, 3, 'Ed Sheeran的创作才华无懈可击。', 88],
+    [12, 2, 'Unity热血沸腾，比赛视频标配BGM。', 76], [12, 0, 'TheFatRat的电音永远充满希望感。', 45],
+    [13, 1, '和我在成都的街头走一走，去过玉林路才懂这首歌。', 312], [13, 3, '小酒馆打卡成功，歌里的成都太温柔了。', 178],
+    [14, 0, '你在南方的艳阳里大雪纷飞，词太美了。', 154], [14, 2, '南山南的故事感，民谣天花板。', 87],
+    [15, 3, '平凡之路唱尽了我们每个人走过的路。', 298], [15, 0, '朴树的声音里有故事，永远热爱。', 165],
+    [16, 1, '光年之外的高音太震撼，邓紫棋铁肺！', 221], [16, 2, '电影和歌都绝配，宇宙级的浪漫。', 109],
+    [17, 0, '凉凉夜色，三生三世的回忆涌上来了。', 198], [17, 1, '张碧晨杨宗纬的对唱古装剧神曲。', 102],
+    [18, 2, '如愿唱哭我了，王菲的空灵嗓音无敌。', 234], [18, 3, '山河无恙，烟火寻常，如愿。', 156],
+    [19, 0, '来左边跟我一起画个龙！全场嗨翻。', 187], [19, 1, '野狼Disco的东北蒸汽波太魔性了。', 98],
+    [20, 2, '华夏的国风说唱气势磅礴，文化自信！', 143], [20, 3, 'GAI把中文说唱做出了自己的味道。', 76],
+    [21, 1, '兰花草改编得太妙了，传统与现代的碰撞。', 87], [21, 0, '我从山中来，带着兰花草，经典。', 54],
+    [22, 2, 'Flower Dance开场钢琴riff永远的神！', 176], [22, 3, '花瓣落键的采样太浪漫了，纯音乐经典。', 121],
+    [23, 0, 'River Flows in You，温柔到心坎里。', 165], [23, 1, 'Yiruma的琴声能治愈一切疲惫。', 92],
+    [24, 3, '克罗地亚狂想曲，废墟上的激昂乐章！', 143], [24, 2, 'Maksim的指速太恐怖了，燃到炸。', 98]
+  ];
+  const liCommentInsert = liDb.prepare(
+    'INSERT INTO li_comment (song_id, user_id, content, likes, created_at) VALUES (?, ?, ?, ?, ?)'
+  );
+  liCommentData.forEach(function (liRow, liI) {
+    // 时间错开：越靠前越早，让评论看起来自然
+    const liDaysAgo = Math.floor(liI / 2) + 1;
+    const liDate = new Date(Date.now() - liDaysAgo * 86400000).toISOString().slice(0, 19).replace('T', ' ');
+    liCommentInsert.run(liRow[0], liDemoIds[liRow[1]], liRow[2], liRow[3], liDate);
+  });
+
+  console.log('[li-seed] 种子数据写入完成：5 用户 + 8 歌单 + 24 歌曲（真实歌曲信息与真实封面）+ 48 条评论');
 }
 
 module.exports = { liSeed };
