@@ -314,6 +314,12 @@ const liAudioEngine = {
 
 /* ================= 迷你播放条（Web Audio 真实发声 + 唱片旋转动画） ================= */
 
+// 当前用户是否为会员（登录后 user 缓存于 localStorage）
+function liIsVip() {
+  const liUser = liStoreGet('user', null);
+  return !!(liUser && liUser.is_vip === 1);
+}
+
 const liPlayer = {
   liCurrent: null,
   liTimer: null,
@@ -325,7 +331,7 @@ const liPlayer = {
     this.liEl.className = 'li-player';
     this.liEl.innerHTML =
       '<div class="li-disc"><img src="" alt="cover"></div>' +
-      '<div class="li-song-info"><p class="li-p-title"></p><span class="li-p-artist"></span>' +
+      '<div class="li-song-info"><p class="li-p-title"></p><i class="li-vip-tag" style="display:none">VIP</i><span class="li-p-artist"></span>' +
       '<div class="li-progress"><i></i></div></div>' +
       '<button class="li-p-btn" data-act="like" aria-label="喜欢">' + liIcon('heart') + '</button>' +
       '<button class="li-p-btn" data-act="prev" aria-label="上一首">' + liIcon('back') + '</button>' +
@@ -394,7 +400,21 @@ const liPlayer = {
     this.liEl.querySelector('.li-p-artist').textContent = liSong.artist + ' · ' + liFormatDuration(liSong.duration);
     this.liEl.querySelector('.li-progress i').style.width = '0%';
     this.liEl.classList.add('li-show', 'li-playing');
+    this.liEl.querySelector('.li-vip-tag').style.display = liSong.vip === 1 ? 'inline-block' : 'none';
     this.liRefreshLike();
+
+    // VIP 歌曲非会员试听：15 秒后暂停并引导开通
+    clearTimeout(this.liTrialTimer);
+    if (liSong.vip === 1 && !liIsVip()) {
+      this.liTrialTimer = setTimeout(function () {
+        if (liPlayer.liCurrent && liPlayer.liCurrent.id === liSong.id && liPlayer.liEl.classList.contains('li-playing')) {
+          liPlayer.liToggle(); // 暂停试听
+          if (confirm('VIP 歌曲试听结束（15 秒）\n开通咪咕会员可畅听完整歌曲，是否前往会员中心？')) {
+            location.href = 'vip.html';
+          }
+        }
+      }, 15000);
+    }
 
     // Web Audio 本地合成播放
     liAudioEngine.liStart(liSong);

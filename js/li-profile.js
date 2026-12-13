@@ -25,6 +25,13 @@ if (!liStoreGet('token')) {
   if (liUser.role === 'admin') document.getElementById('liMenuAdmin').style.display = 'flex';
   document.getElementById('liLogoutBtn').style.display = 'block';
 
+  // 会员中心入口状态
+  const liUserInfo = liStoreGet('user', null);
+  if (liUserInfo && liUserInfo.is_vip === 1) {
+    document.getElementById('liVipEntryTitle').innerHTML = '咪咕会员 <i class="li-vip-tag">VIP</i>';
+    document.getElementById('liVipEntryDesc').textContent = '有效期至 ' + (liUserInfo.vip_expire || '') + '，到期自动顺延优惠';
+  }
+
   // 收藏与播放历史统计（本地存储）
   const liFavs = liStoreGet('favs', []);
   const liHistory = liStoreGet('history', []);

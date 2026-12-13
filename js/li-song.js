@@ -36,13 +36,18 @@ async function liLoadDetail() {
   liSongData = liResp.data;
 
   document.getElementById('liSongCover').src = liSongData.cover;
-  document.getElementById('liSongTitle').textContent = liSongData.title;
+  document.getElementById('liSongTitle').innerHTML = liSongData.title + (liSongData.vip === 1 ? '<i class="li-vip-tag">VIP</i>' : '');
   document.getElementById('liSongArtist').textContent = liSongData.artist + ' · 《' + liSongData.album + '》';
   document.getElementById('liSongMeta').textContent =
     '所属歌单：' + liSongData.playlist_name + ' · ' + liFormatPlays(liSongData.plays) + '次播放';
   document.getElementById('liSongIntro').textContent = liSongData.intro;
   document.getElementById('liTimeAll').textContent = liFormatDuration(liSongData.duration);
   document.title = '咪咕音乐 - ' + liSongData.title;
+
+  // VIP 试听提示（VIP 歌曲且当前非会员）
+  if (liSongData.vip === 1 && !liIsVip()) {
+    document.getElementById('liTrialTip').style.display = 'block';
+  }
 
   // 渲染歌词行：支持 LRC 时间轴格式（[mm:ss.xx]）与纯文本（按时长均分）
   const liRaw = liSongData.lyrics || '';
@@ -70,7 +75,7 @@ async function liLoadDetail() {
   document.getElementById('liRelatedList').innerHTML = liSongData.related.map(function (liSong) {
     return '<li class="li-song-row" data-href="song.html?id=' + liSong.id + '">' +
       '<img src="' + liSong.cover + '" alt="' + liSong.title + '">' +
-      '<div class="li-song-meta"><p>' + liSong.title + '</p><span>' + liSong.artist + ' · ' + liFormatDuration(liSong.duration) + '</span></div>' +
+      '<div class="li-song-meta"><p>' + liSong.title + (liSong.vip === 1 ? '<i class="li-vip-tag">VIP</i>' : '') + '</p><span>' + liSong.artist + ' · ' + liFormatDuration(liSong.duration) + '</span></div>' +
       liIcon('play').replace('<svg ', '<svg class="li-play-icon" ') +
       '</li>';
   }).join('');

@@ -11,10 +11,10 @@ function liSeed(liDb, liHashPassword) {
 
   // ---------- 用户 ----------
   const liUserInsert = liDb.prepare(
-    'INSERT INTO li_user (username, password, nickname, phone, avatar, role, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+    'INSERT INTO li_user (username, password, nickname, phone, avatar, role, is_vip, vip_expire, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
   );
-  liUserInsert.run('li_admin', liHashPassword('li123456'), '咪咕管理员', '13800000000', '../images/li-avatar.svg', 'admin', liNow);
-  liUserInsert.run('li_demo', liHashPassword('li123456'), '乐享听友', '13800000001', '../images/li-avatar.svg', 'user', liNow);
+  liUserInsert.run('li_admin', liHashPassword('li123456'), '咪咕管理员', '13800000000', '../images/li-avatar.svg', 'admin', 1, '2027-12-31', liNow);
+  liUserInsert.run('li_demo', liHashPassword('li123456'), '乐享听友', '13800000001', '../images/li-avatar.svg', 'user', 0, '', liNow);
 
   // ---------- 歌单（分类，模仿咪咕音乐榜单栏目） ----------
   const liPlaylists = [
@@ -35,7 +35,7 @@ function liSeed(liDb, liHashPassword) {
   });
 
   // ---------- 歌曲（真实热门歌曲信息 + 演示填词歌词） ----------
-  // [歌名, 歌手, 专辑, 歌单id, 封面, 时长(秒), 播放量, 简介, 演示歌词]
+  // [歌名, 歌手, 专辑, 歌单id, 封面, 时长(秒), 播放量, 简介, 演示歌词, 是否VIP]
   const liSongs = [
     ['乌梅子酱',       '李荣浩',            '纵横四海',              1, 'li-cover-01.jpg', 236, 985012, '2023 年现象级爆款情歌，副歌旋律清新上头，全网播放量破亿。',
      '你浅浅的微笑 就像乌梅子酱\n风轻轻拂过 五月的山岗\n我背上行囊 装满了想象\n只想奔向你 停靠的地方\n甜甜的时光 慢慢地拉长\n心跳的频率 和你一个样\n乌梅子酱 藏进了我口袋\n和你有关的 都值得收藏'],
@@ -87,10 +87,12 @@ function liSeed(liDb, liHashPassword) {
      '战火熄灭后的广场\n琴声在废墟上回响\n指尖跳跃 是不肯认输的光\n断壁残垣 挡不住乐章\n黑白琴键 旋成战场\n生命以狂想 证明它顽强\n只要还有琴声 就还有希望']
   ];
   const liSongInsert = liDb.prepare(
-    'INSERT INTO li_song (title, artist, album, playlist_id, cover, duration, plays, intro, lyrics, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    'INSERT INTO li_song (title, artist, album, playlist_id, cover, duration, plays, intro, lyrics, vip, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
   );
-  liSongs.forEach(function (liRow) {
-    liSongInsert.run(liRow[0], liRow[1], liRow[2], liRow[3], '../images/' + liRow[4], liRow[5], liRow[6], liRow[7], liRow[8], liNow);
+  // VIP 歌曲：热门歌曲仅限会员完整畅听（非会员试听 15 秒）
+  const liVipIds = [1, 4, 7, 10, 16, 22];
+  liSongs.forEach(function (liRow, liI) {
+    liSongInsert.run(liRow[0], liRow[1], liRow[2], liRow[3], '../images/' + liRow[4], liRow[5], liRow[6], liRow[7], liRow[8], liVipIds.indexOf(liI + 1) !== -1 ? 1 : 0, liNow);
   });
 
   console.log('[li-seed] 种子数据写入完成：1 管理员 + 1 用户 + 8 歌单 + 24 歌曲（真实歌曲信息与真实封面）');

@@ -28,7 +28,7 @@ async function liLoadDetail() {
     return '<li class="li-song-row" data-id="' + liSong.id + '">' +
       '<span class="li-rank">' + (liI + 1) + '</span>' +
       '<img src="' + liSong.cover + '" alt="' + liSong.title + '">' +
-      '<div class="li-song-meta"><p>' + liSong.title + '</p>' +
+      '<div class="li-song-meta"><p>' + liSong.title + (liSong.vip === 1 ? '<i class="li-vip-tag">VIP</i>' : '') + '</p>' +
       '<span>' + liSong.artist + ' · 《' + liSong.album + '》 · ' + liFormatDuration(liSong.duration) + ' · ' + liFormatPlays(liSong.plays) + '次播放</span></div>' +
       liIcon('play').replace('<svg ', '<svg class="li-play-icon" ') +
       '</li>';

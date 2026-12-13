@@ -130,8 +130,29 @@ liApp.post('/api/user/login', function (liReq, liRes) {
     .run(liToken, liRow.id, new Date().toISOString());
   liOk(liRes, {
     token: liToken,
-    user: { id: liRow.id, username: liRow.username, nickname: liRow.nickname, avatar: liRow.avatar, role: liRow.role }
+    user: { id: liRow.id, username: liRow.username, nickname: liRow.nickname, avatar: liRow.avatar, role: liRow.role, is_vip: liRow.is_vip, vip_expire: liRow.vip_expire }
   }, '登录成功');
+});
+
+// 开通/续费会员（需登录）：plan = month | quarter | year
+liApp.post('/api/user/vip', liRequireAuth, function (liReq, liRes) {
+  const liPlan = (liReq.body && liReq.body.plan) || 'month';
+  const liDays = { month: 30, quarter: 90, year: 365 }[liPlan];
+  if (!liDays) return liFail(liRes, 400, '无效的会员套餐');
+
+  const liDb = liGetDb();
+  const liRow = liReq.liUser;
+  // 已是会员且未到期则在原到期日上顺延，否则从今天起算
+  const liToday = new Date();
+  let liBase = liToday;
+  if (liRow.is_vip === 1 && liRow.vip_expire && new Date(liRow.vip_expire) > liToday) {
+    liBase = new Date(liRow.vip_expire);
+  }
+  liBase.setDate(liBase.getDate() + liDays);
+  const liExpire = liBase.toISOString().slice(0, 10);
+  liDb.prepare('UPDATE li_user SET is_vip = 1, vip_expire = ? WHERE id = ?').run(liExpire, liRow.id);
+
+  liOk(liRes, { is_vip: 1, vip_expire: liExpire, plan: liPlan }, '会员开通成功，有效期至 ' + liExpire);
 });
 
 // 退出登录
@@ -144,7 +165,7 @@ liApp.post('/api/user/logout', liRequireAuth, function (liReq, liRes) {
 // 当前用户信息（需登录）
 liApp.get('/api/user/info', liRequireAuth, function (liReq, liRes) {
   const liRow = liReq.liUser;
-  liOk(liRes, { id: liRow.id, username: liRow.username, nickname: liRow.nickname, phone: liRow.phone, avatar: liRow.avatar, role: liRow.role, created_at: liRow.created_at });
+  liOk(liRes, { id: liRow.id, username: liRow.username, nickname: liRow.nickname, phone: liRow.phone, avatar: liRow.avatar, role: liRow.role, is_vip: liRow.is_vip, vip_expire: liRow.vip_expire, created_at: liRow.created_at });
 });
 
 /* ================= 歌曲模块 ================= */
@@ -273,7 +294,7 @@ function liAdminRoutes(liBase, liTable, liFields) {
 
 liAdminRoutes('song', 'li_song', ['title', 'artist', 'album', 'playlist_id', 'cover', 'duration', 'plays', 'intro']);
 liAdminRoutes('playlist', 'li_playlist', ['name', 'category', 'cover', 'description']);
-liAdminRoutes('user', 'li_user', ['username', 'nickname', 'phone', 'role']);
+liAdminRoutes('user', 'li_user', ['username', 'nickname', 'phone', 'role', 'is_vip', 'vip_expire']);
 
 // 管理端新增用户：需提供密码并加密存储（通用 CRUD 不含密码字段，单独实现）
 liApp.post('/api/admin/user/add', liRequireAdmin, function (liReq, liRes) {
@@ -302,7 +323,7 @@ liApp.get('/api/admin/user/list', liRequireAdmin, function (liReq, liRes) {
   const liDb = liGetDb();
   const liTotal = liDb.prepare('SELECT COUNT(*) AS c FROM li_user ' + liWhere).get(...liParams).c;
   const liList = liDb.prepare(
-    'SELECT id, username, nickname, phone, role, created_at FROM li_user ' + liWhere + ' ORDER BY id LIMIT ? OFFSET ?'
+    'SELECT id, username, nickname, phone, role, is_vip, vip_expire, created_at FROM li_user ' + liWhere + ' ORDER BY id LIMIT ? OFFSET ?'
   ).all(...liParams, liSize, (liPage - 1) * liSize);
   liOk(liRes, { total: Number(liTotal), page: liPage, size: liSize, list: liList });
 });

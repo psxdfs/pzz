@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+  文件名：vip.html（会员中心页，一级页面）
+  作者：li  学号：20250000
+  编写时间：2026-12-13
+  功能：会员状态卡（剩余天数）、套餐选择、会员特权说明、
+        模拟收银台（扫码倒计时支付 → 调用开通接口）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - 会员中心</title>
+  <link rel="icon" href="images/li-logo.svg">
+  <link rel="stylesheet" href="css/li.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="li-header">
+    <a class="li-header-back" href="javascript:history.back()">
+      <svg aria-hidden="true"><use href="#li-i-back"></use></svg>
+    </a>
+    <span class="li-title">会员中心</span>
+  </header>
+
+  <main class="li-main">
+    <!-- 会员状态卡 -->
+    <section class="li-vip-hero" id="liVipHero">
+      <div class="li-vip-crown">👑</div>
+      <h2 id="liVipTitle">咪咕会员</h2>
+      <p id="liVipStatus">登录后查看会员状态</p>
+    </section>
+
+    <!-- 会员特权 -->
+    <section>
+      <div class="li-section-head"><h2>会员特权</h2></div>
+      <ul class="li-vip-priv">
+        <li><span class="li-priv-icon">🎵</span><div><h3>VIP 曲库完整畅听</h3><p>热门 VIP 歌曲不再受 15 秒试听限制</p></div></li>
+        <li><span class="li-priv-icon">🚫</span><div><h3>免广告打扰</h3><p>畅听模式无插播推荐</p></div></li>
+        <li><span class="li-priv-icon">👑</span><div><h3>尊贵会员标识</h3><p>昵称旁展示金色 VIP 徽标</p></div></li>
+        <li><span class="li-priv-icon">🎧</span><div><h3>高品质音质</h3><p>合成音源解锁高保真音色</p></div></li>
+      </ul>
+    </section>
+
+    <!-- 套餐选择 -->
+    <section>
+      <div class="li-section-head"><h2>选择套餐</h2></div>
+      <div class="li-vip-plans" id="liVipPlans">
+        <div class="li-plan" data-plan="month" data-name="单月会员" data-price="18">
+          <h3>单月会员</h3><p class="li-plan-price">¥<b>18</b></p><span>30 天</span>
+        </div>
+        <div class="li-plan li-on" data-plan="quarter" data-name="季度会员" data-price="45">
+          <h3>季度会员</h3><p class="li-plan-price">¥<b>45</b></p><span>90 天 · 立省 ¥9</span>
+        </div>
+        <div class="li-plan" data-plan="year" data-name="年卡会员" data-price="128">
+          <h3>年卡会员</h3><p class="li-plan-price">¥<b>128</b></p><span>365 天 · 立省 ¥88</span>
+        </div>
+      </div>
+      <button class="li-vip-buy" id="liVipBuy">立即开通 ¥45</button>
+    </section>
+  </main>
+
+  <!-- 模拟收银台弹窗 -->
+  <div class="li-cashier-mask" id="liCashierMask" style="display:none">
+    <div class="li-cashier">
+      <h3>咪咕收银台</h3>
+      <p class="li-cashier-amount" id="liCashierAmount">¥45</p>
+      <div class="li-qrcode">
+        <svg viewBox="0 0 100 100" width="150" height="150">
+          <rect width="100" height="100" fill="#fff"/>
+          <g fill="#1a1a1a">
+            <rect x="5" y="5" width="24" height="24"/><rect x="71" y="5" width="24" height="24"/><rect x="5" y="71" width="24" height="24"/>
+            <rect x="10" y="10" width="14" height="14" fill="#fff"/><rect x="76" y="10" width="14" height="14" fill="#fff"/><rect x="10" y="76" width="14" height="14" fill="#fff"/>
+            <rect x="14" y="14" width="6" height="6"/><rect x="80" y="14" width="6" height="6"/><rect x="14" y="80" width="6" height="6"/>
+            <rect x="38" y="8" width="6" height="6"/><rect x="50" y="8" width="6" height="6"/><rect x="62" y="14" width="6" height="6"/>
+            <rect x="38" y="20" width="6" height="6"/><rect x="56" y="26" width="6" height="6"/><rect x="8" y="38" width="6" height="6"/>
+            <rect x="20" y="44" width="6" height="6"/><rect x="32" y="38" width="6" height="6"/><rect x="44" y="44" width="6" height="6"/>
+            <rect x="56" y="38" width="6" height="6"/><rect x="68" y="44" width="6" height="6"/><rect x="80" y="38" width="6" height="6"/>
+            <rect x="92" y="44" width="6" height="6"/><rect x="8" y="50" width="6" height="6"/><rect x="26" y="56" width="6" height="6"/>
+            <rect x="38" y="50" width="6" height="6"/><rect x="50" y="56" width="6" height="6"/><rect x="62" y="50" width="6" height="6"/>
+            <rect x="74" y="56" width="6" height="6"/><rect x="86" y="50" width="6" height="6"/><rect x="38" y="62" width="6" height="6"/>
+            <rect x="50" y="68" width="6" height="6"/><rect x="62" y="62" width="6" height="6"/><rect x="80" y="62" width="6" height="6"/>
+            <rect x="92" y="68" width="6" height="6"/><rect x="8" y="62" width="6" height="6"/><rect x="20" y="68" width="6" height="6"/>
+            <rect x="32" y="74" width="6" height="6"/><rect x="44" y="80" width="6" height="6"/><rect x="56" y="74" width="6" height="6"/>
+            <rect x="68" y="80" width="6" height="6"/><rect x="80" y="74" width="6" height="6"/><rect x="92" y="80" width="6" height="6"/>
+            <rect x="38" y="86" width="6" height="6"/><rect x="56" y="86" width="6" height="6"/><rect x="74" y="92" width="6" height="6"/>
+          </g>
+        </svg>
+      </div>
+      <p class="li-cashier-tip">演示收银台 · <span id="liCashierCountdown">10</span> 秒后自动支付成功</p>
+      <button class="li-cashier-close" id="liCashierClose">取消支付</button>
+    </div>
+  </div>
+
+  <script src="js/li-common.js"></script>
+  <script src="js/li-vip.js"></script>
+</body>
+</html>

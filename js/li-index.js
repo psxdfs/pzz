@@ -52,7 +52,7 @@ function liRenderSongRows(liBox, liList, liStart) {
     return '<li class="li-song-row" data-id="' + liSong.id + '">' +
       '<span class="li-rank">' + (liStart + liI) + '</span>' +
       '<img src="' + liSong.cover + '" alt="' + liSong.title + '">' +
-      '<div class="li-song-meta"><p>' + liSong.title + '</p><span>' + liSong.artist + ' · ' + liSong.playlist_name + '</span></div>' +
+      '<div class="li-song-meta"><p>' + liSong.title + (liSong.vip === 1 ? '<i class="li-vip-tag">VIP</i>' : '') + '</p><span>' + liSong.artist + ' · ' + liSong.playlist_name + '</span></div>' +
       liIcon('play').replace('<svg ', '<svg class="li-play-icon" ') +
       '</li>';
   }).join('');

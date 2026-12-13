@@ -29,6 +29,11 @@
             ? '<span class="li-a-tag">管理员</span>'
             : '<span class="li-a-tag li-gray">普通用户</span>';
         } },
+      { label: '会员', render: function (liRow) {
+          return liRow.is_vip === 1
+            ? '<span class="li-a-tag">VIP</span><small>' + (liRow.vip_expire || '') + '</small>'
+            : '<span class="li-a-tag li-gray">未开通</span>';
+        } },
       { label: '注册时间', render: function (liRow) { return liRow.created_at; } }
     ],
     fields: [
@@ -38,7 +43,11 @@
       { name: 'phone', label: '手机号', type: 'text' },
       { name: 'role', label: '角色', type: 'select', optionsLoader: async function () {
           return [{ value: 'user', label: '普通用户' }, { value: 'admin', label: '管理员' }];
-        } }
+        } },
+      { name: 'is_vip', label: '会员状态（1 开通 / 0 取消）', type: 'select', optionsLoader: async function () {
+          return [{ value: 0, label: '未开通' }, { value: 1, label: 'VIP 会员' }];
+        } },
+      { name: 'vip_expire', label: '会员到期日（YYYY-MM-DD）', type: 'text' }
     ]
   });
 })();

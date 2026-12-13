@@ -35,6 +35,8 @@ function liGetDb() {
       phone TEXT DEFAULT '',
       avatar TEXT DEFAULT '../images/li-avatar.svg',
       role TEXT NOT NULL DEFAULT 'user',
+      is_vip INTEGER NOT NULL DEFAULT 0,  -- 会员状态 0/1
+      vip_expire TEXT NOT NULL DEFAULT '',-- 会员到期日 YYYY-MM-DD
       created_at TEXT NOT NULL
     );
     CREATE TABLE IF NOT EXISTS li_playlist (
@@ -56,6 +58,7 @@ function liGetDb() {
       plays INTEGER NOT NULL DEFAULT 0,
       intro TEXT DEFAULT '',
       lyrics TEXT DEFAULT '',
+      vip INTEGER DEFAULT 0,              -- VIP 歌曲 0/1（非会员试听）
       created_at TEXT NOT NULL
     );
     CREATE TABLE IF NOT EXISTS li_token (

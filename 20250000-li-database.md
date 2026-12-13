@@ -34,6 +34,8 @@ CREATE TABLE IF NOT EXISTS li_user (
   phone TEXT DEFAULT '',                -- 手机号（选填）
   avatar TEXT DEFAULT '../images/li-avatar.svg',
   role TEXT NOT NULL DEFAULT 'user',    -- 角色：user / admin
+  is_vip INTEGER NOT NULL DEFAULT 0,    -- 会员状态 0/1
+  vip_expire TEXT NOT NULL DEFAULT '',  -- 会员到期日 YYYY-MM-DD
   created_at TEXT NOT NULL
 );
 
@@ -58,7 +60,8 @@ CREATE TABLE IF NOT EXISTS li_song (
   duration INTEGER NOT NULL DEFAULT 0,  -- 秒
   plays INTEGER NOT NULL DEFAULT 0,
   intro TEXT DEFAULT '',
-  lyrics TEXT DEFAULT '',               -- 歌词（演示填词，\n 分行）
+  lyrics TEXT DEFAULT '',               -- 歌词（支持 LRC 时间轴，\n 分行）
+  vip INTEGER NOT NULL DEFAULT 0,       -- VIP 歌曲 0/1（非会员试听 15 秒）
   created_at TEXT NOT NULL
 );
 

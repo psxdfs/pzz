@@ -1,4 +1,4 @@
-# 接口文档 —— 咪咕音乐三级项目
+﻿# 接口文档 —— 咪咕音乐三级项目
 
 > 作者：li　学号：20250000　更新时间：2026-12-10
 > 基础地址：`http://localhost:3000`（Node.js + Express + SQLite，路径 A）
@@ -21,7 +21,7 @@
 | 404 | 数据不存在 |
 | 500 | 服务端错误 |
 
-## 接口清单总览（共 16 个）
+## 接口清单总览（共 17 个）
 
 | # | 接口 | 方法 | 路径 | 鉴权 |
 |---|------|------|------|------|
@@ -35,12 +35,13 @@
 | 8 | 登录 | POST | /api/user/login | 公开 |
 | 9 | 退出登录 | POST | /api/user/logout | 登录 |
 | 10 | 当前用户信息 | GET | /api/user/info | 登录 |
-| 11 | 歌曲-新增 | POST | /api/admin/song/add | 管理员 |
-| 12 | 歌曲-修改/删除 | PUT/DELETE | /api/admin/song/:id | 管理员 |
-| 13 | 歌单-新增 | POST | /api/admin/playlist/add | 管理员 |
-| 14 | 歌单/用户-修改/删除 | PUT/DELETE | /api/admin/playlist/:id、/api/admin/user/:id | 管理员 |
-| 15 | 用户-新增/列表（管理端） | POST/GET | /api/admin/user/add、/api/admin/{song,playlist,user}/list | 管理员 |
-| 16 | 统计（仪表盘） | GET | /api/admin/stat/overview | 管理员 |
+| 11 | 开通/续费会员 | POST | /api/user/vip | 登录 |
+| 12 | 歌曲-新增 | POST | /api/admin/song/add | 管理员 |
+| 13 | 歌曲-修改/删除 | PUT/DELETE | /api/admin/song/:id | 管理员 |
+| 14 | 歌单-新增 | POST | /api/admin/playlist/add | 管理员 |
+| 15 | 歌单/用户-修改/删除 | PUT/DELETE | /api/admin/playlist/:id、/api/admin/user/:id | 管理员 |
+| 16 | 用户-新增/列表（管理端） | POST/GET | /api/admin/user/add、/api/admin/{song,playlist,user}/list | 管理员 |
+| 17 | 统计（仪表盘） | GET | /api/admin/stat/overview | 管理员 |
 
 另有 LLM 接口：POST /api/ai/chat（详见第 12 节）。
 
@@ -178,10 +179,18 @@
 ## 10. 当前用户信息
 
 - **方法**：GET　**路径**：`/api/user/info`　**鉴权**：登录
-- **响应示例（data）**：`{ "id": 1, "username": "li_admin", "nickname": "咪咕管理员", "role": "admin", "phone": "13800000000" }`
+- **响应示例（data）**：`{ "id": 1, "username": "li_admin", "nickname": "咪咕管理员", "role": "admin", "phone": "13800000000", "is_vip": 1, "vip_expire": "2027-12-31" }`
 - **错误示例（未带 token）**：`{ "code": 401, "message": "未登录或登录已过期", "data": null }` —— 前端统一拦截并跳转登录页
 
-## 11. 管理端歌曲-新增
+## 11. 开通/续费会员
+
+- **方法**：POST　**路径**：`/api/user/vip`　**鉴权**：登录
+- **请求体**：`{ "plan": "month" }`，plan 取值 `month`（30 天）/ `quarter`（90 天）/ `year`（365 天）
+- **逻辑**：已是会员且未到期则在原到期日上顺延，否则从当天起算；写入 `is_vip=1` 与 `vip_expire`
+- **响应示例**：`{ "code": 0, "message": "会员开通成功，有效期至 2027-12-13", "data": { "is_vip": 1, "vip_expire": "2027-12-13", "plan": "year" } }`
+- **错误示例（无效套餐）**：`{ "code": 400, "message": "无效的会员套餐", "data": null }`
+
+## 12. 管理端歌曲-新增
 
 - **方法**：POST　**路径**：`/api/admin/song/add`　**鉴权**：管理员
 - **请求体**：
@@ -194,25 +203,25 @@
 - **响应示例**：`{ "code": 0, "message": "新增成功", "data": null }`
 - **错误示例（未登录）**：`{ "code": 401, "message": "未登录，禁止访问管理接口", "data": null }`
 
-## 12. 管理端歌曲-修改/删除
+## 13. 管理端歌曲-修改/删除
 
 - **修改**：PUT `/api/admin/song/4`，请求体传任意子集字段（如 `{ "title": "新标题" }`）
 - **删除**：DELETE `/api/admin/song/25`
 - **响应示例**：`{ "code": 0, "message": "修改成功", "data": null }` / `{ "code": 0, "message": "删除成功", "data": null }`
 
-## 13. 管理端歌单-新增
+## 14. 管理端歌单-新增
 
 - **方法**：POST　**路径**：`/api/admin/playlist/add`　**鉴权**：管理员
 - **请求体**：`{ "name": "新歌单", "category": "新歌", "cover": "../images/li-pl-01.svg", "description": "描述" }`
 
-## 14. 管理端歌单/用户-修改、删除
+## 15. 管理端歌单/用户-修改、删除
 
 - PUT `/api/admin/playlist/:id`（字段：name/category/cover/description）
 - PUT `/api/admin/user/:id`（字段：username/nickname/phone/role，不含密码）
 - DELETE `/api/admin/playlist/:id`（歌单内有歌曲时返回 `删除失败：该记录被其他数据引用`）
 - DELETE `/api/admin/user/:id`
 
-## 15. 管理端列表接口
+## 16. 管理端列表接口
 
 - GET `/api/admin/song/list?kw=&page=&size=`（kw 匹配歌名/歌手）
 - GET `/api/admin/playlist/list?kw=&page=&size=`（kw 匹配歌单名/分类）
@@ -220,7 +229,7 @@
 - POST `/api/admin/user/add`（新增用户，需 password 字段，服务端加密后入库）
 - 均需管理员鉴权，响应结构同接口 1（total/page/size/list）
 
-## 16. 统计接口（仪表盘）
+## 17. 统计接口（仪表盘）
 
 - **方法**：GET　**路径**：`/api/admin/stat/overview`　**鉴权**：管理员
 - **说明**：仪表盘全部图表数据来源，真实查库，不写死
@@ -236,7 +245,7 @@
 }
 ```
 
-## 17. AI 音乐助手（LLM 调用）
+## 18. AI 音乐助手（LLM 调用）
 
 - **方法**：POST　**路径**：`/api/ai/chat`
 - **请求体**：`{ "messages": [{ "role": "user", "content": "推荐适合跑步的歌" }] }`
