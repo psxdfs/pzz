@@ -11,6 +11,24 @@ liPageInit(null);
 const liParams = new URLSearchParams(location.search);
 const liSongId = parseInt(liParams.get('id')) || 1;
 let liSongData = null;
+let liLrcLines = []; // 歌词时间轴 [{t(秒), text}]
+
+// 解析 LRC 格式歌词：[mm:ss.xx] → 秒，一行多个时间标签均支持
+function liParseLrc(liRaw) {
+  const liResult = [];
+  liRaw.split('\n').forEach(function (liL) {
+    const liTags = liL.match(/\[\d{1,2}:\d{1,2}([.:]\d{1,3})?\]/g);
+    if (!liTags) return;
+    const liText = liL.replace(/\[\d{1,2}:\d{1,2}([.:]\d{1,3})?\]/g, '').trim();
+    if (!liText) return;
+    liTags.forEach(function (liTag) {
+      const liM = liTag.match(/\[(\d{1,2}):(\d{1,2})(?:[.:](\d{1,3}))?\]/);
+      const liSec = parseInt(liM[1]) * 60 + parseInt(liM[2]) + (liM[3] ? parseFloat('0.' + liM[3]) : 0);
+      liResult.push({ t: liSec, text: liText });
+    });
+  });
+  return liResult.sort(function (liA, liB) { return liA.t - liB.t; });
+}
 
 async function liLoadDetail() {
   const liResp = await liFetch('/api/song/detail?id=' + liSongId);
@@ -26,13 +44,26 @@ async function liLoadDetail() {
   document.getElementById('liTimeAll').textContent = liFormatDuration(liSongData.duration);
   document.title = '咪咕音乐 - ' + liSongData.title;
 
-  // 渲染歌词行（数据库 lyrics 字段，\n 分隔）
-  const liLyrics = (liSongData.lyrics || '').split('\n').filter(function (liL) { return liL.trim(); });
+  // 渲染歌词行：支持 LRC 时间轴格式（[mm:ss.xx]）与纯文本（按时长均分）
+  const liRaw = liSongData.lyrics || '';
   const liBox = document.getElementById('liLyricsBox');
-  if (liLyrics.length) {
-    liBox.innerHTML = liLyrics.map(function (liLine, liI) {
-      return '<p class="li-line" data-i="' + liI + '">' + liLine + '</p>';
+  const liIsLrc = /\[\d{1,2}:\d{1,2}([.:]\d{1,3})?\]/.test(liRaw);
+
+  liLrcLines = liIsLrc ? liParseLrc(liRaw) : (function () {
+    // 纯文本歌词：按行均分播放时长生成时间轴
+    const liPlain = liRaw.split('\n').filter(function (liL) { return liL.trim(); });
+    const liStep = liSongData.duration / Math.max(1, liPlain.length);
+    return liPlain.map(function (liLine, liI) {
+      return { t: liI * liStep, text: liLine };
+    });
+  })();
+
+  if (liLrcLines.length) {
+    liBox.innerHTML = liLrcLines.map(function (liLine, liI) {
+      return '<p class="li-line" data-i="' + liI + '">' + liLine.text + '</p>';
     }).join('');
+  } else {
+    liBox.innerHTML = '<p class="li-empty">暂无歌词</p>';
   }
 
   // 相关推荐
@@ -75,10 +106,13 @@ setInterval(function () {
   document.getElementById('liPlayBar').style.width = (liCur / liDur * 100).toFixed(1) + '%';
   document.getElementById('liTimeCur').textContent = liFormatDuration(Math.floor(liCur));
 
-  // 歌词逐行同步（按行数均分播放时长，随播放推进）
+  // 歌词逐行同步：LRC 时间轴精确对位 / 纯文本按行均分
   const liLines = document.querySelectorAll('#liLyricsBox .li-line');
-  if (liLines.length) {
-    const liActive = Math.min(liLines.length - 1, Math.floor(liCur / liDur * liLines.length));
+  if (liLines.length && liLrcLines.length) {
+    let liActive = 0;
+    for (let liI = 0; liI < liLrcLines.length; liI++) {
+      if (liLrcLines[liI].t <= liCur) liActive = liI; else break;
+    }
     liLines.forEach(function (liP, liI) {
       liP.classList.toggle('li-on', liI === liActive);
     });
