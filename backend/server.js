@@ -465,6 +465,28 @@ liApp.get('/api/admin/playlist/list', liRequireAdmin, function (liReq, liRes) {
   liOk(liRes, { total: Number(liTotal), page: liPage, size: liSize, list: liList });
 });
 
+// 管理端评论列表：JOIN 歌名与用户昵称，支持按内容/歌名/昵称搜索
+liApp.get('/api/admin/comment/list', liRequireAdmin, function (liReq, liRes) {
+  const liPage = Math.max(1, parseInt(liReq.query.page) || 1);
+  const liSize = Math.min(50, Math.max(1, parseInt(liReq.query.size) || 10));
+  const liKw = (liReq.query.kw || '').trim();
+  let liWhere = '', liParams = [];
+  if (liKw) {
+    liWhere = 'WHERE c.content LIKE ? OR s.title LIKE ? OR u.nickname LIKE ?';
+    liParams = ['%' + liKw + '%', '%' + liKw + '%', '%' + liKw + '%'];
+  }
+  const liDb = liGetDb();
+  const liTotal = liDb.prepare(
+    'SELECT COUNT(*) AS c FROM li_comment c JOIN li_song s ON s.id = c.song_id JOIN li_user u ON u.id = c.user_id ' + liWhere
+  ).get(...liParams).c;
+  const liList = liDb.prepare(
+    'SELECT c.*, s.title AS song_title, u.nickname AS user_nickname ' +
+    'FROM li_comment c JOIN li_song s ON s.id = c.song_id JOIN li_user u ON u.id = c.user_id ' +
+    liWhere + ' ORDER BY c.id DESC LIMIT ? OFFSET ?'
+  ).all(...liParams, liSize, (liPage - 1) * liSize);
+  liOk(liRes, { total: Number(liTotal), page: liPage, size: liSize, list: liList });
+});
+
 // 统计接口：仪表盘图表数据（真实查库，不写死）
 liApp.get('/api/admin/stat/overview', liRequireAdmin, function (liReq, liRes) {
   const liDb = liGetDb();

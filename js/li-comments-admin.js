@@ -18,8 +18,8 @@
     pageSize: 10,
     columns: [
       { label: 'ID', render: function (liRow) { return liRow.id; } },
-      { label: '歌曲ID', render: function (liRow) { return liRow.song_id; } },
-      { label: '用户ID', render: function (liRow) { return liRow.user_id; } },
+      { label: '歌曲', render: function (liRow) { return '<span class="li-a-ellipsis">' + liRow.song_title + '</span>'; } },
+      { label: '用户', render: function (liRow) { return liRow.user_nickname; } },
       { label: '评论内容', render: function (liRow) { return '<span class="li-a-ellipsis">' + liRow.content + '</span>'; } },
       { label: '点赞数', render: function (liRow) { return liRow.likes; } },
       { label: '评论时间', render: function (liRow) { return liRow.created_at; } }
