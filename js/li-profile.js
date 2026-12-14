@@ -37,7 +37,7 @@ if (!liStoreGet('token')) {
   }
   liSetSignState(liUser.sign_date === liToday);
   liSignBtn.addEventListener('click', async function () {
-    const liSignResp = await liFetch('/api/user/sign', { method: 'POST', body: '{}' });
+    const liSignResp = await liFetch('/api/user/sign', { method: 'POST', body: {} });
     liToast(liSignResp.message);
     if (liSignResp.code === 0) {
       document.getElementById('liSignPoints').textContent = liSignResp.data.points;

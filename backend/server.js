@@ -90,7 +90,7 @@ function liCheckCaptcha(liCaptchaId, liCaptchaCode) {
   const liRow = liDb.prepare('SELECT code, created_at FROM li_captcha WHERE id = ?').get(liCaptchaId);
   liDb.prepare('DELETE FROM li_captcha WHERE id = ?').run(liCaptchaId); // 一次性使用
   if (!liRow) return false;
-  if (Date.now() - new Date(liRow.created_at).getTime() > 5 * 60 * 1000) return false; // 5 分钟过期
+  if (Date.now() - new Date(liRow.created_at).getTime() > 10 * 60 * 1000) return false; // 10 分钟过期
   return liRow.code.toUpperCase() === String(liCaptchaCode).toUpperCase();
 }
 

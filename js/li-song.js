@@ -174,7 +174,7 @@ document.getElementById('liCommentSubmit').addEventListener('click', async funct
   }
   const liResp = await liFetch('/api/comment/add', {
     method: 'POST',
-    body: JSON.stringify({ song_id: liSongId, content: liContent })
+    body: { song_id: liSongId, content: liContent }
   });
   if (liResp.code === 0) {
     liToast('评论发表成功');
@@ -191,7 +191,7 @@ document.getElementById('liCommentList').addEventListener('click', async functio
   if (!liBtn || liBtn.classList.contains('li-liked')) return;
   const liResp = await liFetch('/api/comment/like', {
     method: 'POST',
-    body: JSON.stringify({ comment_id: parseInt(liBtn.dataset.id) })
+    body: { comment_id: parseInt(liBtn.dataset.id) }
   });
   if (liResp.code === 0) {
     const liLikedIds = liStoreGet('likedComments', []);

@@ -35,7 +35,7 @@ document.getElementById('liAdminLoginForm').addEventListener('submit', async fun
 
   const liResp = await liFetch('/api/user/login', {
     method: 'POST',
-    body: JSON.stringify({ username: liUsername, password: liPassword, captchaId: liCaptchaId, captcha: liCaptcha })
+    body: { username: liUsername, password: liPassword, captchaId: liCaptchaId, captcha: liCaptcha }
   });
 
   if (liResp.code !== 0) {

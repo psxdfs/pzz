@@ -430,7 +430,7 @@ const liPlayer = {
     liAudioEngine.liStart(liSong);
 
     // 播放量自增（静默上报，仪表盘数据真实联动）
-    liFetch('/api/song/play/' + liSong.id, { method: 'POST', body: '{}' });
+    liFetch('/api/song/play/' + liSong.id, { method: 'POST', body: {} });
 
     // 写入播放历史（本地存储效果）
     const liHistory = liStoreGet('history', []);

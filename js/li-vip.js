@@ -87,7 +87,7 @@ function liStartCountdown() {
 async function liPaySuccess() {
   const liResp = await liFetch('/api/user/vip', {
     method: 'POST',
-    body: JSON.stringify({ plan: liPlan.plan })
+    body: { plan: liPlan.plan }
   });
   liMask.style.display = 'none';
   if (liResp.code === 0) {
