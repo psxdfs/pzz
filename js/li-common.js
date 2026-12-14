@@ -24,7 +24,8 @@ function liStoreDel(liKey) { localStorage.removeItem('li_' + liKey); }
 async function liFetch(liPath, liOptions) {
   liOptions = liOptions || {};
   const liHeaders = Object.assign({ 'Content-Type': 'application/json' }, liOptions.headers || {});
-  const liToken = liStoreGet('token');
+  // 存储键可由页面覆盖：后台管理页设 window.liAuthKey='adminToken'，与前台登录态独立并存
+  const liToken = liStoreGet(window.liAuthKey || 'token');
   if (liToken) liHeaders['Authorization'] = 'Bearer ' + liToken;
 
   const liResp = await fetch(liPath, {

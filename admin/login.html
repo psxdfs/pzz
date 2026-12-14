@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  文件名：admin/login.html（后台管理员登录页，独立于前台登录）
+  作者：li  学号：20250000
+  编写时间：2026-12-14
+  功能：管理员账号+密码+图形验证码登录；登录态存 adminToken，
+        与前台 token 独立，支持前台用户与后台管理员同时在线
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>咪咕后台 - 管理员登录</title>
+  <link rel="icon" href="../images/li-logo.svg">
+  <link rel="stylesheet" href="../css/li-admin.css">
+</head>
+<body>
+  <main class="li-a-login-wrap">
+    <form class="li-a-login-card" id="liAdminLoginForm">
+      <div class="li-a-login-brand">
+        <img src="../images/li-logo.svg" alt="logo">
+        <h1>咪咕后台管理</h1>
+        <p>管理员登录 · 与前台登录互不影响</p>
+      </div>
+      <div class="li-a-form-item">
+        <label>管理员账号</label>
+        <input type="text" name="username" placeholder="请输入管理员账号" autocomplete="username">
+      </div>
+      <div class="li-a-form-item">
+        <label>密码</label>
+        <input type="password" name="password" placeholder="请输入密码" autocomplete="current-password">
+      </div>
+      <div class="li-a-form-item li-a-captcha-row">
+        <div>
+          <label>图形验证码</label>
+          <input type="text" name="captcha" placeholder="不区分大小写" maxlength="4">
+        </div>
+        <div id="liCaptchaBox" title="点击刷新验证码"></div>
+      </div>
+      <p class="li-a-login-err" id="liLoginErr"></p>
+      <button type="submit" class="li-a-btn li-a-login-btn">登 录</button>
+      <a class="li-a-login-back" href="../index.html">返回前台首页</a>
+    </form>
+  </main>
+
+  <script src="../js/li-common.js"></script>
+  <script src="../js/li-admin-login.js"></script>
+</body>
+</html>

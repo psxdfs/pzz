@@ -238,3 +238,40 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   .li-a-cards { grid-template-columns: repeat(2, 1fr); }
   .li-a-charts { grid-template-columns: 1fr; }
 }
+
+/* ================= 管理员独立登录页 ================= */
+
+.li-a-login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(150deg, #1c2333, #2a3550 55%, #1c2333);
+  padding: 1rem;
+}
+.li-a-login-card {
+  width: 100%;
+  max-width: 22rem;
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.8rem 1.5rem 1.4rem;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+.li-a-login-brand { text-align: center; margin-bottom: 1.3rem; }
+.li-a-login-brand img { width: 2.6rem; margin: 0 auto 0.5rem; }
+.li-a-login-brand h1 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+.li-a-login-brand p { font-size: 0.76rem; color: #8891a5; }
+.li-a-captcha-row { display: flex; gap: 0.6rem; align-items: flex-end; }
+.li-a-captcha-row > div:first-child { flex: 1; }
+.li-a-captcha-row #liCaptchaBox { flex: none; cursor: pointer; padding-bottom: 2px; }
+.li-a-captcha-row #liCaptchaBox svg { height: 38px; border-radius: 6px; }
+.li-a-login-err { min-height: 1.1rem; font-size: 0.78rem; color: #e0354d; margin-bottom: 0.4rem; }
+.li-a-login-btn { width: 100%; padding: 0.7rem; font-size: 0.95rem; }
+.li-a-login-back {
+  display: block;
+  text-align: center;
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  color: #8891a5;
+}
+.li-a-login-back:hover { color: #e0354d; }

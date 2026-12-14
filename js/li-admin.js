@@ -8,13 +8,18 @@
 
 liInjectIcons();
 
+// 后台独立登录态：与前台 token 分开存储，前台用户与管理员可同时登录互不影响
+window.liAuthKey = 'adminToken';
+
 /* ================= 鉴权守卫：未登录或非管理员一律拦截 ================= */
 
 async function liAdminGuard() {
-  if (!liStoreGet('token')) { location.replace('../login.html'); return null; }
+  if (!liStoreGet('adminToken')) { location.replace('login.html'); return null; }
   const liResp = await liFetch('/api/user/info');
   if (liResp.code !== 0 || liResp.data.role !== 'admin') {
-    location.replace('../login.html');
+    liStoreDel('adminToken');
+    liStoreDel('adminUser');
+    location.replace('login.html');
     return null;
   }
   return liResp.data;
@@ -49,9 +54,9 @@ function liAdminLayout(liActive, liTitle) {
 
   document.getElementById('liAdminLogout').addEventListener('click', async function () {
     await liFetch('/api/user/logout', { method: 'POST' });
-    liStoreDel('token');
-    liStoreDel('user');
-    location.href = '../login.html';
+    liStoreDel('adminToken');
+    liStoreDel('adminUser');
+    location.href = 'login.html';
   });
 }
 
