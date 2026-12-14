@@ -137,6 +137,7 @@ function liBindBackTop() {
 
 const liAudioEngine = {
   liCtx: null,
+  liAnalyser: null,     // 频谱分析节点（实时可视化数据源）
   liSeq: null,          // 音符序列 [{t, f, d}]，t 为乐句内相对秒
   liLoopLen: 0,         // 一轮乐句长度（秒）
   liStartCtxTime: 0,    // 本轮起始的 AudioContext 时间
@@ -144,7 +145,14 @@ const liAudioEngine = {
   liSchedTimer: null,
 
   liEnsure: function () {
-    if (!this.liCtx) this.liCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (!this.liCtx) {
+      this.liCtx = new (window.AudioContext || window.webkitAudioContext)();
+      // 分析节点：所有音频先经过它再到输出，供频谱可视化取数据
+      this.liAnalyser = this.liCtx.createAnalyser();
+      this.liAnalyser.fftSize = 128;
+      this.liAnalyser.smoothingTimeConstant = 0.82;
+      this.liAnalyser.connect(this.liCtx.destination);
+    }
     if (this.liCtx.state === 'suspended') this.liCtx.resume();
     return this.liCtx;
   },
@@ -247,7 +255,7 @@ const liAudioEngine = {
     liGain.gain.linearRampToValueAtTime(liVol, liT0 + 0.02);
     liGain.gain.exponentialRampToValueAtTime(0.001, liT0 + liDur);
     liOsc.connect(liGain);
-    liGain.connect(liCtx.destination);
+    liGain.connect(this.liAnalyser);
     liOsc.start(liT0);
     liOsc.stop(liT0 + liDur + 0.05);
     // 低音声部：根音低两个八度
@@ -259,7 +267,7 @@ const liAudioEngine = {
     liBassGain.gain.linearRampToValueAtTime(liVol * 0.5, liT0 + 0.03);
     liBassGain.gain.exponentialRampToValueAtTime(0.001, liT0 + liDur * 2);
     liBass.connect(liBassGain);
-    liBassGain.connect(liCtx.destination);
+    liBassGain.connect(this.liAnalyser);
     liBass.start(liT0);
     liBass.stop(liT0 + liDur * 2 + 0.05);
   },
@@ -332,6 +340,7 @@ const liPlayer = {
     this.liEl.innerHTML =
       '<div class="li-disc"><img src="" alt="cover"></div>' +
       '<div class="li-song-info"><p class="li-p-title"></p><i class="li-vip-tag" style="display:none">VIP</i><span class="li-p-artist"></span>' +
+      '<canvas class="li-viz" width="280" height="26"></canvas>' +
       '<div class="li-progress"><i></i></div></div>' +
       '<button class="li-p-btn" data-act="like" aria-label="喜欢">' + liIcon('heart') + '</button>' +
       '<button class="li-p-btn" data-act="prev" aria-label="上一首">' + liIcon('back') + '</button>' +
@@ -443,8 +452,7 @@ const liPlayer = {
   },
 
   liToggle: function () {
-    if (this.liEl.classList.contains('li-playing')) {
-      // 暂停
+    if (this.liEl.classList.contains('li-playing')) {      // 暂停
       clearInterval(this.liTimer);
       liAudioEngine.liPause();
       this.liEl.classList.remove('li-playing');
@@ -469,6 +477,52 @@ const liPlayer = {
     if (this.liEl) this.liEl.classList.add('li-playing');
   }
 };
+
+// 频谱可视化：AnalyserNode 实时数据 → 渐变柱状条（播放时起伏，暂停时回落）
+let liVizRunning = false;
+function liStartViz() {
+  if (liVizRunning || !liAudioEngine.liAnalyser) return;
+  liVizRunning = true;
+  const liCanvas = liPlayer.liEl.querySelector('.li-viz');
+  const liCtx2d = liCanvas.getContext('2d');
+  const liData = new Uint8Array(liAudioEngine.liAnalyser.frequencyBinCount);
+  const liBars = 28;
+  const liPeak = new Array(liBars).fill(0);
+
+  function liDraw() {
+    const liW = liCanvas.width, liH = liCanvas.height;
+    liCtx2d.clearRect(0, 0, liW, liH);
+    const liPlaying = liPlayer.liEl.classList.contains('li-playing');
+    liAudioEngine.liAnalyser.getByteFrequencyData(liData);
+
+    const liStep = Math.floor(liData.length / liBars);
+    for (let liI = 0; liI < liBars; liI++) {
+      let liV = 0;
+      for (let liJ = 0; liJ < liStep; liJ++) liV = Math.max(liV, liData[liI * liStep + liJ]);
+      // 播放中取实时频谱，暂停时目标值归零自然回落
+      const liTarget = liPlaying ? liV / 255 : 0;
+      liPeak[liI] = Math.max(liTarget, liPeak[liI] * 0.86);
+      const liBarH = liPeak[liI] * (liH - 2);
+      if (liBarH < 1) continue;
+      const liX = liI * (liW / liBars) + 1;
+      const liGrad = liCtx2d.createLinearGradient(0, liH, 0, liH - liBarH);
+      liGrad.addColorStop(0, 'rgba(240,56,78,0.55)');
+      liGrad.addColorStop(1, 'rgba(255,146,86,0.95)');
+      liCtx2d.fillStyle = liGrad;
+      liCtx2d.fillRect(liX, liH - liBarH, liW / liBars - 2, liBarH);
+    }
+    requestAnimationFrame(liDraw);
+  }
+  requestAnimationFrame(liDraw);
+}
+
+// 在 liPlay 后启动频谱渲染（装饰器方式，不改原函数）
+liPlayer.liPlay = (function (liOrig) {
+  return function (liSong) {
+    liOrig.call(this, liSong);
+    liStartViz();
+  };
+})(liPlayer.liPlay);
 
 /* ================= 公共工具 ================= */
 
