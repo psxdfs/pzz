@@ -15,6 +15,22 @@ const liApp = express();
 const LI_PORT = process.env.LI_PORT || 3000;
 
 liApp.use(express.json());
+
+// 图片上传：原始二进制体（在 json 解析器之后按路径挂 raw 解析）
+const liFs = require('fs');
+liApp.post('/api/admin/upload',
+  express.raw({ type: function () { return true; }, limit: '5mb' }),
+  liRequireAdmin,
+  function (liReq, liRes) {
+    const liMime = (liReq.headers['content-type'] || '').toLowerCase();
+    const liExtMap = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
+    const liExt = liExtMap[liMime];
+    if (!liExt) return liFail(liRes, 400, '仅支持 jpg/png/webp/gif 图片');
+    if (!liReq.body || !liReq.body.length) return liFail(liRes, 400, '未收到图片数据');
+    const liName = 'li-up-' + Date.now() + '-' + Math.floor(Math.random() * 1000) + '.' + liExt;
+    liFs.writeFileSync(path.join(__dirname, '..', 'images', liName), liReq.body);
+    liOk(liRes, { url: '../images/' + liName }, '上传成功');
+  });
 // 静态托管项目根目录（前台页面、图片等）
 liApp.use(express.static(path.join(__dirname, '..'), {
   etag: false,

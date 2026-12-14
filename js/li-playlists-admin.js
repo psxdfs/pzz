@@ -29,7 +29,7 @@
     fields: [
       { name: 'name', label: '歌单名称', type: 'text' },
       { name: 'category', label: '分类（如：新歌 / 热歌 / 民谣）', type: 'text' },
-      { name: 'cover', label: '封面路径（如 ../images/li-pl-01.svg）', type: 'text', default: '../images/li-pl-01.svg' },
+      { name: 'cover', label: '封面图片（可选本地 jpg/png 图片，保存时自动上传）', type: 'image', default: '../images/li-pl-01.jpg' },
       { name: 'description', label: '歌单描述', type: 'textarea' }
     ]
   });

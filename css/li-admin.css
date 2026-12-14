@@ -275,3 +275,16 @@ button { font-family: inherit; border: none; cursor: pointer; background: none; 
   color: #8891a5;
 }
 .li-a-login-back:hover { color: #e0354d; }
+
+/* ================= 弹窗图片选择控件 ================= */
+
+.li-a-image-field { display: flex; align-items: center; gap: 0.7rem; }
+.li-a-img-preview {
+  width: 3rem; height: 3rem;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #e3e7f0;
+  flex: none;
+}
+.li-a-img-empty { font-size: 0.78rem; color: #99a2b8; }
+.li-a-image-field input[type=file] { font-size: 0.78rem; color: #556; max-width: 12rem; }

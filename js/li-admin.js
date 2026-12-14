@@ -60,6 +60,26 @@ function liAdminLayout(liActive, liTitle) {
   });
 }
 
+/* ================= 图片上传 ================= */
+
+// 上传图片文件到 /api/admin/upload，返回 '../images/xxx.jpg' 相对路径
+async function liUploadImage(liFile) {
+  const liToken = liStoreGet(window.liAuthKey || 'token');
+  try {
+    const liResp = await fetch('/api/admin/upload', {
+      method: 'POST',
+      headers: {
+        'Content-Type': liFile.type,
+        'Authorization': liToken ? 'Bearer ' + liToken : ''
+      },
+      body: liFile
+    });
+    return await liResp.json();
+  } catch (liE) {
+    return { code: 500, message: '上传失败，请重试', data: null };
+  }
+}
+
 /* ================= 通用实体管理页工厂 ================= */
 
 /**
@@ -138,7 +158,17 @@ async function liAdminTablePage(liCfg) {
       liCfg.fields.map(function (liF) {
         const liVal = liRow ? (liRow[liF.name] === undefined ? '' : liRow[liF.name]) : (liF.default || '');
         let liCtrl;
-        if (liF.type === 'select') {
+        if (liF.type === 'image') {
+          // 图片选择控件：缩略图预览 + 文件选择，保存时自动上传
+          liCtrl =
+            '<div class="li-a-image-field">' +
+            '<img class="li-a-img-preview" src="' + (liVal || '') + '" alt="封面预览" ' +
+            (liVal ? '' : 'style="display:none"') + '>' +
+            '<span class="li-a-img-empty"' + (liVal ? ' style="display:none"' : '') + '>未设置图片</span>' +
+            '<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-image="' + liF.name + '">' +
+            '<input type="hidden" name="' + liF.name + '" value="' + (liVal || '') + '">' +
+            '</div>';
+        } else if (liF.type === 'select') {
           liCtrl = '<select name="' + liF.name + '">' + liSelectOptions[liF.name].map(function (liOpt) {
             return '<option value="' + liOpt.value + '"' + (String(liVal) === String(liOpt.value) ? ' selected' : '') + '>' + liOpt.label + '</option>';
           }).join('') + '</select>';
@@ -154,14 +184,42 @@ async function liAdminTablePage(liCfg) {
       '<button type="submit" class="li-a-btn">保存</button></div></form></div>';
     liMask.classList.add('li-show');
 
+    // 图片选择：即时预览，并把选中文件名写进提示
+    liMask.querySelectorAll('input[type=file][data-image]').forEach(function (liInput) {
+      liInput.addEventListener('change', function () {
+        const liField = liInput.closest('.li-a-image-field');
+        const liPreview = liField.querySelector('.li-a-img-preview');
+        const liEmpty = liField.querySelector('.li-a-img-empty');
+        if (liInput.files.length) {
+          liPreview.src = URL.createObjectURL(liInput.files[0]);
+          liPreview.style.display = 'block';
+          liEmpty.style.display = 'none';
+        }
+      });
+    });
+
     liMask.querySelector('#liModalCancel').addEventListener('click', function () { liMask.classList.remove('li-show'); });
     liMask.querySelector('#liModalForm').addEventListener('submit', async function (liE) {
       liE.preventDefault();
+
+      // 先上传所选图片，成功后把返回路径写入表单字段
+      const liFileInputs = liMask.querySelectorAll('input[type=file][data-image]');
+      for (const liInput of liFileInputs) {
+        if (!liInput.files.length) continue;
+        const liUp = await liUploadImage(liInput.files[0]);
+        if (liUp.code !== 0) { liToast(liUp.message); return; }
+        liMask.querySelector('[name="' + liInput.dataset.image + '"]').value = liUp.data.url;
+      }
+
       const liPayload = {};
       liCfg.fields.forEach(function (liF) {
-        liPayload[liF.name] = liF.type === 'number'
-          ? parseInt(liMask.querySelector('[name="' + liF.name + '"]').value) || 0
-          : liMask.querySelector('[name="' + liF.name + '"]').value;
+        if (liF.type === 'image') {
+          liPayload[liF.name] = liMask.querySelector('[name="' + liF.name + '"]').value;
+        } else if (liF.type === 'number') {
+          liPayload[liF.name] = parseInt(liMask.querySelector('[name="' + liF.name + '"]').value) || 0;
+        } else {
+          liPayload[liF.name] = liMask.querySelector('[name="' + liF.name + '"]').value;
+        }
       });
       let liResp;
       try {

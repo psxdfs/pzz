@@ -41,7 +41,7 @@
       { name: 'artist', label: '歌手', type: 'text' },
       { name: 'album', label: '专辑', type: 'text' },
       { name: 'playlist_id', label: '所属歌单', type: 'select', optionsLoader: liLoadPlaylistOptions },
-      { name: 'cover', label: '封面路径（如 ../images/li-cover-01.svg）', type: 'text', default: '../images/li-cover-01.svg' },
+      { name: 'cover', label: '封面图片（可选本地 jpg/png 图片，保存时自动上传）', type: 'image', default: '../images/li-cover-01.jpg' },
       { name: 'duration', label: '时长（秒）', type: 'number', default: 240 },
       { name: 'plays', label: '初始播放量', type: 'number', default: 0 },
       { name: 'intro', label: '歌曲简介', type: 'textarea' },
