@@ -28,12 +28,18 @@ async function liFetch(liPath, liOptions) {
   const liToken = liStoreGet(window.liAuthKey || 'token');
   if (liToken) liHeaders['Authorization'] = 'Bearer ' + liToken;
 
-  const liResp = await fetch(liPath, {
-    method: liOptions.method || 'GET',
-    headers: liHeaders,
-    body: liOptions.body ? JSON.stringify(liOptions.body) : undefined
-  });
-  const liJson = await liResp.json();
+  let liJson;
+  try {
+    const liResp = await fetch(liPath, {
+      method: liOptions.method || 'GET',
+      headers: liHeaders,
+      body: liOptions.body ? JSON.stringify(liOptions.body) : undefined
+    });
+    liJson = await liResp.json();
+  } catch (liE) {
+    // 网络异常或非 JSON 响应：给出统一错误，避免页面静默失败
+    return { code: 500, message: '网络异常，请稍后重试', data: null };
+  }
 
   // 登录态失效：清除 token 并跳转登录页（登录/注册页除外）
   if (liJson.code === 401 && !location.pathname.includes('login')) {

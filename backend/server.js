@@ -16,7 +16,11 @@ const LI_PORT = process.env.LI_PORT || 3000;
 
 liApp.use(express.json());
 // 静态托管项目根目录（前台页面、图片等）
-liApp.use(express.static(path.join(__dirname, '..')));
+liApp.use(express.static(path.join(__dirname, '..'), {
+  etag: false,
+  lastModified: false,
+  setHeaders: function (liRes) { liRes.setHeader('Cache-Control', 'no-cache'); } // 开发期禁缓存，改完代码刷新即生效
+}));
 
 /* ================= 公共工具 ================= */
 
@@ -332,9 +336,25 @@ function liAdminRoutes(liBase, liTable, liFields) {
   liApp.post('/api/admin/' + liBase + '/add', liRequireAdmin, function (liReq, liRes) {
     const liBody = liReq.body || {};
     const liVals = liFields.map(function (liF) { return liBody[liF] !== undefined ? liBody[liF] : ''; });
-    liGetDb().prepare(
-      'INSERT INTO ' + liTable + ' (' + liFields.join(',') + ') VALUES (' + liFields.map(function () { return '?'; }).join(',') + ')'
-    ).run(...liVals);
+    let liCols = liFields.slice();
+
+    // 自动补齐表内非空字段：创建时间；用户表还需密码（sha256）与默认头像
+    const liNow = new Date().toISOString().slice(0, 19).replace('T', ' ');
+    if (liTable === 'li_playlist' || liTable === 'li_song' || liTable === 'li_user') {
+      liCols.push('created_at'); liVals.push(liNow);
+    }
+    if (liTable === 'li_user') {
+      liCols.push('password'); liVals.push(liHashPassword(liBody.password || '123456'));
+      liCols.push('avatar'); liVals.push('../images/li-avatar.svg');
+    }
+    try {
+      liGetDb().prepare(
+        'INSERT INTO ' + liTable + ' (' + liCols.join(',') + ') VALUES (' + liCols.map(function () { return '?'; }).join(',') + ')'
+      ).run(...liVals);
+    } catch (liE) {
+      if (String(liE.message).indexOf('UNIQUE') !== -1) return liFail(liRes, 400, '保存失败：用户名已存在');
+      return liFail(liRes, 400, '保存失败：数据校验未通过');
+    }
     liOk(liRes, null, '新增成功');
   });
 

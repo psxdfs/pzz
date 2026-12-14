@@ -163,9 +163,15 @@ async function liAdminTablePage(liCfg) {
           ? parseInt(liMask.querySelector('[name="' + liF.name + '"]').value) || 0
           : liMask.querySelector('[name="' + liF.name + '"]').value;
       });
-      const liResp = liIsEdit
-        ? await liFetch(liCfg.updateApi(liRow.id), { method: 'PUT', body: liPayload })
-        : await liFetch(liCfg.addApi, { method: 'POST', body: liPayload });
+      let liResp;
+      try {
+        liResp = liIsEdit
+          ? await liFetch(liCfg.updateApi(liRow.id), { method: 'PUT', body: liPayload })
+          : await liFetch(liCfg.addApi, { method: 'POST', body: liPayload });
+      } catch (liErr) {
+        liToast('网络异常，保存失败');
+        return;
+      }
       if (liResp.code !== 0) { liToast(liResp.message); return; }
       liToast(liIsEdit ? '修改成功' : '新增成功');
       liMask.classList.remove('li-show');
