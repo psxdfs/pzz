@@ -541,9 +541,12 @@ liApp.post('/api/ai/chat', async function (liReq, liRes) {
     return liOk(liRes, { reply: liReply, mode: 'offline' });
   }
 
-  // 真实调用大模型（DashScope 兼容模式，服务端代理转发）
+  // 真实调用大模型（OpenAI 兼容模式，服务端代理转发，密钥不暴露前端）
+  // 兼容两种密钥：老版 sk-xxx 默认走 dashscope.aliyuncs.com；
+  // 新版工作空间密钥 sk-ws-xxx 需在 .env 配 LI_AI_BASE_URL 为专属接入地址
   try {
-    const liResp = await fetch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', {
+    const liBaseUrl = (process.env.LI_AI_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1').replace(/\/+$/, '');
+    const liResp = await fetch(liBaseUrl + '/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + liApiKey },
       body: JSON.stringify({
