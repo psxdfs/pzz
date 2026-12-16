@@ -237,7 +237,8 @@ async function piaoAdminTablePage(piaoCfg) {
     });
   }
 
-  document.getElementById('piaoAddBtn').addEventListener('click', function () { piaoOpenModal(null); });
+  const piaoAddBtn = document.getElementById('piaoAddBtn');
+  if (piaoAddBtn) piaoAddBtn.addEventListener('click', function () { piaoOpenModal(null); });
 
   /* ---- 行操作：编辑 / 删除 ---- */
   piaoTbody.addEventListener('click', async function (piaoE) {
