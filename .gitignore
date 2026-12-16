@@ -4,3 +4,6 @@ backend/*.db
 .env
 uploads/
 .trae-html-share-packages/
+
+_report-template.docx
+_report-assets/
