@@ -8,6 +8,16 @@
 
 const express = require('express');
 const path = require('path');
+
+// 加载 .env 配置（不依赖 dotenv：直接解析 KEY=VALUE 行，已存在的环境变量不覆盖）
+(function liLoadEnv() {
+  try {
+    require('fs').readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/).forEach(function (liLine) {
+      const liMatch = liLine.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+      if (liMatch && process.env[liMatch[1]] === undefined) process.env[liMatch[1]] = liMatch[2];
+    });
+  } catch (liE) { /* 无 .env 时静默跳过，走离线演示模式 */ }
+})();
 const crypto = require('crypto');
 const { liGetDb, liHashPassword } = require('./li-db');
 
