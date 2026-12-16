@@ -1,5 +1,5 @@
 {
-  "name": "li-migu-backend",
+  "name": "piao-migu-backend",
   "version": "1.0.0",
   "private": true,
   "description": "咪咕音乐三级项目后端：Express + node:sqlite",

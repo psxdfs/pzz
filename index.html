@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   文件名：index.html（首页，一级页面，高精度还原咪咕音乐 App「音乐」页）
-  作者：li  学号：20250000
+  作者：朴哲震  学号：24001010606
   编写时间：2026-12-10
   功能：白底页头+分类 tab（歌单/电台/排行榜/歌手）、快捷圆形入口、轮播图
         （canvas 粒子背景）、推荐歌单、排行榜、你可能喜欢、迷你播放条
@@ -11,83 +11,83 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>咪咕音乐 - 音乐</title>
-  <link rel="icon" href="images/li-logo.svg">
-  <link rel="stylesheet" href="css/li.css">
+  <link rel="icon" href="images/piao-logo.svg">
+  <link rel="stylesheet" href="css/piao.css">
 </head>
 <body>
   <!-- 页头：白底 logo + 搜索（还原咪咕音乐音乐页顶部） -->
-  <header class="li-header li-home">
-    <img class="li-logo" src="images/li-logo.svg" alt="咪咕音乐logo">
-    <span class="li-title">咪咕音乐</span>
-    <a class="li-search-pill" href="search.html">
-      <svg aria-hidden="true"><use href="#li-i-search"></use></svg>
+  <header class="piao-header piao-home">
+    <img class="piao-logo" src="images/piao-logo.svg" alt="咪咕音乐logo">
+    <span class="piao-title">咪咕音乐</span>
+    <a class="piao-search-pill" href="search.html">
+      <svg aria-hidden="true"><use href="#piao-i-search"></use></svg>
       <span>搜索歌曲、歌手</span>
     </a>
   </header>
 
   <!-- 分类 tab 行（还原咪咕音乐 7.0 四个 tab 入口） -->
-  <nav class="li-cat-tabs">
-    <a class="li-on" href="list.html">歌单</a>
+  <nav class="piao-cat-tabs">
+    <a class="piao-on" href="list.html">歌单</a>
     <a href="ai.html">电台</a>
     <a href="rank.html">排行榜</a>
     <a href="search.html">歌手</a>
   </nav>
 
-  <main class="li-main">
+  <main class="piao-main">
     <!-- 快捷圆形入口 -->
-    <ul class="li-quick">
-      <li><a href="ai.html"><span class="li-q-circle"><svg aria-hidden="true"><use href="#li-i-music"></use></svg></span>每日推荐</a></li>
-      <li><a href="list.html"><span class="li-q-circle"><svg aria-hidden="true"><use href="#li-i-list"></use></svg></span>歌单广场</a></li>
-      <li><a href="rank.html"><span class="li-q-circle"><svg aria-hidden="true"><use href="#li-i-fire"></use></svg></span>排行榜</a></li>
-      <li><a href="ai.html"><span class="li-q-circle"><svg aria-hidden="true"><use href="#li-i-ai"></use></svg></span>咪咕现场</a></li>
+    <ul class="piao-quick">
+      <piao><a href="ai.html"><span class="piao-q-circle"><svg aria-hidden="true"><use href="#piao-i-music"></use></svg></span>每日推荐</a></piao>
+      <piao><a href="list.html"><span class="piao-q-circle"><svg aria-hidden="true"><use href="#piao-i-list"></use></svg></span>歌单广场</a></piao>
+      <piao><a href="rank.html"><span class="piao-q-circle"><svg aria-hidden="true"><use href="#piao-i-fire"></use></svg></span>排行榜</a></piao>
+      <piao><a href="ai.html"><span class="piao-q-circle"><svg aria-hidden="true"><use href="#piao-i-ai"></use></svg></span>咪咕现场</a></piao>
     </ul>
 
     <!-- 轮播图（canvas 粒子背景动画覆盖） -->
-    <div class="li-banner-wrap">
-      <canvas class="li-canvas-bg" id="liCanvasBg"></canvas>
-      <section class="li-banner">
-        <div class="li-banner-track" id="liBannerTrack">
-          <img src="images/li-banner-1.jpg" alt="banner1">
-          <img src="images/li-banner-2.jpg" alt="banner2">
-          <img src="images/li-banner-3.jpg" alt="banner3">
+    <div class="piao-banner-wrap">
+      <canvas class="piao-canvas-bg" id="piaoCanvasBg"></canvas>
+      <section class="piao-banner">
+        <div class="piao-banner-track" id="piaoBannerTrack">
+          <img src="images/piao-banner-1.jpg" alt="banner1">
+          <img src="images/piao-banner-2.jpg" alt="banner2">
+          <img src="images/piao-banner-3.jpg" alt="banner3">
         </div>
-        <div class="li-dots" id="liBannerDots">
-          <i class="li-on"></i><i></i><i></i>
+        <div class="piao-dots" id="piaoBannerDots">
+          <i class="piao-on"></i><i></i><i></i>
         </div>
       </section>
     </div>
 
     <!-- 推荐歌单 -->
     <section>
-      <div class="li-section-head">
+      <div class="piao-section-head">
         <h2>推荐歌单</h2>
         <a href="list.html">歌单广场 ›</a>
       </div>
-      <ul class="li-grid" id="liPlaylistGrid"></ul>
+      <ul class="piao-grid" id="piaoPlaylistGrid"></ul>
     </section>
 
     <!-- 排行榜 -->
-    <section id="liRankSec">
-      <div class="li-section-head">
+    <section id="piaoRankSec">
+      <div class="piao-section-head">
         <h2>排行榜</h2>
         <span>热歌速递榜</span>
       </div>
-      <ol id="liRankList"></ol>
+      <ol id="piaoRankList"></ol>
     </section>
 
     <!-- 你可能喜欢 -->
     <section>
-      <div class="li-section-head">
+      <div class="piao-section-head">
         <h2>你可能喜欢</h2>
         <span>基于你的收听偏好</span>
       </div>
-      <ol id="liLikeList"></ol>
+      <ol id="piaoLikeList"></ol>
     </section>
 
-    <p class="li-footer-note">咪咕音乐 · 三级项目演示站<br>悦动心声，乐随指动</p>
+    <p class="piao-footer-note">咪咕音乐 · 三级项目演示站<br>悦动心声，乐随指动</p>
   </main>
 
-  <script src="js/li-common.js"></script>
-  <script src="js/li-index.js"></script>
+  <script src="js/piao-common.js"></script>
+  <script src="js/piao-index.js"></script>
 </body>
 </html>

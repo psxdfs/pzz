@@ -3,18 +3,18 @@
 > 项目：《高级网页设计I》三级项目——咪咕音乐移动端网站设计与实现
 > 本文件为 AI 编程助手与开发者共同遵守的项目规则。
 
-## 1. 命名约定（前缀：li）
+## 1. 命名约定（前缀：piao）
 
-本人姓名拼音为 li，所有自定义命名以 `li` 开头，保证与课程要求一致、全局唯一：
+本人姓名拼音为 piao，所有自定义命名以 `piao` 开头，保证与课程要求一致、全局唯一：
 
 | 对象 | 约定 | 示例 |
 |------|------|------|
-| CSS 类名 | `li-` 前缀 + 小写中划线 | `li-header`、`li-song-item` |
-| JS 变量 | `li` 前缀 + 小驼峰 | `liSongList`、`liCurrentIndex` |
-| JS 函数 | `li` 前缀 + 小驼峰 + 动词开头 | `liRenderSongList()`、`liBindCarousel()` |
+| CSS 类名 | `piao-` 前缀 + 小写中划线 | `piao-header`、`piao-song-item` |
+| JS 变量 | `piao` 前缀 + 小驼峰 | `piaoSongList`、`piaoCurrentIndex` |
+| JS 函数 | `piao` 前缀 + 小驼峰 + 动词开头 | `piaoRenderSongList()`、`piaoBindCarousel()` |
 | HTML 文件 | 全小写英文 | `index.html`、`detail.html` |
-| JS 文件 | `li-` 前缀 + 页面名 | `li-index.js`、`li-auth.js` |
-| 数据库表名 | `li_` 前缀 + 复数 | `li_user`、`li_song`、`li_playlist` |
+| JS 文件 | `piao-` 前缀 + 页面名 | `piao-index.js`、`piao-auth.js` |
+| 数据库表名 | `piao_` 前缀 + 复数 | `piao_user`、`piao_song`、`piao_playlist` |
 | 字段名 | 全小写下划线 | `created_at`、`playlist_id` |
 | 接口路径 | `/api/` 开头 RESTful | `GET /api/song/detail?id=1` |
 
@@ -24,8 +24,8 @@
 project/
 ├── index.html ... ai.html      # 前台页面（9 页）
 ├── admin/                      # 后台管理页面（单独计分，不计入前台 8 页）
-├── css/                        # 外部样式 li.css（前台）、li-admin.css（后台）
-├── js/                         # 公共脚本 li-common.js 与各页面脚本
+├── css/                        # 外部样式 piao.css（前台）、piao-admin.css（后台）
+├── js/                         # 公共脚本 piao-common.js 与各页面脚本
 ├── images/                     # 本地图片素材（SVG 封面、banner、logo）
 ├── backend/                    # 路径 A：Express + node:sqlite 后端
 ├── agents.md / README.md       # 项目规则与说明

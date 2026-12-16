@@ -2,7 +2,7 @@
 
 《高级网页设计I》三级项目。以咪咕音乐 App 为模仿对象，独立完成移动端网站的前后台设计与实现。
 
-- 姓名：li（学号：20250000，提交前请替换为真实信息）
+- 姓名：piao（学号：24001010606，提交前请替换为真实信息）
 - 技术栈：HTML5 + CSS3 + 原生 JavaScript（ES6+）｜ 后端：Node.js + Express + SQLite（node:sqlite）｜ 图表：ECharts（本地）
 
 ## 项目概况
@@ -36,7 +36,7 @@ node server.js
 # 3. 浏览器访问（建议 Chrome F12 切换手机视口 375×812）
 # 前台：http://localhost:3000/index.html
 # 后台：http://localhost:3000/admin/index.html
-# 后台管理员账号：li_admin / li123456
+# 后台管理员账号：piao_admin / piao123456
 ```
 
 ## 目录结构

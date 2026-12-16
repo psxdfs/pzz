@@ -1,113 +1,113 @@
 /**
- * 文件名：li-seed.js
- * 作者：li  学号：20250000
+ * 文件名：piao-seed.js
+ * 作者：朴哲震  学号：24001010606
  * 编写时间：2026-12-10
  * 功能：种子数据写入——8 个歌单（咪咕风格榜单）、24 首真实热门歌曲信息、管理员与演示用户
  *       说明：歌曲/歌手/专辑名称与封面图取自公开互联网，仅用于课程学习界面还原演示
  */
 
-function liSeed(liDb, liHashPassword) {
-  const liNow = new Date().toISOString().slice(0, 19).replace('T', ' ');
+function piaoSeed(piaoDb, piaoHashPassword) {
+  const piaoNow = new Date().toISOString().slice(0, 19).replace('T', ' ');
 
   // ---------- 用户 ----------
-  const liUserInsert = liDb.prepare(
-    'INSERT INTO li_user (username, password, nickname, phone, avatar, role, is_vip, vip_expire, points, sign_date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+  const piaoUserInsert = piaoDb.prepare(
+    'INSERT INTO piao_user (username, password, nickname, phone, avatar, role, is_vip, vip_expire, points, sign_date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
   );
-  liUserInsert.run('li_admin', liHashPassword('li123456'), '咪咕管理员', '13800000000', '../images/li-avatar.svg', 'admin', 1, '2027-12-31', 120, '', liNow);
-  liUserInsert.run('li_demo', liHashPassword('li123456'), '乐享听友', '13800000001', '../images/li-avatar.svg', 'user', 0, '', 35, '', liNow);
+  piaoUserInsert.run('piao_admin', piaoHashPassword('piao123456'), '咪咕管理员', '13800000000', '../images/piao-avatar.svg', 'admin', 1, '2027-12-31', 120, '', piaoNow);
+  piaoUserInsert.run('piao_demo', piaoHashPassword('piao123456'), '乐享听友', '13800000001', '../images/piao-avatar.svg', 'user', 0, '', 35, '', piaoNow);
 
   // ---------- 歌单（分类，模仿咪咕音乐榜单栏目） ----------
-  const liPlaylists = [
-    ['华语新歌榜', '新歌',    'li-pl-01.jpg', '每周五准时上新，抢先收听最新华语单曲。'],
-    ['热歌速递榜', '热歌',    'li-pl-02.jpg', '全网播放量最高的金曲合集，越听越上头。'],
-    ['经典怀旧榜', '怀旧',    'li-pl-03.jpg', '时光倒流，重温那些年单曲循环的旋律。'],
-    ['电音舞曲榜', '电音',    'li-pl-04.jpg', '澎湃节拍与迷幻音色，运动派对必备。'],
-    ['民谣时光榜', '民谣',    'li-pl-05.jpg', '木吉他与故事，把日子唱成诗。'],
-    ['影视原声榜', '影视OST', 'li-pl-06.jpg', '大银幕与荧屏上的难忘配乐合集。'],
-    ['说唱嘻哈榜', '说唱',    'li-pl-07.jpg', 'Flow 与律动的碰撞，感受街头态度。'],
-    ['轻音纯音乐', '纯音乐',  'li-pl-08.jpg', '学习工作伴读曲，让心静下来的白噪音。']
+  const piaoPlaylists = [
+    ['华语新歌榜', '新歌',    'piao-pl-01.jpg', '每周五准时上新，抢先收听最新华语单曲。'],
+    ['热歌速递榜', '热歌',    'piao-pl-02.jpg', '全网播放量最高的金曲合集，越听越上头。'],
+    ['经典怀旧榜', '怀旧',    'piao-pl-03.jpg', '时光倒流，重温那些年单曲循环的旋律。'],
+    ['电音舞曲榜', '电音',    'piao-pl-04.jpg', '澎湃节拍与迷幻音色，运动派对必备。'],
+    ['民谣时光榜', '民谣',    'piao-pl-05.jpg', '木吉他与故事，把日子唱成诗。'],
+    ['影视原声榜', '影视OST', 'piao-pl-06.jpg', '大银幕与荧屏上的难忘配乐合集。'],
+    ['说唱嘻哈榜', '说唱',    'piao-pl-07.jpg', 'Flow 与律动的碰撞，感受街头态度。'],
+    ['轻音纯音乐', '纯音乐',  'piao-pl-08.jpg', '学习工作伴读曲，让心静下来的白噪音。']
   ];
-  const liPlaylistInsert = liDb.prepare(
-    'INSERT INTO li_playlist (name, category, cover, description, created_at) VALUES (?, ?, ?, ?, ?)'
+  const piaoPlaylistInsert = piaoDb.prepare(
+    'INSERT INTO piao_playlist (name, category, cover, description, created_at) VALUES (?, ?, ?, ?, ?)'
   );
-  liPlaylists.forEach(function (liRow) {
-    liPlaylistInsert.run(liRow[0], liRow[1], '../images/' + liRow[2], liRow[3], liNow);
+  piaoPlaylists.forEach(function (piaoRow) {
+    piaoPlaylistInsert.run(piaoRow[0], piaoRow[1], '../images/' + piaoRow[2], piaoRow[3], piaoNow);
   });
 
   // ---------- 歌曲（真实热门歌曲信息 + 演示填词歌词） ----------
   // [歌名, 歌手, 专辑, 歌单id, 封面, 时长(秒), 播放量, 简介, 演示歌词, 是否VIP]
-  const liSongs = [
-    ['乌梅子酱',       '李荣浩',            '纵横四海',              1, 'li-cover-01.jpg', 236, 985012, '2023 年现象级爆款情歌，副歌旋律清新上头，全网播放量破亿。',
+  const piaoSongs = [
+    ['乌梅子酱',       '李荣浩',            '纵横四海',              1, 'piao-cover-01.jpg', 236, 985012, '2023 年现象级爆款情歌，副歌旋律清新上头，全网播放量破亿。',
      '你浅浅的微笑 就像乌梅子酱\n风轻轻拂过 五月的山岗\n我背上行囊 装满了想象\n只想奔向你 停靠的地方\n甜甜的时光 慢慢地拉长\n心跳的频率 和你一个样\n乌梅子酱 藏进了我口袋\n和你有关的 都值得收藏'],
-    ['向云端',         '小霞 / 海洋Bo',     '向云端',                1, 'li-cover-02.jpg', 202, 764123, '治愈系热门单曲，跟随旋律一起奔向云端，感受夏日微风。',
+    ['向云端',         '小霞 / 海洋Bo',     '向云端',                1, 'piao-cover-02.jpg', 202, 764123, '治愈系热门单曲，跟随旋律一起奔向云端，感受夏日微风。',
      '向云端 山那边 海里面\n真实的我在于每一个瞬间\n风穿过指尖 吹散了昨天\n所有的烦恼 都飘向天边\n云朵的形状 像你的笑脸\n路上的少年 别怕路太远\n向着光奔跑 就会有终点'],
-    ['我记得',         '赵雷',              '我记得',                1, 'li-cover-03.jpg', 288, 543210, '赵雷深情演绎的叙事民谣，讲述关于记忆与轮回的故事。',
+    ['我记得',         '赵雷',              '我记得',                1, 'piao-cover-03.jpg', 288, 543210, '赵雷深情演绎的叙事民谣，讲述关于记忆与轮回的故事。',
      '我记得这一切 在很远的地方\n我带着身体 走进新的时光\n前世的水面 映出旧的模样\n我一次一次 把你放心上\n路过的风景 都像是故乡\n如果再相遇 请你别慌张\n我记得你 也记得那束光'],
-    ['孤勇者',         '陈奕迅',            '孤勇者',                2, 'li-cover-04.jpg', 268, 1892456, '英雄联盟动画主题曲，唱给平凡英雄的战歌，现象级国民热歌。',
+    ['孤勇者',         '陈奕迅',            '孤勇者',                2, 'piao-cover-04.jpg', 268, 1892456, '英雄联盟动画主题曲，唱给平凡英雄的战歌，现象级国民热歌。',
      '爱你孤身走暗巷 爱你不跪的模样\n爱你对峙过绝望 不肯哭一场\n致那黑夜中的呜咽与怒吼\n谁说站在光里的才算英雄\n你的斑驳与众不同\n你的沉默震耳欲聋\n平凡的人 也有战场\n戴着伤 也要向前闯'],
-    ['起风了',         '买辣椒也用券',       '起风了',                2, 'li-cover-05.jpg', 325, 1723894, '翻唱自日本歌曲《ヤキモチ》，副歌「我曾难自拔于世界之大」传唱度极高。',
+    ['起风了',         '买辣椒也用券',       '起风了',                2, 'piao-cover-05.jpg', 325, 1723894, '翻唱自日本歌曲《ヤキモチ》，副歌「我曾难自拔于世界之大」传唱度极高。',
      '这一路上走走停停\n顺着少年漂流的痕迹\n我曾难自拔于世界之大\n也沉溺于其中梦话\n不得真假 不做挣扎 不惧笑话\n起风了 带走少年的勇敢\n如今的我 依然心有火焰'],
-    ['大风吹',         '王赫野 / 刘惜君',   '大风吹',                2, 'li-cover-06.jpg', 243, 1204455, '复古 Disco 风格热单，男女声对唱自带年代感氛围。',
+    ['大风吹',         '王赫野 / 刘惜君',   '大风吹',                2, 'piao-cover-06.jpg', 243, 1204455, '复古 Disco 风格热单，男女声对唱自带年代感氛围。',
      '大风吹 吹啊吹\n吹散旧照片里的灰\n谁的心里 没有一场雨\n淋湿过青春的彩排\n霓虹灯下 影子摇摆\n过去的就让它过去\n大风吹 吹走伤悲\n明天依然值得期待'],
-    ['晴天',           '周杰伦',            '叶惠美',                3, 'li-cover-07.jpg', 269, 2100450, '周杰伦经典代表作，前奏一响便回到校园时代，青春的代名词。',
+    ['晴天',           '周杰伦',            '叶惠美',                3, 'piao-cover-07.jpg', 269, 2100450, '周杰伦经典代表作，前奏一响便回到校园时代，青春的代名词。',
      '故事的小黄花 从出生那年就飘着\n童年的荡秋千 随记忆一直晃到现在\n刮风这天 我试过握着你手\n但偏偏雨渐渐 大到我看你不见\n还要多久 我才能在你身边\n从前从前 有个人爱你很久\n但偏偏风渐渐 把距离吹得好远'],
-    ['童话',           '光良',              '童话',                  3, 'li-cover-08.jpg', 283, 1587412, '传唱度极高的千禧年金曲，「童话里都是骗人的」深入人心。',
+    ['童话',           '光良',              '童话',                  3, 'piao-cover-08.jpg', 283, 1587412, '传唱度极高的千禧年金曲，「童话里都是骗人的」深入人心。',
      '忘了有多久 再没听到你\n对我说你最爱的故事\n我想了很久 开始慌了\n是不是我又做错了什么\n你哭着对我说 童话里都是骗人的\n我不可能是你的王子\n也许你不会懂 从你说爱我以后\n我的天空 星星都亮了'],
-    ['后来',           '刘若英',            '我等你',                3, 'li-cover-09.jpg', 271, 1420568, '致敬《真实的故事》的翻唱经典，唱尽遗憾与成长。',
+    ['后来',           '刘若英',            '我等你',                3, 'piao-cover-09.jpg', 271, 1420568, '致敬《真实的故事》的翻唱经典，唱尽遗憾与成长。',
      '后来 我总算学会了如何去爱\n可惜你 早已远去消失在人海\n后来终于在眼泪中明白\n有些人 一旦错过就不在\n栀子花白花瓣 落在我蓝色百褶裙上\n那个永恒的夜晚 十七岁仲夏\n你吻我的那个夜晚'],
-    ['Faded',          'Alan Walker',       'Different World',       4, 'li-cover-10.jpg', 212, 1956320, '电音制作人 Alan Walker 的成名作，空灵女声与标志性电音席卷全球。',
+    ['Faded',          'Alan Walker',       'Different World',       4, 'piao-cover-10.jpg', 212, 1956320, '电音制作人 Alan Walker 的成名作，空灵女声与标志性电音席卷全球。',
      '你在灯火阑珊处熄灭\n我变成失焦的光点\nUnder the lights where we stand\nNobody sees us at all\n是我走得太远 忘了出发的起点\n Where are you now\n Atlantis 唤不回的从前\n让心跳 再一次点亮世界'],
-    ['Shape of You',   'Ed Sheeran',        '÷ (Divide)',            4, 'li-cover-11.jpg', 233, 1876540, 'Ed Sheeran 全球冠单，热带浩室节拍与洗脑旋律完美融合。',
+    ['Shape of You',   'Ed Sheeran',        '÷ (Divide)',            4, 'piao-cover-11.jpg', 233, 1876540, 'Ed Sheeran 全球冠单，热带浩室节拍与洗脑旋律完美融合。',
      '夜色里鼓点正摇摆\nI am in love with your body\n每一次靠近 都像冒险\nOh I oh I oh I\n酒杯碰撞出涟漪\n你的舞步让我着迷\n这个夜晚 别说再见\n让节拍 播放到天明'],
-    ['Unity',          'TheFatRat',         'Unity',                 4, 'li-cover-12.jpg', 268, 987654, '史诗级电子音乐，常用于游戏视频 BGM，旋律热血澎湃。',
+    ['Unity',          'TheFatRat',         'Unity',                 4, 'piao-cover-12.jpg', 268, 987654, '史诗级电子音乐，常用于游戏视频 BGM，旋律热血澎湃。',
      '当旋律穿过夜空\n所有心跳同频震动\n不同的我们 同一个梦\n向着一道光 冲锋\n黑夜再长 也挡不住黎明\n我们一起 逆风飞行\nThis is unity\n向着终点 永不放弃'],
-    ['成都',           '赵雷',              '无法长大',              5, 'li-cover-13.jpg', 341, 1654320, '《歌手》舞台爆红的城市民谣，玉林路和小酒馆成为成都名片。',
+    ['成都',           '赵雷',              '无法长大',              5, 'piao-cover-13.jpg', 341, 1654320, '《歌手》舞台爆红的城市民谣，玉林路和小酒馆成为成都名片。',
      '让我掉下眼泪的 不止昨夜的酒\n让我依依不舍的 不止你的温柔\n余路还要走多久 你攥着我的手\n让我感到为难的 是挣扎的自由\n和我在成都的街头走一走\n直到所有的灯都熄灭了也不停留\n你会挽着我的衣袖 我会把手揣进裤兜'],
-    ['南山南',         '马頔',              '南山南',                5, 'li-cover-14.jpg', 295, 1234567, '民谣圈现象级作品，海量的故事感藏在每一句歌词里。',
+    ['南山南',         '马頔',              '南山南',                5, 'piao-cover-14.jpg', 295, 1234567, '民谣圈现象级作品，海量的故事感藏在每一句歌词里。',
      '你在南方的艳阳里 大雪纷飞\n我在北方的寒夜里 四季如春\n如果天黑之前来得及\n我要忘了你的眼睛\n穷极一生 做不完一场梦\n他不再和谁谈论相逢的孤岛\n因为心里早已荒无人烟'],
-    ['平凡之路',       '朴树',              '猎户星座',              5, 'li-cover-15.jpg', 296, 1543210, '韩寒电影《后会无期》主题曲，朴树复出代表作，唱尽平凡人的路。',
+    ['平凡之路',       '朴树',              '猎户星座',              5, 'piao-cover-15.jpg', 296, 1543210, '韩寒电影《后会无期》主题曲，朴树复出代表作，唱尽平凡人的路。',
      '徘徊着的 在路上的\n你要走吗 via via\n易碎的 骄傲着\n那也曾是我的模样\n我曾经跨过山和大海 也穿过人山人海\n我曾经拥有着的一切 转眼都飘散如烟\n我曾经失落失望失掉所有方向\n直到看见平凡才是唯一的答案'],
-    ['光年之外',       '邓紫棋',            '光年之外',              6, 'li-cover-16.jpg', 237, 1789546, '电影《太空旅客》中文主题曲，邓紫棋高音穿透力十足。',
+    ['光年之外',       '邓紫棋',            '光年之外',              6, 'piao-cover-16.jpg', 237, 1789546, '电影《太空旅客》中文主题曲，邓紫棋高音穿透力十足。',
      '缘分让我们相遇乱世以外\n命运却要我们危难中相爱\n也许未来遥远在光年之外\n我愿守候未知里为你等待\n没想到为了你 我能疯狂到\n山崩海啸 没有你根本不想逃\n我的大脑早已为你着迷'],
-    ['凉凉',           '张碧晨 / 杨宗纬',   '三生三世十里桃花 电视原声带', 6, 'li-cover-17.jpg', 332, 1567890, '热播剧《三生三世十里桃花》片尾曲，古风对唱经典。',
+    ['凉凉',           '张碧晨 / 杨宗纬',   '三生三世十里桃花 电视原声带', 6, 'piao-cover-17.jpg', 332, 1567890, '热播剧《三生三世十里桃花》片尾曲，古风对唱经典。',
      '凉凉夜色为你思念成河\n化作春雨滋润着一方浅墨\n入梦三生三世 枕上花开几朵\n不诉离殇 只把相思说\n灼灼桃花 凉凉夜色\n三生三世 恍若一梦\n若缘分未散 来生再相逢'],
-    ['如愿',           '王菲',              '如愿',                  6, 'li-cover-18.jpg', 275, 876543, '电影《我和我的父辈》主题推广曲，王菲空灵嗓音深情演绎家国情怀。',
+    ['如愿',           '王菲',              '如愿',                  6, 'piao-cover-18.jpg', 275, 876543, '电影《我和我的父辈》主题推广曲，王菲空灵嗓音深情演绎家国情怀。',
      '你是遥遥的路 山野大雾里的灯\n我是孩童啊 走在你的眼眸\n你是明月清风 我是你照拂的梦\n见与不见都一生 与你相拥\n而我将爱你所爱的人间\n愿你所愿的笑颜 你的手\n我会变成你的模样 走你走过的路'],
-    ['野狼Disco',      '宝石Gem',           '野狼Disco',             7, 'li-cover-19.jpg', 264, 1678901, '2019 全网爆红神曲，东北蒸汽波画风自带魔性律动。',
+    ['野狼Disco',      '宝石Gem',           '野狼Disco',             7, 'piao-cover-19.jpg', 264, 1678901, '2019 全网爆红神曲，东北蒸汽波画风自带魔性律动。',
      '心里的花 我想要带你回家\n在那深夜酒吧 哪管它是真是假\n请你尽情摇摆 忘记钟意嘅他\n你是最好的人 这是最好的时代\n来左边 跟我一起画个龙\n在你右边 画一道彩虹\n来跟我 左边 画一个恐龙'],
-    ['华夏',           'GAI周延',           '华夏',                  7, 'li-cover-20.jpg', 231, 765432, '中文说唱代表作品，将国风元素融入嘻哈，气势磅礴。',
+    ['华夏',           'GAI周延',           '华夏',                  7, 'piao-cover-20.jpg', 231, 765432, '中文说唱代表作品，将国风元素融入嘻哈，气势磅礴。',
      '一撇一划 写下华夏\n黄皮肤的脸庞 带着不灭的光\n长江黄河 是血液在流淌\n五千年的骄傲 刻在我胸膛\n风雨再大 也吹不弯脊梁\n每一步都走得 堂堂正正\n这是我的土地 我的家乡'],
-    ['兰花草',         'GAI周延',           '兰花草',                7, 'li-cover-21.jpg', 202, 654321, '改编自胡适同名诗歌，说唱与传统意象碰撞出独特韵味。',
+    ['兰花草',         'GAI周延',           '兰花草',                7, 'piao-cover-21.jpg', 202, 654321, '改编自胡适同名诗歌，说唱与传统意象碰撞出独特韵味。',
      '我从山中来 带着兰花草\n种在小园中 盼望花开早\n一日看三回 看得花时过\n兰花却依然 苞也无一个\n风格命不动 如山的年头\n野火烧不尽 心里的火种\n花开时节 我自向阳而歌'],
-    ['Flower Dance',   'DJ OKAWARI',        'Kaleidoscope',          8, 'li-cover-22.jpg', 255, 654321, '日本制作人 DJ OKAWARI 的标志性钢琴电子曲，花瓣落键的开场riff广为流传，纯音乐经典之作。',
+    ['Flower Dance',   'DJ OKAWARI',        'Kaleidoscope',          8, 'piao-cover-22.jpg', 255, 654321, '日本制作人 DJ OKAWARI 的标志性钢琴电子曲，花瓣落键的开场riff广为流传，纯音乐经典之作。',
      '花瓣落在琴键的清晨\n旋律开出一朵朵花\n指尖绕过 春天的门\n风也停下听它说话\n旋转吧 跳一支舞吧\n影子跟着节拍开花\n花之舞 在云端落下\n梦醒了 还有余温呀'],
-    ['River Flows in You', '李闰珉',        'First Love',            8, 'li-cover-23.jpg', 163, 543210, '韩国钢琴家 Yiruma 的代表作，温柔的旋律风靡全球。',
+    ['River Flows in You', '李闰珉',        'First Love',            8, 'piao-cover-23.jpg', 163, 543210, '韩国钢琴家 Yiruma 的代表作，温柔的旋律风靡全球。',
      '河水缓缓地流 像时间的温柔\n经过谁的窗口 带走谁的等候\n指尖落下琴键 心事有了出口\n月光洒在河面 碎成点点星光\n不需要言语 旋律已经足够\n爱是流经你 也流经我'],
-    ['克罗地亚狂想曲', 'Maksim',            'The Piano Player',      8, 'li-cover-24.jpg', 216, 432109, '钢琴家马克西姆的标志性作品，战火废墟上奏响的激昂乐章。',
+    ['克罗地亚狂想曲', 'Maksim',            'The Piano Player',      8, 'piao-cover-24.jpg', 216, 432109, '钢琴家马克西姆的标志性作品，战火废墟上奏响的激昂乐章。',
      '战火熄灭后的广场\n琴声在废墟上回响\n指尖跳跃 是不肯认输的光\n断壁残垣 挡不住乐章\n黑白琴键 旋成战场\n生命以狂想 证明它顽强\n只要还有琴声 就还有希望']
   ];
-  const liSongInsert = liDb.prepare(
-    'INSERT INTO li_song (title, artist, album, playlist_id, cover, duration, plays, intro, lyrics, vip, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+  const piaoSongInsert = piaoDb.prepare(
+    'INSERT INTO piao_song (title, artist, album, playlist_id, cover, duration, plays, intro, lyrics, vip, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
   );
   // VIP 歌曲：热门歌曲仅限会员完整畅听（非会员试听 15 秒）
-  const liVipIds = [1, 4, 7, 10, 16, 22];
-  liSongs.forEach(function (liRow, liI) {
-    liSongInsert.run(liRow[0], liRow[1], liRow[2], liRow[3], '../images/' + liRow[4], liRow[5], liRow[6], liRow[7], liRow[8], liVipIds.indexOf(liI + 1) !== -1 ? 1 : 0, liNow);
+  const piaoVipIds = [1, 4, 7, 10, 16, 22];
+  piaoSongs.forEach(function (piaoRow, piaoI) {
+    piaoSongInsert.run(piaoRow[0], piaoRow[1], piaoRow[2], piaoRow[3], '../images/' + piaoRow[4], piaoRow[5], piaoRow[6], piaoRow[7], piaoRow[8], piaoVipIds.indexOf(piaoI + 1) !== -1 ? 1 : 0, piaoNow);
   });
 
   // ---------- 演示用户与歌曲评论 ----------
-  const liDemoUsers = ['乐享小达人', '耳机不离身', '深夜电台', '音浪玩家'];
-  const liDemoInsert = liDb.prepare(
-    'INSERT INTO li_user (username, password, nickname, phone, avatar, role, is_vip, vip_expire, points, sign_date, created_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)'
+  const piaoDemoUsers = ['乐享小达人', '耳机不离身', '深夜电台', '音浪玩家'];
+  const piaoDemoInsert = piaoDb.prepare(
+    'INSERT INTO piao_user (username, password, nickname, phone, avatar, role, is_vip, vip_expire, points, sign_date, created_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)'
   );
-  const liDemoIds = [];
-  liDemoUsers.forEach(function (liNick, liI) {
-    const liInfo = liDemoInsert.run('li_fan' + (liI + 1), liHashPassword('li123456'), liNick, '', '../images/li-avatar.svg', 'user', '', 10 + liI * 5, '', liNow);
-    liDemoIds.push(Number(liInfo.lastInsertRowid));
+  const piaoDemoIds = [];
+  piaoDemoUsers.forEach(function (piaoNick, piaoI) {
+    const piaoInfo = piaoDemoInsert.run('piao_fan' + (piaoI + 1), piaoHashPassword('piao123456'), piaoNick, '', '../images/piao-avatar.svg', 'user', '', 10 + piaoI * 5, '', piaoNow);
+    piaoDemoIds.push(Number(piaoInfo.lastInsertRowid));
   });
 
   // [歌曲id, 演示用户序号, 评论内容, 点赞数]——覆盖全部 24 首歌，每首 2 条
-  const liCommentData = [
+  const piaoCommentData = [
     [1, 0, '乌梅子酱的副歌真的太甜了，单曲循环一整天！', 128], [1, 1, '李荣浩的歌总能把日常唱出味道，收藏了。', 56],
     [2, 2, '向云端一响，仿佛整个人都轻盈了，通勤必听。', 89], [2, 3, '夏日限定治愈神曲，强烈推荐给emo的朋友。', 34],
     [3, 0, '赵雷讲故事的功力太强了，听懂已是曲中人。', 210], [3, 2, '深夜听《我记得》破防了，思绪万千。', 77],
@@ -133,17 +133,17 @@ function liSeed(liDb, liHashPassword) {
     [23, 0, 'River Flows in You，温柔到心坎里。', 165], [23, 1, 'Yiruma的琴声能治愈一切疲惫。', 92],
     [24, 3, '克罗地亚狂想曲，废墟上的激昂乐章！', 143], [24, 2, 'Maksim的指速太恐怖了，燃到炸。', 98]
   ];
-  const liCommentInsert = liDb.prepare(
-    'INSERT INTO li_comment (song_id, user_id, content, likes, created_at) VALUES (?, ?, ?, ?, ?)'
+  const piaoCommentInsert = piaoDb.prepare(
+    'INSERT INTO piao_comment (song_id, user_id, content, likes, created_at) VALUES (?, ?, ?, ?, ?)'
   );
-  liCommentData.forEach(function (liRow, liI) {
+  piaoCommentData.forEach(function (piaoRow, piaoI) {
     // 时间错开：越靠前越早，让评论看起来自然
-    const liDaysAgo = Math.floor(liI / 2) + 1;
-    const liDate = new Date(Date.now() - liDaysAgo * 86400000).toISOString().slice(0, 19).replace('T', ' ');
-    liCommentInsert.run(liRow[0], liDemoIds[liRow[1]], liRow[2], liRow[3], liDate);
+    const piaoDaysAgo = Math.floor(piaoI / 2) + 1;
+    const piaoDate = new Date(Date.now() - piaoDaysAgo * 86400000).toISOString().slice(0, 19).replace('T', ' ');
+    piaoCommentInsert.run(piaoRow[0], piaoDemoIds[piaoRow[1]], piaoRow[2], piaoRow[3], piaoDate);
   });
 
-  console.log('[li-seed] 种子数据写入完成：5 用户 + 8 歌单 + 24 歌曲（真实歌曲信息与真实封面）+ 48 条评论');
+  console.log('[piao-seed] 种子数据写入完成：5 用户 + 8 歌单 + 24 歌曲（真实歌曲信息与真实封面）+ 48 条评论');
 }
 
-module.exports = { liSeed };
+module.exports = { piaoSeed };

@@ -1,6 +1,6 @@
 ﻿# 接口文档 —— 咪咕音乐三级项目
 
-> 作者：li　学号：20250000　更新时间：2026-12-10
+> 作者：朴哲震　学号：24001010606　更新时间：2026-12-10
 > 基础地址：`http://localhost:3000`（Node.js + Express + SQLite，路径 A）
 > 除「公开接口」外，其余接口需在请求头携带：`Authorization: Bearer <token>`
 > 管理接口还要求账号角色为 admin，否则返回 403。
@@ -67,7 +67,7 @@
     "total": 24, "page": 1, "size": 2,
     "list": [{
       "id": 4, "title": "热浪节拍", "artist": "FLOW乐队", "album": "热浪",
-      "playlist_id": 2, "cover": "../images/li-cover-04.svg", "duration": 198,
+      "playlist_id": 2, "cover": "../images/piao-cover-04.svg", "duration": 198,
       "plays": 892413, "intro": "连续十周霸榜的热歌…",
       "created_at": "2026-12-10 05:34:50", "playlist_name": "热歌金榜", "category": "热歌"
     }]
@@ -110,7 +110,7 @@
 {
   "total": 8, "page": 1,
   "categories": ["新歌", "热歌", "怀旧", "电音", "民谣", "影视OST", "说唱", "纯音乐"],
-  "list": [{ "id": 2, "name": "热歌金榜", "category": "热歌", "song_count": 3, "cover": "../images/li-pl-02.svg" }]
+  "list": [{ "id": 2, "name": "热歌金榜", "category": "热歌", "song_count": 3, "cover": "../images/piao-pl-02.svg" }]
 }
 ```
 
@@ -145,11 +145,11 @@
 - **请求体**：
 
 ```json
-{ "username": "li_test1", "password": "123456", "nickname": "测试", "phone": "13800000002" }
+{ "username": "piao_test1", "password": "123456", "nickname": "测试", "phone": "13800000002" }
 ```
 
 - **校验**：用户名 `/^[a-zA-Z][a-zA-Z0-9_]{3,15}$/`；密码 6-20 位；手机号可选但须合法；用户名唯一
-- **响应示例**：`{ "code": 0, "message": "注册成功", "data": { "username": "li_test1" } }`
+- **响应示例**：`{ "code": 0, "message": "注册成功", "data": { "username": "piao_test1" } }`
 - **错误示例**：`{ "code": 400, "message": "用户名已存在，请更换", "data": null }`
 
 ## 8. 登录
@@ -158,7 +158,7 @@
 - **请求体**：
 
 ```json
-{ "username": "li_admin", "password": "li123456", "captchaId": "a1b2…", "captcha": "4W96" }
+{ "username": "piao_admin", "password": "piao123456", "captchaId": "a1b2…", "captcha": "4W96" }
 ```
 
 - **说明**：服务端将密码 sha256 加盐后比对（高阶功能 1），并校验图形验证码；成功返回 token
@@ -170,7 +170,7 @@
   "code": 0, "message": "登录成功",
   "data": {
     "token": "04f866a8…（48 位十六进制）",
-    "user": { "id": 1, "username": "li_admin", "nickname": "咪咕管理员", "role": "admin" }
+    "user": { "id": 1, "username": "piao_admin", "nickname": "咪咕管理员", "role": "admin" }
   }
 }
 ```
@@ -184,7 +184,7 @@
 ## 10. 当前用户信息
 
 - **方法**：GET　**路径**：`/api/user/info`　**鉴权**：登录
-- **响应示例（data）**：`{ "id": 1, "username": "li_admin", "nickname": "咪咕管理员", "role": "admin", "phone": "13800000000", "is_vip": 1, "vip_expire": "2027-12-31" }`
+- **响应示例（data）**：`{ "id": 1, "username": "piao_admin", "nickname": "咪咕管理员", "role": "admin", "phone": "13800000000", "is_vip": 1, "vip_expire": "2027-12-31" }`
 - **错误示例（未带 token）**：`{ "code": 401, "message": "未登录或登录已过期", "data": null }` —— 前端统一拦截并跳转登录页
 
 ## 11. 开通/续费会员
@@ -202,7 +202,7 @@
 
 ```json
 { "title": "测试新歌", "artist": "测试歌手", "album": "测试专辑", "playlist_id": 1,
-  "cover": "../images/li-cover-01.svg", "duration": 200, "plays": 0, "intro": "测试简介" }
+  "cover": "../images/piao-cover-01.svg", "duration": 200, "plays": 0, "intro": "测试简介" }
 ```
 
 - **响应示例**：`{ "code": 0, "message": "新增成功", "data": null }`
@@ -217,7 +217,7 @@
 ## 14. 管理端歌单-新增
 
 - **方法**：POST　**路径**：`/api/admin/playlist/add`　**鉴权**：管理员
-- **请求体**：`{ "name": "新歌单", "category": "新歌", "cover": "../images/li-pl-01.svg", "description": "描述" }`
+- **请求体**：`{ "name": "新歌单", "category": "新歌", "cover": "../images/piao-pl-01.svg", "description": "描述" }`
 
 ## 15. 管理端歌单/用户-修改、删除
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   文件名：admin/users.html（后台用户管理）
-  作者：li  学号：20250000
+  作者：朴哲震  学号：24001010606
   编写时间：2026-12-10
   功能：用户列表、搜索、分页、新增（密码加密存储）、编辑、删除
 -->
@@ -10,32 +10,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>咪咕后台 - 用户管理</title>
-  <link rel="icon" href="../images/li-logo.svg">
-  <link rel="stylesheet" href="../css/li-admin.css">
+  <link rel="icon" href="../images/piao-logo.svg">
+  <link rel="stylesheet" href="../css/piao-admin.css">
 </head>
 <body>
-  <main class="li-a-main" data-topbar='<button class="li-a-btn" id="liAddBtn">+ 新增用户</button>'>
-    <div class="li-a-toolbar">
-      <input type="text" id="liSearchInput" placeholder="搜索用户名或昵称，回车确认">
-      <button class="li-a-btn li-plain" id="liSearchBtn">搜索</button>
+  <main class="piao-a-main" data-topbar='<button class="piao-a-btn" id="piaoAddBtn">+ 新增用户</button>'>
+    <div class="piao-a-toolbar">
+      <input type="text" id="piaoSearchInput" placeholder="搜索用户名或昵称，回车确认">
+      <button class="piao-a-btn piao-plain" id="piaoSearchBtn">搜索</button>
     </div>
-    <div class="li-a-table-card">
-      <table class="li-a-table">
+    <div class="piao-a-table-card">
+      <table class="piao-a-table">
         <thead><tr>
           <th>ID</th><th>用户名</th><th>昵称</th><th>手机号</th><th>角色</th><th>注册时间</th><th>操作</th>
         </tr></thead>
-        <tbody id="liTbody"></tbody>
+        <tbody id="piaoTbody"></tbody>
       </table>
-      <div class="li-a-pager">
-        <span id="liPagerInfo"></span>
-        <button id="liPagerPrev">上一页</button>
-        <button id="liPagerNext">下一页</button>
+      <div class="piao-a-pager">
+        <span id="piaoPagerInfo"></span>
+        <button id="piaoPagerPrev">上一页</button>
+        <button id="piaoPagerNext">下一页</button>
       </div>
     </div>
   </main>
 
-  <script src="../js/li-common.js"></script>
-  <script src="../js/li-admin.js"></script>
-  <script src="../js/li-users-admin.js"></script>
+  <script src="../js/piao-common.js"></script>
+  <script src="../js/piao-admin.js"></script>
+  <script src="../js/piao-users-admin.js"></script>
 </body>
 </html>

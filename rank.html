@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   文件名：rank.html（排行榜页，一级页面）
-  作者：li  学号：20250000
+  作者：朴哲震  学号：24001010606
   编写时间：2026-12-13
   功能：三大榜单 tab 切换（热歌榜/新歌榜/VIP 榜）、前三名奖牌样式、
         歌曲行点击跳详情
@@ -11,36 +11,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>咪咕音乐 - 排行榜</title>
-  <link rel="icon" href="images/li-logo.svg">
-  <link rel="stylesheet" href="css/li.css">
+  <link rel="icon" href="images/piao-logo.svg">
+  <link rel="stylesheet" href="css/piao.css">
 </head>
 <body>
   <!-- 页头 -->
-  <header class="li-header">
-    <a class="li-header-back" href="javascript:history.back()">
-      <svg aria-hidden="true"><use href="#li-i-back"></use></svg>
+  <header class="piao-header">
+    <a class="piao-header-back" href="javascript:history.back()">
+      <svg aria-hidden="true"><use href="#piao-i-back"></use></svg>
     </a>
-    <span class="li-title">排行榜</span>
+    <span class="piao-title">排行榜</span>
   </header>
 
-  <main class="li-main">
+  <main class="piao-main">
     <!-- 榜单 tab -->
-    <div class="li-tabs li-rank-tabs" id="liRankTabs">
-      <button class="li-on" data-tab="hot">热歌榜</button>
+    <div class="piao-tabs piao-rank-tabs" id="piaoRankTabs">
+      <button class="piao-on" data-tab="hot">热歌榜</button>
       <button data-tab="new">新歌榜</button>
       <button data-tab="vip">VIP 榜</button>
     </div>
 
     <!-- 榜单更新时间 -->
-    <p class="li-rank-updated" id="liRankUpdated">每天更新 · 数据实时统计</p>
+    <p class="piao-rank-updated" id="piaoRankUpdated">每天更新 · 数据实时统计</p>
 
     <!-- 榜单列表 -->
-    <ol id="liRankList"></ol>
+    <ol id="piaoRankList"></ol>
 
-    <p class="li-footer-note">咪咕音乐 · 三级项目演示站<br>悦动心声，乐随指动</p>
+    <p class="piao-footer-note">咪咕音乐 · 三级项目演示站<br>悦动心声，乐随指动</p>
   </main>
 
-  <script src="js/li-common.js"></script>
-  <script src="js/li-rank.js"></script>
+  <script src="js/piao-common.js"></script>
+  <script src="js/piao-rank.js"></script>
 </body>
 </html>

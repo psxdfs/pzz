@@ -1,0 +1,290 @@
+/**
+ * 文件名：piao-admin.css
+ * 作者：朴哲震  学号：24001010606
+ * 编写时间：2026-12-10
+ * 功能：后台管理页面样式（仪表盘 + 三个实体管理页共用）
+ */
+
+:root {
+  --piao-a-accent: #e84c88;
+  --piao-a-bg: #f2f3f7;
+  --piao-a-side: #2b2f3a;
+  --piao-a-card: #ffffff;
+  --piao-a-text: #333;
+  --piao-a-text-2: #667;
+  --piao-a-line: #e8e9ee;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body.piao-admin-body {
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  background: var(--piao-a-bg);
+  color: var(--piao-a-text);
+  min-height: 100vh;
+  display: flex;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; border: none; cursor: pointer; background: none; }
+
+/* ================= 侧边导航 ================= */
+
+.piao-a-side {
+  width: 200px;
+  background: var(--piao-a-side);
+  color: #cfd2dc;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+}
+.piao-a-side .piao-a-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 1.1rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.piao-a-brand img { width: 1.7rem; height: 1.7rem; }
+.piao-a-nav { padding: 0.8rem 0.6rem; flex: 1; }
+.piao-a-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.8rem;
+  font-size: 0.9rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.25rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.piao-a-nav a svg { width: 1.1rem; height: 1.1rem; }
+.piao-a-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.piao-a-nav a.piao-on { color: #fff; background: var(--piao-a-accent); }
+.piao-a-user {
+  padding: 0.9rem 1rem;
+  font-size: 0.78rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #9aa0b0;
+}
+.piao-a-logout {
+  color: #ff8aa5;
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+  display: inline-block;
+}
+
+/* ================= 主区域 ================= */
+
+.piao-a-main { flex: 1; padding: 1.2rem 1.4rem; min-width: 0; }
+.piao-a-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+.piao-a-topbar h1 { font-size: 1.15rem; }
+
+.piao-a-btn {
+  background: var(--piao-a-accent);
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 0.4rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.piao-a-btn:hover { box-shadow: 0 3px 10px rgba(232, 76, 136, 0.35); }
+.piao-a-btn:active { transform: scale(0.96); }
+.piao-a-btn.piao-plain { background: #fff; color: var(--piao-a-text); border: 1px solid var(--piao-a-line); }
+
+/* ================= 仪表盘 ================= */
+
+.piao-a-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.2rem; }
+.piao-a-card {
+  background: var(--piao-a-card);
+  border-radius: 0.7rem;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 2px 8px rgba(30, 34, 60, 0.05);
+}
+.piao-a-card .piao-a-num { font-size: 1.6rem; font-weight: 700; color: var(--piao-a-accent); }
+.piao-a-card p { font-size: 0.78rem; color: var(--piao-a-text-2); margin-top: 0.25rem; }
+
+.piao-a-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.piao-a-chart-box {
+  background: var(--piao-a-card);
+  border-radius: 0.7rem;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(30, 34, 60, 0.05);
+}
+.piao-a-chart-box h3 { font-size: 0.92rem; margin-bottom: 0.5rem; }
+.piao-a-chart { width: 100%; height: 260px; }
+.piao-a-chart-box.piao-full { grid-column: 1 / -1; }
+
+/* ================= 搜索栏 ================= */
+
+.piao-a-toolbar { display: flex; gap: 0.6rem; margin-bottom: 0.9rem; }
+.piao-a-toolbar input {
+  flex: 1;
+  max-width: 280px;
+  border: 1px solid var(--piao-a-line);
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.85rem;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.3s ease;
+}
+.piao-a-toolbar input:focus { border-color: var(--piao-a-accent); }
+
+/* ================= 数据表格 ================= */
+
+.piao-a-table-card {
+  background: var(--piao-a-card);
+  border-radius: 0.7rem;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(30, 34, 60, 0.05);
+}
+.piao-a-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.piao-a-table th {
+  text-align: left;
+  color: var(--piao-a-text-2);
+  font-weight: 600;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--piao-a-line);
+  white-space: nowrap;
+}
+.piao-a-table td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid #f1f2f6;
+  vertical-align: middle;
+}
+.piao-a-table tr:hover td { background: #faf7f9; }
+.piao-a-table img.piao-a-cover { width: 2.6rem; height: 2.6rem; border-radius: 0.35rem; object-fit: cover; }
+.piao-a-table .piao-a-ellipsis { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.piao-a-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 1rem;
+  background: rgba(232, 76, 136, 0.1);
+  color: var(--piao-a-accent);
+}
+.piao-a-tag.piao-gray { background: #eef0f4; color: #889; }
+
+.piao-a-act { color: var(--piao-a-accent); font-size: 0.8rem; margin-right: 0.7rem; }
+.piao-a-act.piao-danger { color: #e02020; }
+
+/* ================= 分页 ================= */
+
+.piao-a-pager { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-top: 0.9rem; font-size: 0.82rem; color: var(--piao-a-text-2); }
+.piao-a-pager button {
+  border: 1px solid var(--piao-a-line);
+  background: #fff;
+  border-radius: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  transition: all 0.3s ease;
+}
+.piao-a-pager button:disabled { opacity: 0.45; cursor: not-allowed; }
+.piao-a-pager button:not(:disabled):hover { border-color: var(--piao-a-accent); color: var(--piao-a-accent); }
+
+/* ================= 弹窗（新增/编辑） ================= */
+
+.piao-a-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 22, 35, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.piao-a-mask.piao-show { display: flex; }
+.piao-a-modal {
+  background: #fff;
+  border-radius: 0.8rem;
+  width: 420px;
+  max-width: 92vw;
+  max-height: 86vh;
+  overflow: auto;
+  padding: 1.2rem 1.3rem;
+}
+.piao-a-modal h3 { font-size: 1rem; margin-bottom: 1rem; }
+.piao-a-modal .piao-a-form-item { margin-bottom: 0.85rem; }
+.piao-a-modal label { display: block; font-size: 0.8rem; color: var(--piao-a-text-2); margin-bottom: 0.3rem; }
+.piao-a-modal input, .piao-a-modal select, .piao-a-modal textarea {
+  width: 100%;
+  border: 1px solid var(--piao-a-line);
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+  outline: none;
+  background: #fff;
+}
+.piao-a-modal input:focus, .piao-a-modal select:focus, .piao-a-modal textarea:focus { border-color: var(--piao-a-accent); }
+.piao-a-modal textarea { resize: vertical; min-height: 3.4rem; }
+.piao-a-modal-foot { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.1rem; }
+
+/* 移动端简单适配后台 */
+@media (max-width: 720px) {
+  body.piao-admin-body { flex-direction: column; }
+  .piao-a-side { width: 100%; flex-direction: row; align-items: center; }
+  .piao-a-side .piao-a-brand { border: none; padding: 0.7rem 0.8rem; }
+  .piao-a-nav { display: flex; padding: 0.4rem; overflow-x: auto; }
+  .piao-a-user { display: none; }
+  .piao-a-cards { grid-template-columns: repeat(2, 1fr); }
+  .piao-a-charts { grid-template-columns: 1fr; }
+}
+
+/* ================= 管理员独立登录页 ================= */
+
+.piao-a-login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(150deg, #1c2333, #2a3550 55%, #1c2333);
+  padding: 1rem;
+}
+.piao-a-login-card {
+  width: 100%;
+  max-width: 22rem;
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.8rem 1.5rem 1.4rem;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+.piao-a-login-brand { text-align: center; margin-bottom: 1.3rem; }
+.piao-a-login-brand img { width: 2.6rem; margin: 0 auto 0.5rem; }
+.piao-a-login-brand h1 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+.piao-a-login-brand p { font-size: 0.76rem; color: #8891a5; }
+.piao-a-captcha-row { display: flex; gap: 0.6rem; align-items: flex-end; }
+.piao-a-captcha-row > div:first-child { flex: 1; }
+.piao-a-captcha-row #piaoCaptchaBox { flex: none; cursor: pointer; padding-bottom: 2px; }
+.piao-a-captcha-row #piaoCaptchaBox svg { height: 38px; border-radius: 6px; }
+.piao-a-login-err { min-height: 1.1rem; font-size: 0.78rem; color: #e0354d; margin-bottom: 0.4rem; }
+.piao-a-login-btn { width: 100%; padding: 0.7rem; font-size: 0.95rem; }
+.piao-a-login-back {
+  display: block;
+  text-align: center;
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  color: #8891a5;
+}
+.piao-a-login-back:hover { color: #e0354d; }
+
+/* ================= 弹窗图片选择控件 ================= */
+
+.piao-a-image-field { display: flex; align-items: center; gap: 0.7rem; }
+.piao-a-img-preview {
+  width: 3rem; height: 3rem;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #e3e7f0;
+  flex: none;
+}
+.piao-a-img-empty { font-size: 0.78rem; color: #99a2b8; }
+.piao-a-image-field input[type=file] { font-size: 0.78rem; color: #556; max-width: 12rem; }

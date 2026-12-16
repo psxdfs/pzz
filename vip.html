@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   文件名：vip.html（会员中心页，一级页面）
-  作者：li  学号：20250000
+  作者：朴哲震  学号：24001010606
   编写时间：2026-12-13
   功能：会员状态卡（剩余天数）、套餐选择、会员特权说明、
         模拟收银台（扫码倒计时支付 → 调用开通接口）
@@ -11,61 +11,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>咪咕音乐 - 会员中心</title>
-  <link rel="icon" href="images/li-logo.svg">
-  <link rel="stylesheet" href="css/li.css">
+  <link rel="icon" href="images/piao-logo.svg">
+  <link rel="stylesheet" href="css/piao.css">
 </head>
 <body>
   <!-- 页头 -->
-  <header class="li-header">
-    <a class="li-header-back" href="javascript:history.back()">
-      <svg aria-hidden="true"><use href="#li-i-back"></use></svg>
+  <header class="piao-header">
+    <a class="piao-header-back" href="javascript:history.back()">
+      <svg aria-hidden="true"><use href="#piao-i-back"></use></svg>
     </a>
-    <span class="li-title">会员中心</span>
+    <span class="piao-title">会员中心</span>
   </header>
 
-  <main class="li-main">
+  <main class="piao-main">
     <!-- 会员状态卡 -->
-    <section class="li-vip-hero" id="liVipHero">
-      <div class="li-vip-crown">👑</div>
-      <h2 id="liVipTitle">咪咕会员</h2>
-      <p id="liVipStatus">登录后查看会员状态</p>
+    <section class="piao-vip-hero" id="piaoVipHero">
+      <div class="piao-vip-crown">👑</div>
+      <h2 id="piaoVipTitle">咪咕会员</h2>
+      <p id="piaoVipStatus">登录后查看会员状态</p>
     </section>
 
     <!-- 会员特权 -->
     <section>
-      <div class="li-section-head"><h2>会员特权</h2></div>
-      <ul class="li-vip-priv">
-        <li><span class="li-priv-icon">🎵</span><div><h3>VIP 曲库完整畅听</h3><p>热门 VIP 歌曲不再受 15 秒试听限制</p></div></li>
-        <li><span class="li-priv-icon">🚫</span><div><h3>免广告打扰</h3><p>畅听模式无插播推荐</p></div></li>
-        <li><span class="li-priv-icon">👑</span><div><h3>尊贵会员标识</h3><p>昵称旁展示金色 VIP 徽标</p></div></li>
-        <li><span class="li-priv-icon">🎧</span><div><h3>高品质音质</h3><p>合成音源解锁高保真音色</p></div></li>
+      <div class="piao-section-head"><h2>会员特权</h2></div>
+      <ul class="piao-vip-priv">
+        <piao><span class="piao-priv-icon">🎵</span><div><h3>VIP 曲库完整畅听</h3><p>热门 VIP 歌曲不再受 15 秒试听限制</p></div></piao>
+        <piao><span class="piao-priv-icon">🚫</span><div><h3>免广告打扰</h3><p>畅听模式无插播推荐</p></div></piao>
+        <piao><span class="piao-priv-icon">👑</span><div><h3>尊贵会员标识</h3><p>昵称旁展示金色 VIP 徽标</p></div></piao>
+        <piao><span class="piao-priv-icon">🎧</span><div><h3>高品质音质</h3><p>合成音源解锁高保真音色</p></div></piao>
       </ul>
     </section>
 
     <!-- 套餐选择 -->
     <section>
-      <div class="li-section-head"><h2>选择套餐</h2></div>
-      <div class="li-vip-plans" id="liVipPlans">
-        <div class="li-plan" data-plan="month" data-name="单月会员" data-price="18">
-          <h3>单月会员</h3><p class="li-plan-price">¥<b>18</b></p><span>30 天</span>
+      <div class="piao-section-head"><h2>选择套餐</h2></div>
+      <div class="piao-vip-plans" id="piaoVipPlans">
+        <div class="piao-plan" data-plan="month" data-name="单月会员" data-price="18">
+          <h3>单月会员</h3><p class="piao-plan-price">¥<b>18</b></p><span>30 天</span>
         </div>
-        <div class="li-plan li-on" data-plan="quarter" data-name="季度会员" data-price="45">
-          <h3>季度会员</h3><p class="li-plan-price">¥<b>45</b></p><span>90 天 · 立省 ¥9</span>
+        <div class="piao-plan piao-on" data-plan="quarter" data-name="季度会员" data-price="45">
+          <h3>季度会员</h3><p class="piao-plan-price">¥<b>45</b></p><span>90 天 · 立省 ¥9</span>
         </div>
-        <div class="li-plan" data-plan="year" data-name="年卡会员" data-price="128">
-          <h3>年卡会员</h3><p class="li-plan-price">¥<b>128</b></p><span>365 天 · 立省 ¥88</span>
+        <div class="piao-plan" data-plan="year" data-name="年卡会员" data-price="128">
+          <h3>年卡会员</h3><p class="piao-plan-price">¥<b>128</b></p><span>365 天 · 立省 ¥88</span>
         </div>
       </div>
-      <button class="li-vip-buy" id="liVipBuy">立即开通 ¥45</button>
+      <button class="piao-vip-buy" id="piaoVipBuy">立即开通 ¥45</button>
     </section>
   </main>
 
   <!-- 模拟收银台弹窗 -->
-  <div class="li-cashier-mask" id="liCashierMask" style="display:none">
-    <div class="li-cashier">
+  <div class="piao-cashier-mask" id="piaoCashierMask" style="display:none">
+    <div class="piao-cashier">
       <h3>咪咕收银台</h3>
-      <p class="li-cashier-amount" id="liCashierAmount">¥45</p>
-      <div class="li-qrcode">
+      <p class="piao-cashier-amount" id="piaoCashierAmount">¥45</p>
+      <div class="piao-qrcode">
         <svg viewBox="0 0 100 100" width="150" height="150">
           <rect width="100" height="100" fill="#fff"/>
           <g fill="#1a1a1a">
@@ -87,12 +87,12 @@
           </g>
         </svg>
       </div>
-      <p class="li-cashier-tip">演示收银台 · <span id="liCashierCountdown">10</span> 秒后自动支付成功</p>
-      <button class="li-cashier-close" id="liCashierClose">取消支付</button>
+      <p class="piao-cashier-tip">演示收银台 · <span id="piaoCashierCountdown">10</span> 秒后自动支付成功</p>
+      <button class="piao-cashier-close" id="piaoCashierClose">取消支付</button>
     </div>
   </div>
 
-  <script src="js/li-common.js"></script>
-  <script src="js/li-vip.js"></script>
+  <script src="js/piao-common.js"></script>
+  <script src="js/piao-vip.js"></script>
 </body>
 </html>

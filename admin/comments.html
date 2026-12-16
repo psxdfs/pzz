@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   文件名：admin/comments.html（后台评论管理）
-  作者：li  学号：20250000
+  作者：朴哲震  学号：24001010606
   编写时间：2026-12-13
   功能：评论列表、搜索、分页、编辑、删除
 -->
@@ -10,32 +10,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>咪咕后台 - 评论管理</title>
-  <link rel="icon" href="../images/li-logo.svg">
-  <link rel="stylesheet" href="../css/li-admin.css">
+  <link rel="icon" href="../images/piao-logo.svg">
+  <link rel="stylesheet" href="../css/piao-admin.css">
 </head>
 <body>
-  <main class="li-a-main">
-    <div class="li-a-toolbar">
-      <input type="text" id="liSearchInput" placeholder="搜索评论内容，回车确认">
-      <button class="li-a-btn li-plain" id="liSearchBtn">搜索</button>
+  <main class="piao-a-main">
+    <div class="piao-a-toolbar">
+      <input type="text" id="piaoSearchInput" placeholder="搜索评论内容，回车确认">
+      <button class="piao-a-btn piao-plain" id="piaoSearchBtn">搜索</button>
     </div>
-    <div class="li-a-table-card">
-      <table class="li-a-table">
+    <div class="piao-a-table-card">
+      <table class="piao-a-table">
         <thead><tr>
           <th>ID</th><th>歌曲ID</th><th>用户ID</th><th>评论内容</th><th>点赞数</th><th>评论时间</th><th>操作</th>
         </tr></thead>
-        <tbody id="liTbody"></tbody>
+        <tbody id="piaoTbody"></tbody>
       </table>
-      <div class="li-a-pager">
-        <span id="liPagerInfo"></span>
-        <button id="liPagerPrev">上一页</button>
-        <button id="liPagerNext">下一页</button>
+      <div class="piao-a-pager">
+        <span id="piaoPagerInfo"></span>
+        <button id="piaoPagerPrev">上一页</button>
+        <button id="piaoPagerNext">下一页</button>
       </div>
     </div>
   </main>
 
-  <script src="../js/li-common.js"></script>
-  <script src="../js/li-admin.js"></script>
-  <script src="../js/li-comments-admin.js"></script>
+  <script src="../js/piao-common.js"></script>
+  <script src="../js/piao-admin.js"></script>
+  <script src="../js/piao-comments-admin.js"></script>
 </body>
 </html>
