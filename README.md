@@ -34,8 +34,8 @@ npm install
 node server.js
 
 # 3. 浏览器访问（建议 Chrome F12 切换手机视口 375×812）
-# 前台：http://localhost:3000/index.html
-# 后台：http://localhost:3000/admin/index.html
+# 前台：http://localhost:8606/index.html
+# 后台：http://localhost:8606/admin/index.html
 # 后台管理员账号：piao_admin / piao123456
 ```
 

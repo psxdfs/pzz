@@ -1,7 +1,7 @@
 ﻿# 接口文档 —— 咪咕音乐三级项目
 
 > 作者：朴哲震　学号：24001010606　更新时间：2026-12-10
-> 基础地址：`http://localhost:3000`（Node.js + Express + SQLite，路径 A）
+> 基础地址：`http://localhost:8606`（Node.js + Express + SQLite，路径 A）
 > 除「公开接口」外，其余接口需在请求头携带：`Authorization: Bearer <token>`
 > 管理接口还要求账号角色为 admin，否则返回 403。
 > 全部接口已使用 Apifox 逐个测试，响应格式统一。

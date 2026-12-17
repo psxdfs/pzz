@@ -22,7 +22,7 @@ const crypto = require('crypto');
 const { piaoGetDb, piaoHashPassword } = require('./piao-db');
 
 const piaoApp = express();
-const LI_PORT = process.env.LI_PORT || 3000;
+const PIAO_PORT = process.env.PIAO_PORT || 8606;
 
 piaoApp.use(express.json());
 
@@ -566,8 +566,8 @@ piaoApp.post('/api/ai/chat', async function (piaoReq, piaoRes) {
 
 piaoApp.use('/api', function (piaoReq, piaoRes) { piaoFail(piaoRes, 404, '接口不存在'); });
 
-piaoApp.listen(LI_PORT, function () {
+piaoApp.listen(PIAO_PORT, function () {
   piaoGetDb(); // 启动即建库 + 种子
-  console.log('[piao-migu] 服务已启动：http://localhost:' + LI_PORT);
-  console.log('[piao-migu] 后台入口：http://localhost:' + LI_PORT + '/admin/index.html（piao_admin / piao123456）');
+  console.log('[piao-migu] 服务已启动：http://localhost:' + PIAO_PORT);
+  console.log('[piao-migu] 后台入口：http://localhost:' + PIAO_PORT + '/admin/index.html（piao_admin / piao123456）');
 });
