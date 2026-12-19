@@ -104,20 +104,19 @@ function piaoToast(piaoMsg) {
 /* ================= 底部导航（页脚） ================= */
 
 function piaoRenderTabbar(piaoActive) {
-  // 还原咪咕音乐底部导航：音乐 / 我的（居中）/ 现场
+  // 还原咪咕音乐底部导航：首页 / 乐库 / 歌单 / AI助手 / 我的（五个 tab）
   const piaoItems = [
-    ['index.html', 'music', '音乐', ''],
-    ['profile.html', 'user', '我的', 'piao-center'],
-    ['ai.html', 'fire', '现场', '']
+    ['index.html', 'home', '首页'],
+    ['rank.html', 'music', '乐库'],
+    ['list.html', 'list', '歌单'],
+    ['ai.html', 'ai', 'AI助手'],
+    ['profile.html', 'user', '我的']
   ];
   const piaoNav = document.createElement('nav');
   piaoNav.className = 'piao-tabbar';
   piaoNav.innerHTML = piaoItems.map(function (piaoIt) {
-    const piaoIconHtml = piaoIt[3] === 'piao-center'
-      ? '<span class="piao-q-badge">' + piaoIcon(piaoIt[1]) + '</span>'
-      : piaoIcon(piaoIt[1]);
-    return '<a href="' + piaoIt[0] + '" class="' + (piaoIt[0] === piaoActive ? 'piao-active ' : '') + piaoIt[3] + '">' +
-      piaoIconHtml + '<span>' + piaoIt[2] + '</span></a>';
+    return '<a href="' + piaoIt[0] + '" class="' + (piaoIt[0] === piaoActive ? 'piao-active' : '') + '">' +
+      piaoIcon(piaoIt[1]) + '<span>' + piaoIt[2] + '</span></a>';
   }).join('');
   document.body.appendChild(piaoNav);
 }

@@ -1,9 +1,10 @@
 /**
  * 文件名：piao-index.js
  * 作者：朴哲震  学号：24001010606
- * 编写时间：2026-12-10
- * 功能：首页脚本（还原咪咕音乐音乐页）——轮播图（自动播放+指示点+触摸滑动）、
- *       推荐歌单网格、排行榜、你可能喜欢、canvas 粒子背景动画
+ * 编写时间：2026-12-10  更新：2026-12-19
+ * 功能：首页脚本（高保真还原咪咕音乐 App「推荐」页）——宽幅轮播图
+ *       （自动播放+指示点+触摸滑动）、猜你喜欢双列歌曲网格（红心收藏）、
+ *       排行榜列表、canvas 粒子背景动画
  */
 
 piaoPageInit('index.html');
@@ -45,7 +46,7 @@ function piaoInitCarousel() {
   piaoStart();
 }
 
-/* ================= 2. 歌曲行渲染（排行榜 / 你可能喜欢共用） ================= */
+/* ================= 2. 歌曲行渲染（排行榜共用） ================= */
 
 function piaoRenderSongRows(piaoBox, piaoList, piaoStart) {
   piaoBox.innerHTML = piaoList.map(function (piaoSong, piaoI) {
@@ -66,19 +67,49 @@ function piaoBindRowNav(piaoBox) {
   });
 }
 
-/* ================= 3. 推荐歌单网格 ================= */
+/* ================= 3. 猜你喜欢：双列歌曲网格 + 红心收藏（localStorage） ================= */
 
-async function piaoLoadPlaylists() {
-  const piaoResp = await piaoFetch('/api/playlist/list?page=1&size=6');
-  const piaoBox = document.getElementById('piaoPlaylistGrid');
-  piaoBox.innerHTML = piaoResp.data.list.map(function (piaoPl) {
-    return '<piao data-id="' + piaoPl.id + '">' +
-      '<a href="detail.html?id=' + piaoPl.id + '">' +
-      '<img src="' + piaoPl.cover + '" alt="' + piaoPl.name + '">' +
-      '<p class="piao-grid-name">' + piaoPl.name + '</p>' +
-      '<span class="piao-grid-count">' + piaoPl.song_count + '首 · ' + piaoPl.category + '</span>' +
-      '</a></piao>';
+function piaoRenderSongGrid(piaoBox, piaoList) {
+  const piaoLiked = piaoStoreGet('likedSongs', []);
+  piaoBox.innerHTML = piaoList.map(function (piaoSong) {
+    const piaoOn = piaoLiked.some(function (piaoS) { return piaoS.id === piaoSong.id; });
+    return '<piao class="piao-song-cell" data-id="' + piaoSong.id + '">' +
+      '<img src="' + piaoSong.cover + '" alt="' + piaoSong.title + '">' +
+      '<div class="piao-cell-meta"><p>' + piaoSong.title + '</p>' +
+      '<span>' + piaoSong.artist + ' · ' + piaoSong.playlist_name +
+      (piaoSong.vip === 1 ? '<i class="piao-vip-tag">VIP</i>' : '') + '</span></div>' +
+      '<button class="piao-cell-heart' + (piaoOn ? ' piao-liked' : '') + '" data-heart="' + piaoSong.id + '" aria-label="喜欢">' +
+      piaoIcon('heart') + '</button>' +
+      '</piao>';
   }).join('');
+}
+
+// 红心切换（与迷你播放条共用 likedSongs 存储，个人中心可见）
+function piaoToggleCellLike(piaoSong, piaoBtn) {
+  const piaoLiked = piaoStoreGet('likedSongs', []);
+  const piaoPos = piaoLiked.findIndex(function (piaoS) { return piaoS.id === piaoSong.id; });
+  if (piaoPos === -1) {
+    piaoLiked.unshift(piaoSong);
+    piaoToast('已喜欢《' + piaoSong.title + '》');
+  } else {
+    piaoLiked.splice(piaoPos, 1);
+    piaoToast('已取消喜欢');
+  }
+  piaoStoreSet('likedSongs', piaoLiked.slice(0, 50));
+  piaoBtn.classList.toggle('piao-liked', piaoPos === -1);
+}
+
+function piaoBindGridEvents(piaoBox, piaoList) {
+  piaoBox.addEventListener('click', function (piaoE) {
+    const piaoHeart = piaoE.target.closest('[data-heart]');
+    if (piaoHeart) {
+      const piaoSong = piaoList.filter(function (piaoS) { return String(piaoS.id) === piaoHeart.dataset.heart; })[0];
+      if (piaoSong) piaoToggleCellLike(piaoSong, piaoHeart);
+      return;
+    }
+    const piaoCell = piaoE.target.closest('.piao-song-cell');
+    if (piaoCell) location.href = 'song.html?id=' + piaoCell.dataset.id;
+  });
 }
 
 /* ================= 4. canvas 粒子背景动画（requestAnimationFrame） ================= */
@@ -129,17 +160,17 @@ function piaoInitCanvas() {
 (async function piaoMain() {
   piaoInitCarousel();
 
-  // 排行榜（播放量 Top 6）与你可能喜欢（第 7-12 名）
-  const piaoResp = await piaoFetch('/api/song/list?page=1&size=12');
-  const piaoRankBox = document.getElementById('piaoRankList');
-  const piaoLikeBox = document.getElementById('piaoLikeList');
+  // 接口获取歌曲列表：猜你喜欢（第 7-14 名）、排行榜（播放量 Top 6）
+  const piaoResp = await piaoFetch('/api/song/list?page=1&size=14');
   const piaoAll = piaoResp.data.list;
 
+  const piaoGridBox = document.getElementById('piaoLikeGrid');
+  piaoRenderSongGrid(piaoGridBox, piaoAll.slice(6, 14));
+  piaoBindGridEvents(piaoGridBox, piaoAll.slice(6, 14));
+
+  const piaoRankBox = document.getElementById('piaoRankList');
   piaoRenderSongRows(piaoRankBox, piaoAll.slice(0, 6), 1);
   piaoBindRowNav(piaoRankBox);
-  piaoRenderSongRows(piaoLikeBox, piaoAll.slice(6, 12), 7);
-  piaoBindRowNav(piaoLikeBox);
 
-  piaoLoadPlaylists();
   piaoInitCanvas();
 })();

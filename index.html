@@ -1,48 +1,72 @@
 <!DOCTYPE html>
 <!--
-  文件名：index.html（首页，一级页面，高精度还原咪咕音乐 App「音乐」页）
+  文件名：index.html（首页，一级页面，高保真还原咪咕音乐 App「推荐」页）
   作者：朴哲震  学号：24001010606
-  编写时间：2026-12-10
-  功能：白底页头+分类 tab（歌单/电台/排行榜/歌手）、快捷圆形入口、轮播图
-        （canvas 粒子背景）、推荐歌单、排行榜、你可能喜欢、迷你播放条
+  编写时间：2026-12-10  更新：2026-12-19
+  功能：浅紫底页头（推荐/乐库/歌单/会员 tab + 搜索）、三张封面卡、新人礼横幅、
+        快捷图标入口、宽幅轮播图（canvas 粒子背景）、猜你喜欢双列歌曲网格（红心收藏）、
+        排行榜、迷你播放条
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>咪咕音乐 - 音乐</title>
+  <title>咪咕音乐 - 首页</title>
   <link rel="icon" href="images/piao-logo.svg">
   <link rel="stylesheet" href="css/piao.css">
 </head>
 <body>
-  <!-- 页头：白底 logo + 搜索（还原咪咕音乐音乐页顶部） -->
+  <!-- 页头：汉堡菜单 + 内容 tab + 搜索（还原咪咕音乐 7.0 推荐页顶部） -->
   <header class="piao-header piao-home">
-    <img class="piao-logo" src="images/piao-logo.svg" alt="咪咕音乐logo">
-    <span class="piao-title">咪咕音乐</span>
-    <a class="piao-search-pill" href="search.html">
+    <span class="piao-home-burger" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </span>
+    <nav class="piao-home-tabs">
+      <a class="piao-on" href="index.html">推荐</a>
+      <a href="rank.html">乐库</a>
+      <a href="list.html">歌单</a>
+      <a href="vip.html">会员</a>
+    </nav>
+    <a class="piao-home-search" href="search.html" aria-label="搜索">
       <svg aria-hidden="true"><use href="#piao-i-search"></use></svg>
-      <span>搜索歌曲、歌手</span>
     </a>
   </header>
 
-  <!-- 分类 tab 行（还原咪咕音乐 7.0 四个 tab 入口） -->
-  <nav class="piao-cat-tabs">
-    <a class="piao-on" href="list.html">歌单</a>
-    <a href="ai.html">电台</a>
-    <a href="rank.html">排行榜</a>
-    <a href="search.html">歌手</a>
-  </nav>
+  <main class="piao-main piao-home-main">
+    <!-- 三张封面卡（猜你喜欢 / 新歌首发 / 国风热歌） -->
+    <section class="piao-hero-cards">
+      <a class="piao-hero-card" href="detail.html?id=1">
+        <img src="images/piao-banner-1.jpg" alt="猜你喜欢">
+        <b>猜你喜欢</b>
+        <span class="piao-hero-play"><svg aria-hidden="true"><use href="#piao-i-play"></use></svg></span>
+      </a>
+      <a class="piao-hero-card" href="list.html">
+        <img src="images/piao-pl-01.jpg" alt="新歌首发">
+        <b>新歌首发</b>
+        <span class="piao-hero-play"><svg aria-hidden="true"><use href="#piao-i-play"></use></svg></span>
+      </a>
+      <a class="piao-hero-card" href="rank.html">
+        <img src="images/piao-banner-3.jpg" alt="国风热歌">
+        <b>国风热歌</b>
+        <span class="piao-hero-play"><svg aria-hidden="true"><use href="#piao-i-play"></use></svg></span>
+      </a>
+    </section>
 
-  <main class="piao-main">
-    <!-- 快捷圆形入口 -->
-    <ul class="piao-quick">
-      <piao><a href="ai.html"><span class="piao-q-circle"><svg aria-hidden="true"><use href="#piao-i-music"></use></svg></span>每日推荐</a></piao>
-      <piao><a href="list.html"><span class="piao-q-circle"><svg aria-hidden="true"><use href="#piao-i-list"></use></svg></span>歌单广场</a></piao>
-      <piao><a href="rank.html"><span class="piao-q-circle"><svg aria-hidden="true"><use href="#piao-i-fire"></use></svg></span>排行榜</a></piao>
-      <piao><a href="ai.html"><span class="piao-q-circle"><svg aria-hidden="true"><use href="#piao-i-ai"></use></svg></span>咪咕现场</a></piao>
+    <!-- 新人礼横幅（登录免费领会员） -->
+    <a class="piao-vip-strip" href="vip.html">
+      <span class="piao-strip-info"><i>新人礼</i><b>登录免费领会员 · 畅听VIP曲库</b></span>
+      <span class="piao-strip-btn">立即领取</span>
+    </a>
+
+    <!-- 快捷图标入口（深色圆角方块） -->
+    <ul class="piao-quick2">
+      <li><a href="rank.html"><span class="piao-q-sq"><svg aria-hidden="true"><use href="#piao-i-fire"></use></svg></span>排行榜</a></li>
+      <li><a href="list.html"><span class="piao-q-sq"><svg aria-hidden="true"><use href="#piao-i-list"></use></svg></span>歌单</a></li>
+      <li><a href="ai.html"><span class="piao-q-sq"><svg aria-hidden="true"><use href="#piao-i-ai"></use></svg></span>AI助手</a></li>
+      <li><a href="vip.html"><span class="piao-q-sq"><svg aria-hidden="true"><use href="#piao-i-music"></use></svg></span>会员中心</a></li>
     </ul>
 
-    <!-- 轮播图（canvas 粒子背景动画覆盖） -->
+    <!-- 宽幅轮播图（canvas 粒子背景动画覆盖） -->
     <div class="piao-banner-wrap">
       <canvas class="piao-canvas-bg" id="piaoCanvasBg"></canvas>
       <section class="piao-banner">
@@ -57,31 +81,22 @@
       </section>
     </div>
 
-    <!-- 推荐歌单 -->
+    <!-- 猜你喜欢：双列歌曲网格（接口获取 + 红心收藏） -->
     <section>
       <div class="piao-section-head">
-        <h2>推荐歌单</h2>
-        <a href="list.html">歌单广场 ›</a>
+        <h2>猜你喜欢</h2>
+        <span class="piao-free-pill"><svg aria-hidden="true"><use href="#piao-i-play"></use></svg>免费听</span>
       </div>
-      <ul class="piao-grid" id="piaoPlaylistGrid"></ul>
+      <div class="piao-song-grid" id="piaoLikeGrid"></div>
     </section>
 
     <!-- 排行榜 -->
-    <section id="piaoRankSec">
-      <div class="piao-section-head">
-        <h2>排行榜</h2>
-        <span>热歌速递榜</span>
-      </div>
-      <ol id="piaoRankList"></ol>
-    </section>
-
-    <!-- 你可能喜欢 -->
     <section>
       <div class="piao-section-head">
-        <h2>你可能喜欢</h2>
-        <span>基于你的收听偏好</span>
+        <h2>排行榜</h2>
+        <a href="rank.html">查看完整榜单 ›</a>
       </div>
-      <ol id="piaoLikeList"></ol>
+      <ol id="piaoRankList"></ol>
     </section>
 
     <p class="piao-footer-note">咪咕音乐 · 三级项目演示站<br>悦动心声，乐随指动</p>
