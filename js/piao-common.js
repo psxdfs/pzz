@@ -76,6 +76,7 @@ function piaoInjectIcons() {
     <symbol id="piao-i-info" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1 8v7h2v-7zm0-4v2h2V6z"/></symbol>
     <symbol id="piao-i-history" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a9 9 0 1 1-9 9h2a7 7 0 1 0 7-7 7 7 0 0 0-6.3 4H8v2H3V6h2v1.7A9 9 0 0 1 12 3zm-1 5h2v4.6l3 1.8-1 1.7-4-2.4z"/></symbol>
     <symbol id="piao-i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-1 3h2v5.6l3.5 2.1-1 1.7L11 13.7z"/></symbol>
+    <symbol id="piao-i-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a6.5 6.5 0 0 0-6.5 6.5v3.9L3.6 15.6a1 1 0 0 0 .9 1.4h15a1 1 0 0 0 .9-1.4l-1.9-3.2V8.5A6.5 6.5 0 0 0 12 2zm-2.5 16a2.5 2.5 0 0 0 5 0h-5z"/></symbol>
   </svg>`;
   document.body.appendChild(piaoSvg);
 }
@@ -104,12 +105,12 @@ function piaoToast(piaoMsg) {
 /* ================= 底部导航（页脚） ================= */
 
 function piaoRenderTabbar(piaoActive) {
-  // 还原咪咕音乐底部导航：首页 / 乐库 / 歌单 / AI助手 / 我的（五个 tab）
+  // 还原咪咕音乐底部导航：首页 / 彩铃 / 畅听 / 社区 / 我的（五个 tab）
   const piaoItems = [
     ['index.html', 'home', '首页'],
-    ['rank.html', 'music', '乐库'],
-    ['list.html', 'list', '歌单'],
-    ['ai.html', 'ai', 'AI助手'],
+    ['ringtone.html', 'phone', '彩铃'],
+    ['vip.html', 'music', '畅听'],
+    ['community.html', 'fire', '社区'],
     ['profile.html', 'user', '我的']
   ];
   const piaoNav = document.createElement('nav');

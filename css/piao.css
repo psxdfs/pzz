@@ -77,23 +77,23 @@ ul, ol { list-style: none; }
   position: sticky;
   top: 0;
   z-index: 90;
-  background: linear-gradient(135deg, var(--piao-accent) 0%, var(--piao-accent-light) 100%);
+  background: #f1eff8;
   padding: 0.75rem 1rem;
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  box-shadow: 0 2px 8px rgba(232, 76, 136, 0.25);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
 }
 
 .piao-header .piao-logo { width: 2rem; height: 2rem; flex: none; }
-.piao-header .piao-title { color: #fff; font-size: 1.05rem; font-weight: 600; white-space: nowrap; }
+.piao-header .piao-title { color: #111114; font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
 
 .piao-search-pill {
   flex: 1;
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  background: rgba(255, 255, 255, 0.92);
+  background: #e9e5f4;
   border-radius: 2rem;
   padding: 0.45rem 0.9rem;
   color: var(--piao-text-3);
@@ -169,7 +169,7 @@ ul, ol { list-style: none; }
 .piao-quick piao:nth-child(4) .piao-q-circle { background: linear-gradient(135deg, #00b26b, #4cd98f); box-shadow: 0 4px 10px rgba(0, 178, 107, 0.25); }
 
 .piao-header-back { width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center; }
-.piao-header-back svg { width: 1.3rem; height: 1.3rem; color: #fff; }
+.piao-header-back svg { width: 1.3rem; height: 1.3rem; color: #26262e; }
 
 /* ================= 主体与页脚导航 ================= */
 
@@ -1171,3 +1171,184 @@ body::before {
 /* 底部导航：App 样式为黑色加粗激活态（五栏平铺） */
 .piao-tabbar a { padding: 0.45rem 0 0.4rem; }
 .piao-tabbar a.piao-active { color: #111114; font-weight: 700; }
+
+/* ================= 彩铃页（还原咪咕音乐 App「彩铃」tab，2026-12-19） ================= */
+
+/* 紫渐变页头 */
+.piao-header.piao-ring {
+  background: linear-gradient(180deg, #c9b8f5, #e6def9);
+  border-bottom: none;
+  padding: 0.8rem 1rem;
+}
+.piao-header.piao-ring .piao-search-pill { background: #fff; color: #8d8d99; }
+.piao-ring-make {
+  flex: none;
+  background: linear-gradient(135deg, #8f7bf0, #b49cf7);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 2rem;
+  transition: transform 0.3s ease;
+}
+.piao-ring-make:active { transform: scale(0.95); }
+.piao-ring-main { background: linear-gradient(180deg, #e6def9, #f1eff8 6rem); margin-top: -1px; }
+
+/* 分区标题（音频彩铃 / 视频彩铃） */
+.piao-ring-sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.7rem; }
+.piao-ring-sec-head h2 { font-size: 1.08rem; font-weight: 800; color: #1c1c22; }
+.piao-ring-sec-head span { font-size: 0.75rem; color: #9a9aa5; }
+.piao-sec-arrow { width: 0.9rem; height: 0.9rem; color: #55555f; }
+
+/* 分类胶囊 tab：深色激活态 */
+.piao-ring-tabs { display: flex; gap: 0.55rem; margin-bottom: 0.9rem; overflow-x: auto; }
+.piao-ring-tabs button {
+  flex: none;
+  font-size: 0.82rem;
+  padding: 0.42rem 1.05rem;
+  border-radius: 2rem;
+  background: #fff;
+  color: #55555f;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+.piao-ring-tabs button.piao-on { background: #262b4a; color: #fff; font-weight: 600; }
+
+/* 音频彩铃列表行 */
+.piao-ring-list { display: flex; flex-direction: column; gap: 0.3rem; }
+.piao-ring-row { display: flex; align-items: center; gap: 0.7rem; padding: 0.45rem 0; }
+.piao-ring-row img { width: 3.2rem; height: 3.2rem; border-radius: 0.6rem; object-fit: cover; flex: none; }
+.piao-ring-row .piao-ring-meta { flex: 1; min-width: 0; }
+.piao-ring-row .piao-ring-meta p { font-size: 0.92rem; font-weight: 700; color: #1c1c22; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.piao-ring-row .piao-ring-meta span { font-size: 0.72rem; color: #9a9aa5; margin-top: 0.15rem; display: block; }
+.piao-set-btn {
+  flex: none;
+  background: #fff;
+  border: 1px solid #d9d4ea;
+  color: #33333a;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.34rem 0.95rem;
+  border-radius: 2rem;
+  transition: all 0.3s ease;
+}
+.piao-set-btn:active { transform: scale(0.93); background: #262b4a; color: #fff; border-color: #262b4a; }
+
+/* 视频彩铃卡片 */
+.piao-video-group { background: #fff; border-radius: 1rem; padding: 0.9rem 0.8rem; margin-bottom: 0.9rem; }
+.piao-video-head h3 { font-size: 0.95rem; font-weight: 800; color: #1c1c22; }
+.piao-video-head p { font-size: 0.7rem; color: #9a9aa5; margin-top: 0.15rem; margin-bottom: 0.7rem; }
+.piao-video-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.piao-video-card { position: relative; border-radius: 0.7rem; overflow: hidden; aspect-ratio: 3 / 4.2; transition: transform 0.3s ease; }
+.piao-video-card:active { transform: scale(0.96); }
+.piao-video-card img { width: 100%; height: 100%; object-fit: cover; }
+.piao-video-set {
+  position: absolute;
+  left: 50%; bottom: 0.5rem;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+
+/* ================= 社区页（还原咪咕音乐 App「社区」tab，2026-12-19） ================= */
+
+.piao-community-head { background: #f7f5fc; }
+.piao-bell { width: 1.4rem; height: 1.4rem; color: #26262e; flex: none; transition: transform 0.3s ease; }
+.piao-bell:active { transform: scale(0.88); }
+.piao-bell svg { width: 100%; height: 100%; }
+
+/* 分类 tab：下划线激活态 */
+.piao-comm-tabs {
+  position: sticky;
+  top: 3.5rem;
+  z-index: 89;
+  display: flex;
+  gap: 1.15rem;
+  background: #f7f5fc;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  overflow-x: auto;
+}
+.piao-comm-tabs button {
+  flex: none;
+  font-size: 0.92rem;
+  color: #55555f;
+  position: relative;
+  padding-bottom: 0.28rem;
+  transition: color 0.3s ease;
+}
+.piao-comm-tabs button.piao-on { color: #111114; font-weight: 800; }
+.piao-comm-tabs button.piao-on::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 1.3rem; height: 0.16rem;
+  border-radius: 0.2rem;
+  background: #111114;
+}
+
+/* 双列动态卡片 */
+.piao-comm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem 0.7rem; padding-bottom: 1rem; }
+.piao-comm-card { transition: transform 0.3s ease; }
+.piao-comm-card:active { transform: scale(0.97); }
+.piao-comm-cover { position: relative; border-radius: 0.75rem; overflow: hidden; aspect-ratio: 16 / 13; background: #e3def2; }
+.piao-comm-cover img { width: 100%; height: 100%; object-fit: cover; }
+.piao-comm-play {
+  position: absolute;
+  top: 0.45rem; left: 0.5rem;
+  width: 1.35rem; height: 1.35rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+.piao-comm-play svg { width: 0.55rem; height: 0.55rem; margin-left: 0.06rem; }
+.piao-comm-card h3 {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #1c1c22;
+  margin: 0.45rem 0 0.35rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.piao-comm-foot { display: flex; align-items: center; justify-content: space-between; }
+.piao-comm-author { display: flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; color: #77777f; min-width: 0; }
+.piao-comm-author img { width: 1.15rem; height: 1.15rem; border-radius: 50%; flex: none; }
+.piao-comm-author { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.piao-comm-like { display: flex; align-items: center; gap: 0.22rem; color: #9a9aa5; flex: none; transition: color 0.3s ease, transform 0.3s ease; }
+.piao-comm-like:active { transform: scale(0.85); }
+.piao-comm-like svg { width: 1rem; height: 1rem; }
+.piao-comm-like i { font-style: normal; font-size: 0.72rem; }
+.piao-comm-like.piao-liked { color: var(--piao-accent); }
+
+/* 发布悬浮按钮 */
+.piao-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: 6.4rem;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff4d6a, #e02040);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(224, 32, 64, 0.4);
+  z-index: 93;
+  transition: transform 0.3s ease;
+}
+.piao-fab:active { transform: scale(0.9) rotate(90deg); }
+.piao-fab svg { width: 1.3rem; height: 1.3rem; }

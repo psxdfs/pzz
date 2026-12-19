@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  文件名：ringtone.html（彩铃页，一级页面，高保真还原咪咕音乐 App「彩铃」tab）
+  作者：朴哲震  学号：24001010606
+  编写时间：2026-12-19
+  功能：紫渐变页头（搜索彩铃 + 制作彩铃）、音频彩铃分类 tab 切换（接口获取歌曲，
+        设彩铃按钮）、视频彩铃今日上新 / 热歌来电卡片
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - 彩铃</title>
+  <link rel="icon" href="images/piao-logo.svg">
+  <link rel="stylesheet" href="css/piao.css">
+</head>
+<body>
+  <!-- 页头：紫渐变 + 搜索彩铃 + 制作彩铃按钮 -->
+  <header class="piao-header piao-ring">
+    <a class="piao-search-pill" href="search.html">
+      <svg aria-hidden="true"><use href="#piao-i-search"></use></svg>
+      <span>搜索彩铃</span>
+    </a>
+    <button class="piao-ring-make" id="piaoRingMake" type="button">✦ 制作彩铃</button>
+  </header>
+
+  <main class="piao-main piao-ring-main">
+    <!-- 音频彩铃 -->
+    <section>
+      <div class="piao-ring-sec-head">
+        <h2>音频彩铃</h2>
+        <svg class="piao-sec-arrow" aria-hidden="true"><use href="#piao-i-arrow"></use></svg>
+      </div>
+      <div class="piao-ring-tabs" id="piaoRingTabs">
+        <button class="piao-on" type="button">彩铃新声</button>
+        <button type="button">飙升热榜</button>
+        <button type="button">免费专区</button>
+        <button type="button">国风雅韵</button>
+      </div>
+      <ul class="piao-ring-list" id="piaoRingList"></ul>
+    </section>
+
+    <!-- 视频彩铃 -->
+    <section>
+      <div class="piao-ring-sec-head">
+        <h2>视频彩铃</h2>
+        <span>发现更多 ›</span>
+      </div>
+      <div class="piao-video-group">
+        <div class="piao-video-head"><h3>今日上新</h3><p>每日精选，天天不重样</p></div>
+        <div class="piao-video-cards">
+          <piao class="piao-video-card" data-name="云裳羽衣曲"><img src="images/piao-cover-09.jpg" alt="视频彩铃1"><span class="piao-video-set">设彩铃</span></piao>
+          <piao class="piao-video-card" data-name="斯密马赛打扰一下"><img src="images/piao-cover-16.jpg" alt="视频彩铃2"><span class="piao-video-set">设彩铃</span></piao>
+          <piao class="piao-video-card" data-name="冬雪来信"><img src="images/piao-cover-19.jpg" alt="视频彩铃3"><span class="piao-video-set">设彩铃</span></piao>
+        </div>
+      </div>
+      <div class="piao-video-group">
+        <div class="piao-video-head"><h3>热歌来电</h3><p>热门歌曲，来电即开唱</p></div>
+        <div class="piao-video-cards">
+          <piao class="piao-video-card" data-name="起风了"><img src="images/piao-cover-05.jpg" alt="视频彩铃4"><span class="piao-video-set">设彩铃</span></piao>
+          <piao class="piao-video-card" data-name="光年之外"><img src="images/piao-cover-16.jpg" alt="视频彩铃5"><span class="piao-video-set">设彩铃</span></piao>
+          <piao class="piao-video-card" data-name="成都"><img src="images/piao-cover-13.jpg" alt="视频彩铃6"><span class="piao-video-set">设彩铃</span></piao>
+        </div>
+      </div>
+    </section>
+
+    <p class="piao-footer-note">咪咕音乐 · 三级项目演示站<br>悦动心声，乐随指动</p>
+  </main>
+
+  <script src="js/piao-common.js"></script>
+  <script src="js/piao-ringtone.js"></script>
+</body>
+</html>

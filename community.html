@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+  文件名：community.html（社区页，一级页面，高保真还原咪咕音乐 App「社区」tab）
+  作者：朴哲震  学号：24001010606
+  编写时间：2026-12-19
+  功能：搜索社区内容 + 消息铃铛、关注/推荐/校园/国风/流行/AI 分类 tab 切换
+        （接口获取歌曲数据生成动态卡片）、双列卡片点赞（localStorage）、发布按钮
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>咪咕音乐 - 社区</title>
+  <link rel="icon" href="images/piao-logo.svg">
+  <link rel="stylesheet" href="css/piao.css">
+</head>
+<body>
+  <!-- 页头：搜索社区内容 + 消息铃铛 -->
+  <header class="piao-header piao-community-head">
+    <a class="piao-search-pill" href="search.html">
+      <svg aria-hidden="true"><use href="#piao-i-search"></use></svg>
+      <span>搜索社区内容</span>
+    </a>
+    <button class="piao-bell" id="piaoBell" type="button" aria-label="消息通知">
+      <svg aria-hidden="true"><use href="#piao-i-bell"></use></svg>
+    </button>
+  </header>
+
+  <!-- 社区分类 tab -->
+  <nav class="piao-comm-tabs" id="piaoCommTabs">
+    <button type="button">关注</button>
+    <button class="piao-on" type="button">推荐</button>
+    <button type="button">校园</button>
+    <button type="button">国风</button>
+    <button type="button">流行</button>
+    <button type="button">AI</button>
+  </nav>
+
+  <main class="piao-main piao-comm-main">
+    <!-- 动态卡片（双列瀑布流） -->
+    <div class="piao-comm-grid" id="piaoCommGrid"></div>
+
+    <p class="piao-footer-note">咪咕音乐 · 三级项目演示站<br>悦动心声，乐随指动</p>
+  </main>
+
+  <!-- 发布按钮（悬浮） -->
+  <button class="piao-fab" id="piaoFab" type="button" aria-label="发布">
+    <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <script src="js/piao-common.js"></script>
+  <script src="js/piao-community.js"></script>
+</body>
+</html>
